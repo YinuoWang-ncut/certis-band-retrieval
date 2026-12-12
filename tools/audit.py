@@ -131,7 +131,7 @@ def paper_scripts():
     directory.  When it is absent the check is skipped, not silently passed.
     """
     cands = [os.path.join(ROOT, os.pardir, os.pardir, os.pardir,
-                          "2026-11-07-11-21-16", "ICDE2028_EAB_V2", "paper"),
+                          "2026-11-07-11-21-16", "pvlDb_v20", "paper"),
              os.environ.get("CERTIS_PAPER") or ""]
     import glob
     for cand in cands:

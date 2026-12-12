@@ -14,8 +14,8 @@ version: v1.0-pvldb20
 date-released: "2026-12-11"
 license: MIT
 type: software
-repository-code: "https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12"
-url: "https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12"
+repository-code: "https://github.com/YinuoWang-ncut/certis-band-retrieval"
+url: "https://github.com/YinuoWang-ncut/certis-band-retrieval"
 keywords:
   - temporal databases
   - incremental view maintenance

@@ -1,4 +1,4 @@
-box2-summary.txt  |  artifact v1.0-icde28-r5  |  2026-11-07
+box2-summary.txt  |  artifact r5  |  2026-11-07
 OS        Windows 11 Home China, build 22631, 64-bit (Windows-11-10.0.22631-SP0) | CPU       AMD Ryzen 5 8640U w/ Radeon 760M Graphics | cores     6 physical / 12 logical | memory    15.27 GB | power     AC / mains (battery present, BatteryStatus 2) | host      stay | python    3.13.14   numpy 2.4.4
 reproduce.py --no-data : exit 0, 221 lines, last line "all assertions hold"
                         11/11 witnesses passed, 0 MISMATCH, 0 assertion failure

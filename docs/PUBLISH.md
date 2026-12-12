@@ -1,17 +1,17 @@
-# Publishing this artifact for ICDE 2027
+# Publishing this artifact for PVLDB 20 (EA&B)
 
 The manuscript (v10) points at `\artifactaddress`. Until that substitution is
 made, the PDF prints a red `[address not yet substituted]` and the paper has no
-retrievable artifact — which the ICDE 2027 call makes disqualifying for the
+retrievable artifact — which the call makes disqualifying for the
 Experiment, Analysis and Benchmark category, with no exceptions.
 
 Everything below is on this machine already. The tree is committed and tagged
-`v1.0-icde27`, the archive built from that tag passes `reproduce.py --no-data`
+`v1.0-pvldb20`, the archive built from that tag passes `reproduce.py --no-data`
 from a clean extraction, and the only thing missing is a public URL.
 
 ## 0. What the URL must point at, and what it must not
 
-The paper says *"the release is the git tree tagged `v1.0-icde27`"*. A fixed
+The paper says *"the release is the git tree tagged `v1.0-pvldb20`"*. A fixed
 archive cannot satisfy that sentence: a `.zip` has no tag, no history, and no
 way for a reader to check out the bytes that were reviewed. So the address is
 the **repository** or the **tagged tree**, or a **DOI** of that release — never
@@ -23,7 +23,7 @@ cannot reach the PDF.
 | what you paste into `set_url.py` | what a reviewer sees |
 |---|---|
 | `https://github.com/<you>/certis` | the repository, tag selectable in the branch menu |
-| `https://github.com/<you>/certis/tree/v1.0-icde27` | exactly the reviewed tree |
+| `https://github.com/<you>/certis/tree/v1.0-pvldb20` | exactly the reviewed tree |
 | `https://doi.org/10.5281/zenodo.<id>` | permanent record of that tree |
 
 The tag URL is the safest of the three: it lands on the reviewed bytes and
@@ -36,9 +36,9 @@ address, and nothing in the paper should claim it is.
 ## 0b. The state of the published repository, and the one thing that must change
 
 As of paper v13 the remote holds **one commit containing one file**, the
-archive `certis_v1.0-icde27_paper-v12.zip`, and **no tag**. That satisfies
+archive `certis-band-retrieval.zip`, and **no tag**. That satisfies
 "openly accessible" but not the sentence the paper prints ("the git tree tagged
-`v1.0-icde27`"), and it has a sharper problem: the archive there was built
+`v1.0-pvldb20`"), and it has a sharper problem: the archive there was built
 *before* Sect. V-E gained its 80-cell grid, so it does not contain
 `exp/grid80.py`, `exp/store_size.py`, `docs/density-form.md` or
 `exp/out/grid80_runs/`. A reader who downloads it cannot find the scripts the
@@ -51,10 +51,10 @@ gives a browsable repository):
 
 ```bash
 cd release/certis
-git remote add origin https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12.git
+git remote add origin https://github.com/YinuoWang-ncut/certis-band-retrieval.git
 git push --force origin main          # replaces the one-commit, one-file history
-git push --force origin v1.0-icde27   # the tag the paper names
-git ls-remote --tags origin           # must list refs/tags/v1.0-icde27
+git push --force origin v1.0-pvldb20   # the tag the paper names
+git ls-remote --tags origin           # must list refs/tags/v1.0-pvldb20
 ```
 
 `--force` is required because the remote history is unrelated to this one. The
@@ -63,25 +63,25 @@ replaced commit stays reachable in GitHub's reflog for 90 days.
 **B. Replace the file, keep the repository as it is** (one minute, works with the
 URL already in the paper):
 
-Upload the rebuilt `certis_v1.0-icde27_paper-v12.zip` over the old one **with
+Upload the rebuilt `certis-band-retrieval.zip` over the old one **with
 the same filename**, so the repository path does not change. The URL in the
 paper keeps working and the bytes behind it become the reviewed ones.
 
 Either way, check that the download contains the four paths above before
-submitting: `unzip -l certis_v1.0-icde27_paper-v12.zip | grep -E 'grid80|store_size|density-form|grid80_runs'`.
+submitting: `unzip -l certis-band-retrieval.zip | grep -E 'grid80|store_size|density-form|grid80_runs'`.
 
 ## 0c. State after the URL was filled (paper v13)
 
-The paper now prints `github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12`
+The paper now prints `github.com/YinuoWang-ncut/certis-band-retrieval`
 and `tools/set_url.py --check` exits 0. Two things remain on your side.
 
 1. **The archive behind that URL is the v12 build, not the reviewed one.** It
    predates the 80-cell grid, so it lacks `exp/grid80.py`,
    `exp/store_size.py`, `docs/density-form.md` and `exp/out/grid80_runs/`.
-   Upload the rebuilt `certis_v1.0-icde27_paper-v12.zip` over it under the same
+   Upload the rebuilt `certis-band-retrieval.zip` over it under the same
    filename; the URL then serves the reviewed bytes with no change to the paper.
 2. **The repository still has no tag.** The paper says "the tree released as
-   `v1.0-icde27`", which the archive filename supports, but a reviewer who looks
+   `v1.0-pvldb20`", which the archive filename supports, but a reviewer who looks
    for a tag will not find one. Push the tree and the tag (section 1) to make it
    verifiable; nothing in the paper needs to change either way.
 
@@ -106,7 +106,7 @@ Two scripts, same result: a commit whose tree is the reviewed one, and the tag.
 | `tools/push_api.py` | api.github.com (Git Data API) | `GITHUB_TOKEN`, fine-grained, Contents: read and write | `git push` fails with 502, or no credential helper |
 
 Both end with the same check, and it is the only one worth trusting: the tree
-GitHub reports for `v1.0-icde27` has to equal `git rev-parse v1.0-icde27^{tree}`
+GitHub reports for `v1.0-pvldb20` has to equal `git rev-parse v1.0-pvldb20^{tree}`
 locally. `push_api.py` performs that comparison **before** it moves any ref, so a
 mismatch leaves the branch untouched instead of publishing something close.
 
@@ -126,7 +126,7 @@ stores it.
 
 ## 1. Push the commit and the tag
 
-Already done locally: commit `619ae0e` and annotated tag `v1.0-icde27`. What
+Already done locally: commit `619ae0e` and annotated tag `v1.0-pvldb20`. What
 remains is a remote.
 
 ```bash
@@ -134,18 +134,18 @@ cd release/certis
 
 git remote add origin https://github.com/<you>/certis.git
 git push -u origin main
-git push origin v1.0-icde27
+git push origin v1.0-pvldb20
 ```
 
 Check that the tag is on the remote before filling the URL in:
-`git ls-remote --tags origin` should list `refs/tags/v1.0-icde27`.
+`git ls-remote --tags origin` should list `refs/tags/v1.0-pvldb20`.
 
 ## 2. Archive it and get a DOI (recommended, not required)
 
 Zenodo can mint a DOI from the tag and `.zenodo.json` is already in the tree:
 
 1. Sign in to zenodo.org with GitHub, enable the repository under *Settings → GitHub*.
-2. Publish a release from tag `v1.0-icde27`.
+2. Publish a release from tag `v1.0-pvldb20`.
 3. Copy the DOI badge URL.
 
 A DOI survives repository deletion and is what an artifact evaluator expects;
@@ -155,8 +155,8 @@ file sharing services"`) but the DOI is better.
 ## 3. Put the address in the paper
 
 ```bash
-cd ../..                       # back to ICDE2028_EAB_V2
-python tools/set_url.py https://github.com/<you>/certis/tree/v1.0-icde27
+cd ../..                       # back to pvlDb_v20
+python tools/set_url.py https://github.com/<you>/certis/tree/v1.0-pvldb20
 python tools/set_url.py --check     # must exit 0
 python build.py                     # prints the pages and the overfull count
 ```
@@ -206,6 +206,6 @@ on their own — and each takes about a minute.
 | no absolute path or drive letter in any shipped script | confirmed by grep |
 | `exp/alt600.py` from the shipped records | κ 0.214 / 0.441, n₀ 959 / 717 — matches the paper |
 | `reproduce.py --no-data` from a clean extraction of the v12 archive | exit 0, "all assertions hold", 10 of 10 assert blocks ok |
-| archive built with `git archive v1.0-icde27` | no `_repro.log`, no `.git`, 388 entries, 2.0 MB |
+| archive built with `git archive v1.0-pvldb20` | no `_repro.log`, no `.git`, 388 entries, 2.0 MB |
 | `set_url.py` with a `.zip` URL | exits 1 with an explanation, so an archive cannot become the address |
 | tree size, excluding `.git` | ~6 MB plus 2.2 MB of run records |

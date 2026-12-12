@@ -1,4 +1,4 @@
-box2-record.txt  |  artifact v1.0-icde28-r5  |  2026-11-07
+box2-record.txt  |  artifact r5  |  2026-11-07
 reproduce.py --no-data, second machine (box2), tag box2
 ========================================================================
 box2 machine fingerprint

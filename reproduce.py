@@ -197,7 +197,7 @@ def main():
         print("=" * 72)
         ok &= run(script[:-3], [PY, os.path.join("exp", script)] + args, ROOT)
 
-    # The build, the engines, the widths: three blocks added for the ICDE
+    # The build, the engines, the widths: three blocks added for the earlier
     # revision.  masked_pipeline re-times (recorded, not asserted); the two
     # engine and width blocks need duckdb / sqlite3 from the standard library.
     for label, script, args in (

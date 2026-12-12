@@ -39,7 +39,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-TAG = 'v1.0-icde27'
+TAG = 'v1.0-pvldb20'
 API = 'https://api.github.com'
 BRANCH_FALLBACK = 'main'
 
@@ -116,7 +116,7 @@ def main():
     ap.add_argument('--plan', action='store_true', help='report, write nothing')
     ap.add_argument('--token', default=None,
                     help='prefer the GITHUB_TOKEN environment variable')
-    ap.add_argument('--slug', default='YinuoWang-ncut/certis_v1.0-icde27_paper-v12')
+    ap.add_argument('--slug', default='YinuoWang-ncut/certis-band-retrieval')
     ap.add_argument('--workers', type=int, default=8)
     a = ap.parse_args()
 
@@ -198,7 +198,7 @@ def main():
     print('tree %s -- identical to the local tag' % new_tree['sha'])
 
     print('--- committing ---')
-    msg = git('tag', '-l', '--format=%(contents)', TAG).strip() or 'ICDE 2027 EAB artifact'
+    msg = git('tag', '-l', '--format=%(contents)', TAG).strip() or 'PVLDB 20 EA&B artifact'
     commit = cli.call('POST', '/repos/%s/git/commits' % a.slug, {
         'message': ('Artifact %s: the tree the paper cites\n\n%s' % (TAG, msg)),
         'tree': tree,
@@ -216,7 +216,7 @@ def main():
 
     print('--- tagging %s ---' % TAG)
     tag_obj = cli.call('POST', '/repos/%s/git/tags' % a.slug, {
-        'tag': TAG, 'message': msg or 'ICDE 2027 EAB artifact',
+        'tag': TAG, 'message': msg or 'PVLDB 20 EA&B artifact',
         'object': commit['sha'], 'type': 'commit'})
     try:
         cli.call('POST', '/repos/%s/git/refs' % a.slug,

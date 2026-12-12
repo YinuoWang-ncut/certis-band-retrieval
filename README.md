@@ -1,6 +1,6 @@
 # Artifact: *When Does Band Retrieval Pay? Scope, Density, and a Measured Floor for Retroactive Rule Evaluation*
 
-[![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12/actions/workflows/reproduce.yml)
+[![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
 Release tree `v1.0-pvldb20` (`CHANGELOG.md`), the tree the PVLDB submission's numbers were produced
 from. MIT for the code, not for the CMS data; the synthetic corpus this tree
@@ -501,12 +501,12 @@ about the corresponding access model's worst case.
 
 This is the `v1.0-pvldb20` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
-earlier `v1.0-icde27` tree (no `data/synth`, no `exp/zero_output.py`,
+earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20 https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12
+git clone --branch v1.0-pvldb20 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

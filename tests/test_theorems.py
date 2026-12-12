@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Unit tests for the propositions of the ICDE submission.
+Unit tests for the propositions of the submission.
 
 Every test is a *falsification attempt*, in the order the review raised them.
 Each test has two halves:

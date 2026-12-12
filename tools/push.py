@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Push the reviewed tree and the v1.0-icde27 tag to GitHub, the ordinary way.
+"""Push the reviewed tree and the v1.0-pvldb20 tag to GitHub, the ordinary way.
 
 Run this from a shell that has normal internet access and a logged-in git
 credential helper:
@@ -31,7 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 REMOTE = 'origin'
 BRANCH = 'main'
-TAG = 'v1.0-icde27'
+TAG = 'v1.0-pvldb20'
 
 
 def git(*args, check=True, timeout=180, retries=0, prompt=False):

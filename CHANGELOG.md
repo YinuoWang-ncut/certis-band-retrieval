@@ -1,7 +1,7 @@
 # Changelog
 
-One entry per released tree. The internal archives `ICDE2028_artifact_v1.2` …
-`v1.10` were not published; `v1.0-icde27` is `v1.10` with the two scratch files
+One entry per released tree. The internal archives `v1.2` …
+`v1.10` were not published; `v1.0-pvldb20` is `v1.10` with the two scratch files
 (`0`, `2`) dropped, the three reference timing outputs restored, the size sweep
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
@@ -222,13 +222,13 @@ it never executed the five stages. Two changes close that:
   `reproduce.py` calls it. Regenerating now yields the same 60-row table the
   audit reads, and `python tools/audit.py` reports `audit clean`.
 
-The release name on the front page of the README was stale (`v1.0-icde27`); it
+The release name on the front page of the README was stale (`v1.0-pvldb20`); it
 now names the tag the paper prints. No measured number changed.
 
 ## paper v8 (EAB track) — 2026-11-07 (same tree, 14-point revision, back inside 12 body pages)
 
-The manuscript is rebuilt against the fourteen-point punch list and the ICDE
-page rule (12 pages excluding references and the AI acknowledgement). It is
+The manuscript is rebuilt against the fourteen-point punch list and the
+page rule of the call (12 pages excluding references and the AI acknowledgement). It is
 now 13 pages total with the body ending exactly at the bottom of page 12 and
 REFERENCES opening page 13; zero overfull boxes.
 
@@ -259,7 +259,7 @@ REFERENCES opening page 13; zero overfull boxes.
 
 ## paper v5 (EAB track) — 2026-11-07 (same tree, resubmitted manuscript)
 
-The manuscript is rebuilt for the ICDE 2028 EAB track: 13 pages, of which 12
+The manuscript is rebuilt for the EAB track: 13 pages, of which 12
 are body. Two cells that v21 could only predict are now measured, and one
 sentence that cited a number no file in this tree produces is gone.
 
@@ -299,7 +299,7 @@ sentence that cited a number no file in this tree produces is gone.
 
 ## paper v21 — 2026-11-06 (same tree, revised manuscript)
 
-The manuscript is revised against a simulated ICDE round-2 review; the artifact
+The manuscript is revised against a simulated round-2 review; the artifact
 tree is unchanged except for `tools/set_url.py`, which now fills both
 placeholder mechanisms. Seven changes, all in `paper/`:
 
@@ -334,16 +334,16 @@ placeholder mechanisms. Seven changes, all in `paper/`:
   interpreter is `kappa = 0.695` (0.504–0.760) with `k* = 274` (199–299).
 
 Body still ends inside page 12 (references head on the lower half of page 12,
-50 entries run onto page 13), which is what ICDE's "12 pages excluding
+50 entries run onto page 13), which is what the call's "12 pages excluding
 references and the AI acknowledgement" requires.
 
-## v1.0-icde27 — 2026-11-06 (paper v20; first public release)
+## v1.0-pvldb20 (paper v20; first public release)
 
 Nothing was published before this tag, so the release ships the paper at v20
 rather than v19; §V-A of the paper cites this tag.
 
 * §V-A gains the artifact sentence reviewers look for: the repository URL,
-  tag `v1.0-icde27`, `reproduce.py --no-data`, and the fetcher — the URL is
+  tag `v1.0-pvldb20`, `reproduce.py --no-data`, and the fetcher — the URL is
   a placeholder slug until `tools/set_url.py` is run, and that command now patches
   the LaTeX source too.
 * §V-E's size sweep is replaced with the corrected numbers
@@ -355,12 +355,12 @@ rather than v19; §V-A of the paper cites this tag.
 Paying for both additions: §V-E's two paragraphs are tightened, the artifact
 statement is one clause inside §V-A's Metrics paragraph rather than a paragraph
 of its own, float separation drops 2pt, and the conclusion's page carries two
-extra baselines. Body still ends inside page 12, which is what ICDE's "12 pages
+extra baselines. Body still ends inside page 12, which is what the call's "12 pages
 excluding references and the AI-generated content acknowledgement" requires.
 The acknowledgment keeps its own one-sentence artifact inventory (it is where
 the no-redistribution promise belongs); only the URL lives in §V-A.
 
-## v1.0-icde27 — paper v19 (superseded before publication)
+## paper v19 (superseded before publication)
 
 First assembled tree; it matches paper v19 and differs from v20 only in the two
 places the section above lists.

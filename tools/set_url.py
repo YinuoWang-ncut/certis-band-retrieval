@@ -43,7 +43,7 @@ def paper_path():
     cands = [os.environ.get("CERTIS_PAPER") or "",
              os.path.join(ROOT, "paper", "main.tex"),
              os.path.join(ROOT, os.pardir, os.pardir, os.pardir,
-                          "2026-11-07-11-21-16", "ICDE2028_EAB_V2",
+                          "2026-11-07-11-21-16", "pvlDb_v20",
                           "paper", "main.tex")]
     for c in cands:
         if c and os.path.exists(c):
