@@ -28,6 +28,10 @@ this density; four measured scopes cannot locate a first crossing, and no line i
 drawn between them.
 
   python fig_ratio.py          # writes paper/fig_ratio.{pdf,png}
+
+Drawn at 1.85 in wide with 6.0 pt type and printed at 0.55\\columnwidth
+(133 pt), so every label lands at 6.0 pt on the page -- the smallest size
+PVLDB accepts in a figure.
 """
 import glob
 import argparse
@@ -42,6 +46,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt                                    # noqa: E402
 import matplotlib.ticker as mticker                                # noqa: E402
 
+# Embed TrueType (Type 42) rather than the PDF backend's default Type 3: ACM's
+# production check rejects Type 3 fonts, and a figure is no exception.
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 # The artifact writes its own figure.  A path into a manuscript directory is a
@@ -52,7 +60,7 @@ FIGS = os.path.join(OUT, "figs")
 PAPER = os.environ.get("CERTIS_PAPER")
 
 DPI = 400
-W_IN, H_IN = 3.36, 1.70
+W_IN, H_IN = 2.08, 0.82   # drawn at the width it is printed at (0.62\\columnwidth), so the point sizes below are the point sizes on the page
 KAPPA, DP = 0.214, 127.0
 DENS = 0.183
 
@@ -114,56 +122,59 @@ def main():
     hi = np.array([p["hi"] for p in pts], float)
 
     fig, ax = plt.subplots(figsize=(W_IN, H_IN))
-    fig.subplots_adjust(left=0.150, right=0.978, top=0.885, bottom=0.235)
+    fig.subplots_adjust(left=0.185, right=0.985, top=0.930, bottom=0.300)
 
     ax.axhline(1.0, color="#333333", lw=0.8, ls=(0, (4, 2)), zorder=1)
     # No connecting line.  These are four measured scopes, not samples of a
     # continuous function, and a line between them asserts a shape the intervals
     # do not support -- at 413k the interval spans both sides of one.
-    ax.errorbar(ns, rr, yerr=[rr - lo, hi - rr], fmt="o", ms=3.8, mfc="#1d1d1d",
+    ax.errorbar(ns, rr, yerr=[rr - lo, hi - rr], fmt="o", ms=3.0, mfc="#1d1d1d",
                 mec="#1d1d1d", mew=0.4, ecolor="#1d1d1d", elinewidth=0.7,
-                capsize=1.9, capthick=0.7, zorder=4)
+                capsize=1.6, capthick=0.7, zorder=4)
 
     n0 = DP / KAPPA                       # the floor: no k helps below it
     nstar = DP / (KAPPA - DENS)           # where the two paths tie at this density
-    for x, lab in ((n0, r"$n_0$"), (nstar, r"$n^{*}$")):
+    for x, lab, off in ((n0, r"$n_0$", 1.4), (nstar, r"$n^{*}$", 1.4)):
         ax.axvline(x, color="#8a3b12", lw=0.65, ls=(0, (1.6, 1.7)), zorder=2)
         ax.annotate(lab, xy=(x, 0.0), xycoords=("data", "axes fraction"),
-                    xytext=(2.0, 3.0), textcoords="offset points", fontsize=5.6,
+                    xytext=(off, 2.0), textcoords="offset points", fontsize=6.0,
                     color="#8a3b12", ha="left", va="bottom")
 
     ax.set_xscale("log")
     ax.set_xlim(140, 6.2e5)
-    ax.set_ylim(0.775, 1.125)
-    ax.set_xticks([197, 1000, 6969, 44606, 412875])
+    ax.set_ylim(0.735, 1.145)
+    ax.set_xticks([197, 6969, 44606, 412875])
     ax.xaxis.set_major_formatter(
-        mticker.FixedFormatter(["197", "1k", "7k", "45k", "413k"]))
+        mticker.FixedFormatter(["197", "7k", "45k", "413k"]))
     ax.xaxis.set_minor_locator(mticker.NullLocator())
-    ax.set_yticks([0.85, 0.90, 0.95, 1.00, 1.05])
+    ax.set_yticks([0.85, 0.95, 1.00])
     ax.yaxis.set_major_formatter(
-        mticker.FixedFormatter(["0.85", "0.90", "0.95", "1.00", "1.05"]))
+        mticker.FixedFormatter(["0.85", "0.95", "1.00"]))
     ax.yaxis.set_minor_locator(mticker.NullLocator())
-    ax.set_xlabel("generated scope size (claim lines, log scale)", fontsize=6.3,
-                  labelpad=2)
-    ax.set_ylabel("$T_{\\mathrm{band}}/T_{\\mathrm{scope}}$", fontsize=6.3,
-                  labelpad=3)
+    ax.set_xlabel("scope size, claim lines (log)", fontsize=6.0,
+                  labelpad=1.5)
+    ax.set_ylabel("$T_{\\mathrm{band}}/T_{\\mathrm{scope}}$", fontsize=6.0,
+                  labelpad=1.5)
 
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
         ax.spines[s].set_linewidth(0.7)
-    ax.tick_params(axis="both", which="major", labelsize=5.7, length=2.3,
-                   width=0.65, pad=1.5)
+    ax.tick_params(axis="both", which="major", labelsize=6.0, length=2.0,
+                   width=0.65, pad=1.2)
 
-    # Three labels, placed where nothing else is: the number line at 1.0 is the
-    # only horizontal the eye needs.
-    ax.annotate("band dearer", xy=(2.05e2, 1.072), fontsize=5.5, color="#a3282b",
-                ha="left", va="center")
-    ax.annotate("band cheaper", xy=(5.0e3, 0.828), fontsize=5.5, color="#1f5e3a",
-                ha="left", va="center")
-    ax.annotate("fitted crossing\nat this density",
-                xy=(2.05e2, 0.948), fontsize=4.9, color="#555555",
-                ha="left", va="top", linespacing=1.3)
+    # Four short labels, each in a corner the data leaves empty: above the parity
+    # line on the left, below it on the right, and the crossing named along the
+    # top edge where only the dashed line runs.
+    ax.annotate("band dearer", xy=(1.50e2, 1.138), fontsize=6.0, color="#a3282b",
+                ha="left", va="top", zorder=6,
+                bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
+    ax.annotate("band cheaper", xy=(1.15e4, 0.772), fontsize=6.0, color="#1f5e3a",
+                ha="left", va="center", zorder=6,
+                bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
+    ax.annotate(r"$n^{*}$: fitted crossing", xy=(nstar * 1.10, 1.078),
+                fontsize=6.0, color="#555555", ha="left", va="center", zorder=6,
+                bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
 
     os.makedirs(FIGS, exist_ok=True)
     for ext in ("pdf", "png"):

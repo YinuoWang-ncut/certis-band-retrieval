@@ -50,10 +50,10 @@ RED = "#8a3b12"
 GRID = "#e6eaee"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 7,
+    "font.family": "DejaVu Sans", "font.size": 6,
     "axes.edgecolor": INK, "axes.linewidth": 0.7,
     "axes.labelcolor": INK, "xtick.color": "#4a5764", "ytick.color": "#4a5764",
-    "xtick.labelsize": 6.2, "ytick.labelsize": 6.2,
+    "xtick.labelsize": 6, "ytick.labelsize": 6,
     "axes.spines.top": False, "axes.spines.right": False,
     "pdf.fonttype": 42, "ps.fonttype": 42,
 })
@@ -69,10 +69,12 @@ def main():
     ns = sorted({r["n"] for r in rows})
     idx = {(r["n"], round(r["d_target"], 4)): r for r in rows}
 
-    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(3.42, 1.30),
-                                  gridspec_kw=dict(width_ratios=[1.42, 1]))
-    fig.subplots_adjust(left=0.135, right=0.985, top=0.94, bottom=0.275,
-                        wspace=0.46)
+    # Drawn at 2.08 in wide and printed at 0.62\columnwidth (150 pt), so the
+    # 6 pt type below is 6 pt on the page.
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(2.08, 0.92),
+                                  gridspec_kw=dict(width_ratios=[1.30, 1]))
+    fig.subplots_adjust(left=0.205, right=0.975, top=0.935, bottom=0.345,
+                        wspace=0.78)
 
     # ---------------- left: the sign surface, one store ----------------------
     ax.axhspan(0.80, 1.20, color=GRID, zorder=0)           # the tie band
@@ -82,26 +84,18 @@ def main():
         ys = [idx[(n, d)]["ratio"] for n in ns]
         ax.plot(ns, ys, color=cmap(i / (len(dens) - 1.0)), lw=0.75,
                 alpha=0.95, zorder=4, solid_capstyle="round")
-    # name the two densities whose lines bound the fan
-    for i, lab in ((0, "0.02"), (len(dens) - 1, "0.60")):
-        ys = [idx[(n, dens[i])]["ratio"] for n in ns]
-        ax.annotate(lab, xy=(ns[-1], ys[-1]), xytext=(3, 0),
-                    textcoords="offset points", fontsize=5.6,
-                    color=cmap(i / (len(dens) - 1.0)), va="center", ha="left")
     ax.set_xscale("log")
     ax.set_xlim(150, 1.1e6)
     ax.set_ylim(0.40, 2.25)
-    ax.set_yticks([0.5, 1.0, 1.5, 2.0])
-    ax.set_xlabel("scope $n$, rows")
+    ax.set_yticks([0.5, 1.0, 2.0])
+    ax.set_xlabel("scope $n$, rows", labelpad=1.0)
     ax.set_ylabel("$T_B/T_R$")
 
-    ax.text(175, 2.22, "band dearer", fontsize=5.8, color=MUTED, va="top")
-    ax.text(175, 0.425, "band cheaper", fontsize=5.8, color=MUTED, va="bottom")
-    ax.annotate("nothing wins\nbelow $2\\cdot10^{4}$", xy=(3200, 1.19),
-                xytext=(2600, 1.84), fontsize=5.6, color=RED, ha="left",
-                va="bottom", linespacing=1.15,
-                arrowprops=dict(arrowstyle="-", lw=0.5, color=RED,
-                                shrinkA=1.5, shrinkB=1.5))
+    ax.text(175, 2.20, "band dearer", fontsize=6, color=MUTED, va="top", zorder=6,
+            bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none"))
+    ax.text(175, 0.43, "band cheaper", fontsize=6, color=MUTED, va="bottom",
+            zorder=6, bbox=dict(boxstyle="square,pad=0.08", fc="white",
+                                ec="none"))
 
     # ---------------- right: the confound -----------------------------------
     lines = [r["store_lines"] for r in s["rows"]]
@@ -114,18 +108,12 @@ def main():
     ax2.set_xlim(3.0e5, 1.1e7)
     ax2.set_ylim(0.25, 1.20)
     ax2.set_yticks([0.4, 0.6, 0.8, 1.0])
-    ax2.set_xticks([4e5, 1e6, 3e6, 6e6])
-    ax2.set_xticklabels(["0.4M", "1M", "3M", "6M"])
+    ax2.set_xticks([4e5, 3e6])
+    ax2.set_xticklabels(["0.4M", "3M"])
     ax2.xaxis.set_minor_locator(mticker.NullLocator())
-    ax2.set_xlabel("store, lines")
+    ax2.set_xlabel("store, lines", labelpad=1.0)
     ax2.set_ylabel("$T_B/T_R$", labelpad=1.5)
-    ax2.text(0.045, 0.975, "one cell: $n=412{,}875$,\n$k=75{,}556$",
-             transform=ax2.transAxes, fontsize=5.7, color=MUTED, va="top",
-             linespacing=1.2)
-    ax2.text(0.97, 0.055, "$c_B$ %.1f$\\to$%.1f ns\n$c_R$ flat %.1f"
-             % (cB[0], cB[-1], s["rows"][0]["c_R_ns"]),
-             transform=ax2.transAxes, fontsize=5.6, color=RED, va="bottom",
-             ha="right", linespacing=1.25)
+    # The caption names the cell; a 0.8 in panel has no room for it too.
 
     for a in (ax, ax2):
         a.tick_params(length=2, width=0.6, pad=1.6)

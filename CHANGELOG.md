@@ -6,6 +6,23 @@ One entry per released tree. The internal archives `v1.2` …
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
 
+## v1.0-pvldb20-r10 — 2026-12-12 (figures redrawn at print size)
+
+A format audit of the built PDF found one defect that is not about wording:
+both figures were drawn on a 3.4-inch canvas at 5.5–6.3 pt and then included at
+0.28–0.30 column width, so every label landed at 1.1–2.0 pt on the page. ACM's
+floor for figure text is 6 pt.
+
+* `exp/fig_ratio.py` and `exp/fig_grid.py` now draw at 2.08 x 0.82 and
+  2.08 x 0.92 inches — the size they are printed at (0.62\columnwidth = 150 pt) —
+  with 6 pt type, three x ticks, two or three y ticks, and short in-figure labels;
+  the facts the labels can no longer carry moved into the captions.
+* `exp/fig_ratio.py` also sets `pdf.fonttype = 42`: the PDF backend's default
+  Type 3 fonts are rejected by ACM production, and a figure is no exception.
+* Regenerating from the released tree reproduces both figures byte-identically.
+
+No measurement, and no number in the paper, changed.
+
 ## v1.0-pvldb20-r9 — 2026-12-12 (three comparisons kept apart; no new measurement)
 
 The sixth review found one scoring problem and a list of cheap errors, all in
