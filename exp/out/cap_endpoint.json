@@ -1,0 +1,45 @@
+{
+  "band_flips": [
+    2,
+    3
+  ],
+  "counterfactual_extra": [
+    1
+  ],
+  "counterfactual_theta_equals_cap": [
+    1,
+    2
+  ],
+  "expected": [
+    2,
+    3
+  ],
+  "line_at_new_cap_in_flips": true,
+  "line_at_old_cap_in_flips": false,
+  "line_at_old_cap_plus_one_in_flips": true,
+  "new_cap": 7,
+  "ok": true,
+  "old_cap": 5,
+  "override_band": [
+    2
+  ],
+  "override_scan": [
+    2
+  ],
+  "override_suppresses": true,
+  "paths_agree": true,
+  "scan_flips": [
+    2,
+    3
+  ],
+  "theta_new": 8,
+  "theta_old": 6,
+  "units": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ]
+}

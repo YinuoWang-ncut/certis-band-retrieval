@@ -305,12 +305,29 @@ three move by a few percent while the asserted five do not move at all.
 `exp/utilization.py` is the v9 answer to that model: it takes the population
 from CMS's own utilisation release instead of inverting one, and reports, per
 move, a decision that follows from the published aggregate alone (necessarily
-empty / forced overtake / inside on the mean / undecided). It needs two files
-`fetch.py` does not fetch -- `mup_phy_2024_prov_svc.csv` and
-`mup_phy_2024_geo.csv` from `data.cms.gov`'s Medicare Physician & Other
-Practitioners, CY2024 release (~10 GB unpacked; not CPT-restricted, but too
-large to hash into this manifest) -- so `exp/utilization.json`, the reference
-run over 9.78M rows, ships in its place.
+empty / forced overtake / inside on the mean / undecided). It reads two files
+`fetch.py` does not fetch, both from `data.cms.gov`, Medicare Physician & Other
+Practitioners, CY2024 (dataset resource `92396110-2aed-4d63-a6a2-5d6207d46a29`):
+
+| CMS release | file | bytes | what the paper takes |
+| --- | --- | --- | --- |
+| by Provider and Service, `PHY_R26_P05_V10_D24` | `PHY_R26_P05_V10_D24_Prov_Svc.csv` | 3,250,282,192 | `Tot_Srvcs` as $S$, `Tot_Bene_Day_Srvcs` as $B$, per (NPI, HCPCS) |
+| by Provider, `MUP_PHY_R26_P05_V10_D24` | `MUP_PHY_R26_P05_V10_D24_Prov.csv` | 508,819,864 | cross-check of `Tot_Srvcs` per NPI |
+
+The exact bytes are `https://data.cms.gov/sites/default/files/2026-05/`
+`b5ebab5a-f490-418a-9bce-4b9f31419356/PHY_R26_P05_V10_D24_Prov_Svc.csv`; CMS
+reissues these files under a new release code, so the pinning is by release code
+and byte size, not by hash -- a 3.25 GB file is outside what a git tree should
+carry, and a hash of it could not be checked against a reissue anyway.
+`Tot_Bene_Day_Srvcs` counts distinct beneficiary/day pairs, so a group's line
+count is at least $B$; that is the hypothesis of `exp/empty_cases.py`, and
+`Tot_Benes` (distinct beneficiaries) is **not** used, since one beneficiary can
+take every unit on one line.
+
+What is hashed is what we ship: `exp/empty_cases.csv` (the thirteen cases and
+their slacks) and `exp/utilization.json` carry SHA-256 in `manifest.sha256`, so
+a reader can check our arithmetic without the 3.25 GB file, and re-derive the
+counts with it.
 
 ## Two places where the artifact disagrees with a careless reading
 

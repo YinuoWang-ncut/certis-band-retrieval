@@ -6,6 +6,42 @@ One entry per released tree. The internal archives `v1.2` …
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
 
+## v1.0-pvldb20-r8 — 2026-12-12 (endpoints, provenance, and one baseline that flips)
+
+The fifth review named four things that had to be settled before submission and
+three that were cheap. All seven are here; no new measurement was run.
+
+* **The cap endpoint is stated, and tested.** A MUE rule is published as
+  `units <= C`; the paper's flip condition is `x >= theta`. On the integer axis
+  these agree exactly under `theta = C + 1`, which is now said once in Sec. 2.1
+  and once in Sec. 6.3, and `tests/test_cap_endpoint.py` checks a store whose
+  units run through `C` and `C + 1` from both sides: the scan and the band agree
+  on the same flip set, a line at exactly `C` is in neither, and reading theta as
+  `C` would add a record at the old cap (the counterfactual is in
+  `exp/out/cap_endpoint.json`). MAI-1 rules are judged per claim line; MAI-2/3
+  rules are judged on date-of-service aggregates and enter only as a source of
+  threshold movement, which the paper now says.
+* **Fitted floors and measured crossings are kept apart.** 594 and 1,005 are one
+  order-controlled tuple's derived floors; the abstract no longer presents them
+  as bounds on execution, `n* = 4,097` is labelled a model crossing at the stated
+  density, and "safe in sign" is gone---the one-store grid over-admits on 14
+  cells, two of them outside the +-20% tie band. At `n = 394` the paper now says
+  that `kappa n = 84` is a gross budget and that net of `dp = 127` it is negative.
+* **Table 2 says what it measured.** The caption gives the correction rate's
+  denominator (1% of the rule set per batch, ~10 of 10^3 rules, 60 batches) and
+  states that the routed row is an archived measurement under the pre-fix rule,
+  not re-timed, with 28 of the 600 corrections moving under the corrected one.
+* **Provenance.** The abstract counts 27 public rule files including six observed
+  MUE releases; the three zero-flip timings are described as stores built from
+  published (S, B) columns, the aggregate deciding emptiness; and the two CMS
+  columns are named in Sec. 6.5. The README pins the 3.25 GB CY2024 release by
+  dataset resource, release code and byte size, with the two columns used and the
+  reason `Tot_Benes` is not one of them.
+* **Title and abstract.** "A Scope-Aware Benchmark" replaces "Measured Floor".
+  The abstract leads with the baseline that flips the decision.
+* **Page limit** still holds: body and acknowledgements end on p12, references
+  run from p12 onto p13.
+
 ## v1.0-pvldb20-r7b — 2026-12-11 (the code was still choosing with Eq. (10))
 
 `certis.py` applied the probe-inclusive form after probing: `k + DP < KAPPA*n`
