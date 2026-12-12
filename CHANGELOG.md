@@ -6,6 +6,36 @@ One entry per released tree. The internal archives `v1.2` …
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
 
+## v1.0-pvldb20-r11 — 2026-12-12 (the CMS input list, corrected against a cold run)
+
+The README named the wrong second table. It listed the by-Provider release
+(`MUP_PHY_R26_P05_V10_D24_Prov.csv`, 508,819,864 bytes) as the file
+`utilization.py` reads, and pointed at the by-Provider file's URL; the code reads
+the by-Geography-and-Service release (`MUP_PHY_R26_P05_V10_D24_Geo.csv`,
+42,078,094 bytes), whose `National` rows carry `Tot_Srvcs`,
+`Tot_Bene_Day_Srvcs` and `Tot_Rndrng_Prvdrs` per code. A reader who followed the
+README crashed in `csv` with `field larger than field limit`, which reads as a
+broken script rather than a wrong input.
+
+* README: the two files it actually needs, with release codes, byte counts and
+  both URLs, and an explicit statement that the by-Provider file is not read.
+* `data/fetch.py --cms`: downloads those two releases and refuses one whose byte
+  count differs, since the pin is the release code and the size, not a hash.
+* `exp/utilization.py`, `exp/empty_cases.py`: `csv.field_size_limit` raised for
+  the quoted charge columns, and a wrong table now exits with a sentence naming
+  the release it expected instead of a `KeyError` or a `csv` error.
+* Both writers now open their output with `newline="\n"`, so `utilization.json`
+  hashes the same on Windows and Linux. The shipped copy was regenerated with
+  this fix; its bytes are unchanged from the published run.
+* Ship `exp/empty_cases.csv` (13 rows) and `manifest.sha256`, which the README
+  had been promising: the thirteen certified cases and their slacks, hashed
+  together with `exp/utilization.json`, so the arithmetic can be checked without
+  the 3.25 GB table.
+* Re-derived end to end at the pinned files: `utilization.py` reproduces
+  `exp/utilization.json` byte for byte (9,781,673 rows read), `empty_cases.py`
+  re-certifies 13 of 98 upward moves, `reproduce.py --no-data` and
+  `tools/audit.py` still pass.
+
 ## v1.0-pvldb20-r10 — 2026-12-12 (figures redrawn at print size)
 
 A format audit of the built PDF found one defect that is not about wording:

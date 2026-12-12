@@ -79,11 +79,16 @@ if not (os.path.exists(PROV) and os.path.exists(GEO)):
 
 def read_groups(codes):
     """(npi, hcpcs) -> [units, bene_days], for the codes we need only."""
+    csv.field_size_limit(1 << 26)      # this table quotes long charge fields
     g = collections.defaultdict(lambda: [0, 0])
     n = 0
     with io.open(PROV, encoding="utf-8-sig", newline="") as f:
         rd = csv.reader(f)
         head = next(rd)
+        if not set(WANT) <= set(head):
+            raise SystemExit(
+                "%s is not the by Provider and Service release: expected "
+                "columns %s, found %s" % (PROV, ", ".join(WANT), ", ".join(head[:6])))
         ix = {k: head.index(k) for k in WANT}
         i_npi, i_c, i_s, i_d = ix["Rndrng_NPI"], ix["HCPCS_Cd"], ix["Tot_Srvcs"], ix["Tot_Bene_Day_Srvcs"]
         for row in rd:
@@ -112,8 +117,14 @@ def _num(x):
 def read_national():
     """HCPCS -> (total units, total bene-days, providers), from the geography file."""
     nat = collections.defaultdict(lambda: [0, 0, 0])
+    csv.field_size_limit(1 << 26)
     with io.open(GEO, encoding="utf-8-sig", newline="") as f:
         rd = csv.DictReader(f)
+        if "Rndrng_Prvdr_Geo_Lvl" not in (rd.fieldnames or []):
+            raise SystemExit(
+                "%s is not the by Geography and Service release: it has no "
+                "Rndrng_Prvdr_Geo_Lvl column. The by-Provider file is a "
+                "different table; see README." % GEO)
         for r in rd:
             if r["Rndrng_Prvdr_Geo_Lvl"] != "National":
                 continue
@@ -137,7 +148,7 @@ def main():
         res = {"skipped": True,
                "reason": "CY2024 Medicare Physician & Other Practitioners release not "
                          "present; run data/fetch.py (3.3 GB, optional for the rest)"}
-        with io.open(OUT, "w", encoding="utf-8") as f:
+        with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
             json.dump(res, f, indent=1)
         print("SKIP: %s" % PROV)
         return res
@@ -289,7 +300,7 @@ def main():
     }
 
     print(json.dumps({k: v for k, v in res.items() if k != "verdicts"}, indent=1))
-    with io.open(OUT, "w", encoding="utf-8") as f:
+    with io.open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1)
     print("wrote", OUT)
     return res

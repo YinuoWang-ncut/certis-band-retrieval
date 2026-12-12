@@ -23,9 +23,12 @@ Columns: code,q,from,to,l,groups,min_slack,certified_empty
   min_slack      min over groups of l - 1 - S_g + B_g;  > 0  <->  empty
   certified_empty  1 iff min_slack > 0
 
-Inputs are the same two releases exp/utilization.py reads (set CERTIS_DATA):
-  data/cms/mup_phy_2024_prov_svc.csv
+Inputs (set CERTIS_DATA):
+  data/cms/mup_phy_2024_prov_svc.csv   the by Provider and Service release
   data/mue/mue_<q>_pra.zip   for q in 2025q1 2025q4 2026q1..q4
+The geography release is not read here: a band is empty per code when every
+observed (NPI, HCPCS) group of that code is, and the groups are in the
+provider-service table.
 Output: exp/empty_cases.csv
 """
 import collections
@@ -56,10 +59,15 @@ def num(x):
 
 def read_groups(codes):
     """(npi, hcpcs) -> [units, bene_days], restricted to the codes we need."""
+    csv.field_size_limit(1 << 26)      # this table quotes long charge fields
     g = collections.defaultdict(lambda: [0, 0])
     with io.open(PROV, encoding="utf-8-sig", newline="") as f:
         rd = csv.reader(f)
         head = next(rd)
+        if not set(WANT) <= set(head):
+            raise SystemExit(
+                "%s is not the by Provider and Service release: expected "
+                "columns %s, found %s" % (PROV, ", ".join(WANT), ", ".join(head[:6])))
         ix = {k: head.index(k) for k in WANT}
         i_npi, i_c = ix["Rndrng_NPI"], ix["HCPCS_Cd"]
         i_s, i_d = ix["Tot_Srvcs"], ix["Tot_Bene_Day_Srvcs"]

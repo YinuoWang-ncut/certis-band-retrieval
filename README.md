@@ -64,12 +64,12 @@ thing in the table that is not pinned.
 
 | step | command | needs | reference box | you should see |
 |---|---|---|---|---|
-| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 60 scripts, every one accounted for` |
+| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 66 scripts, every one accounted for` |
 | theorem witnesses | `python tests/test_theorems.py` | nothing (stdlib) | 0.1 s | `11 / 11 passed` |
 | five stages on the shipped corpus | `python exp/synth_e2e.py` | numpy | 0.7 s | `OK: every flip reproduced, none invented` |
 | every corpus-free number | `python reproduce.py --no-data` | numpy, duckdb, matplotlib, pyarrow | 94 s | `all assertions hold`, exit 0 |
 | fetch the 27 releases | `python data/fetch.py` | network, ~250 MB | network-bound | 27 SHA-256 lines, each matching `data/manifest.csv` |
-| everything | `python reproduce.py` | the 27 files, plus the ~10 GB utilisation release for `utilization.py` and `empty_cases.py` | adds six corpus blocks; the utilisation release dominates | `all assertions hold` |
+| everything | `python reproduce.py` | the 27 files, plus the 3.3 GB utilisation release (`data/fetch.py --cms`) for `utilization.py` and `empty_cases.py` | adds six corpus blocks; the utilisation release dominates | `all assertions hold` |
 | six bare layouts, re-timed | `python exp/n0_holdout/n0_holdout.py` | a JDK | ~90 s | the six layouts of §V-C re-measured, not read from the stored file |
 
 No GPU, no database server and no cluster: `certis.py` is numpy only, the engine
@@ -311,18 +311,30 @@ Practitioners, CY2024 (dataset resource `92396110-2aed-4d63-a6a2-5d6207d46a29`):
 
 | CMS release | file | bytes | what the paper takes |
 | --- | --- | --- | --- |
-| by Provider and Service, `PHY_R26_P05_V10_D24` | `PHY_R26_P05_V10_D24_Prov_Svc.csv` | 3,250,282,192 | `Tot_Srvcs` as $S$, `Tot_Bene_Day_Srvcs` as $B$, per (NPI, HCPCS) |
-| by Provider, `MUP_PHY_R26_P05_V10_D24` | `MUP_PHY_R26_P05_V10_D24_Prov.csv` | 508,819,864 | cross-check of `Tot_Srvcs` per NPI |
+| by Provider and Service, `PHY_R26_P05_V10_D24_Prov_Svc` | `PHY_R26_P05_V10_D24_Prov_Svc.csv` | 3,250,282,192 | `Tot_Srvcs` as $S$, `Tot_Bene_Day_Srvcs` as $B$, per (NPI, HCPCS) |
+| by Geography and Service, `MUP_PHY_R26_P05_V10_D24_Geo` | `MUP_PHY_R26_P05_V10_D24_Geo.csv` | 42,078,094 | its `National` rows give $S$, $B$ and `Tot_Rndrng_Prvdrs` per code |
 
-The exact bytes are `https://data.cms.gov/sites/default/files/2026-05/`
-`b5ebab5a-f490-418a-9bce-4b9f31419356/PHY_R26_P05_V10_D24_Prov_Svc.csv`; CMS
-reissues these files under a new release code, so the pinning is by release code
-and byte size, not by hash -- a 3.25 GB file is outside what a git tree should
-carry, and a hash of it could not be checked against a reissue anyway.
+The by-Provider release (`MUP_PHY_R26_P05_V10_D24_Prov.csv`, 508,819,864 bytes)
+is **not** read: the national rows of the geography release already carry the
+provider count, and reading the 3.25 GB table for it would cost an hour to
+recover a column that is already summarised. Save the two files above as
+`data/cms/mup_phy_2024_prov_svc.csv` and `data/cms/mup_phy_2024_geo.csv`, or run
+
+    python data/fetch.py --cms
+
+which downloads them, checks the byte count against the table, and refuses a
+file whose size differs (CMS reissues these under a new release code, so the
+pin is the code and the size, not a hash). The two URLs are
+`https://data.cms.gov/sites/default/files/2026-05/`
+`b5ebab5a-f490-418a-9bce-4b9f31419356/PHY_R26_P05_V10_D24_Prov_Svc.csv` and
+`https://data.cms.gov/sites/default/files/2026-05/`
+`e534c74b-79b8-4892-8a95-5a17e2dfec9f/MUP_PHY_R26_P05_V10_D24_Geo.csv`.
+
 `Tot_Bene_Day_Srvcs` counts distinct beneficiary/day pairs, so a group's line
 count is at least $B$; that is the hypothesis of `exp/empty_cases.py`, and
 `Tot_Benes` (distinct beneficiaries) is **not** used, since one beneficiary can
-take every unit on one line.
+take every unit on one line. Both scripts need the same two tables; neither
+needs the by-Provider file.
 
 What is hashed is what we ship: `exp/empty_cases.csv` (the thirteen cases and
 their slacks) and `exp/utilization.json` carry SHA-256 in `manifest.sha256`, so
