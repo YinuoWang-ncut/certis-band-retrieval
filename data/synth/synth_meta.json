@@ -1,0 +1,28 @@
+{
+  "files": {
+    "synth_claims.csv": {
+      "bytes": 618699,
+      "sha256": "cf0ca0248899f7115f5d5783d39fe59f808b055d4f828b4b78493be5b8cd2937"
+    },
+    "synth_corrections.csv": {
+      "bytes": 1605,
+      "sha256": "3101cbe24f8a737610ccca20767fbf0905d4ff91a798ea653bcf4943ce4ca366"
+    },
+    "synth_pairs.csv": {
+      "bytes": 230,
+      "sha256": "2a97760581a3080ed13db00f0c887d93523d619b143e4bd2d436bf415fb86af3"
+    },
+    "synth_rules.csv": {
+      "bytes": 150,
+      "sha256": "509471241c9c0500c3f2793c173712e3b692737dc2d51c20975c13e349ba95e5"
+    }
+  },
+  "n_cap_rules": 24,
+  "n_codes": 200,
+  "n_corrections": 86,
+  "n_groups": 9000,
+  "n_lines": 19275,
+  "n_pairs": 36,
+  "seed": 20261207,
+  "withheld": "no CMS record, no CPT descriptor, no beneficiary data"
+}

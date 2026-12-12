@@ -46,6 +46,7 @@ numbers look better if violated:
    scan is charged to the system.  A policy that learned for nothing would win
    every experiment it took part in.
 """
+import os
 import time
 
 import numpy as np
@@ -56,29 +57,34 @@ AMT_STEP = 1 << 40    # (code,amt) key stride
 OVERRIDE_P = 0.18     # measured: 18% of groups carry an overridable edit
 
 # --------------------------------------------------------------------- veto
-# A scope small enough that the band cannot win for any k >= 0 does not need a
-# probe: |scope| is one array read (cptr[c+1]-cptr[c]) while k costs two
-# bisections on the sorted key.  Two thresholds live below and answer two
-# different questions -- which is why Sec. V-E prints both and why the guard
-# must take the second:
+# Two thresholds, two questions, and only one of them may route AFTER a probe
+# (paper: Eq. 9 is the selector, Eq. 10 the comparison against an unprobed
+# recompute):
 #
-#   N0_POST = p/kappa   where the band stops winning GIVEN that the probe is
-#                       already paid (k + p < kappa n).  Paper: 451.
-#   N0_PRE  = dp/kappa  where PROBING stops paying for itself, even in the best
-#                       case that the probe would reveal k = 0 (k + dp <
-#                       kappa n).  Paper: 717, same row as "dp in rows".
+#   post-probe   k + dp < kappa n        the probe is already paid, so Q cancels
+#   probe-free   k + dp + Q/c_B < kappa n  against a recompute that never probes
+#   no-probe floor   n <= dp/kappa        no candidate count admits the band,
+#                                         even at k = 0 (paper: 594, or 451 on
+#                                         the recorded record)
 #
-# The two differ because the band branch reuses the probe (see _band_cap_pair's
-# `cand`), so the only thing a probe can buy is (tR - tB) - Q, whose maximum
-# over k is F_B - F_R - Q + c_R n.  That is negative for n <= N0_PRE and
-# positive above it: the guard is not a heuristic, it is the optimum of the
-# model it is derived from.
-KAPPA = 0.4414        # canonical, w12's 300 paired corrections
-DP = 316.0            # candidates, = (F_B - F_R + Q) / c_B
-P_POST = 199.0        # candidates, ex-post floor, p = dp - Q/c_B
-N0_POST = 451         # p / kappa, rounded as the paper prints it
-N0_PRE = 716          # dp / kappa = 8.1us / 11.3ns per row
-# keep exp/veto_rule.py in step with these four numbers; veto600.py asserts it
+# The two calibration records of Table 4 are both here; CERTIS_RECORD selects
+# one and nothing mixes them.  The archived runs under exp/ were produced with
+# the recorded record before the split; re-running today defaults to the
+# order-controlled record that Table 4 calls normative.
+CALIB = {
+    "order-controlled": dict(kappa=7.31 / 34.106, dp=(16.517 - 12.172) * 1e3 / 34.106,
+                             q_rows=3.0e3 / 34.106),
+    "recorded":         dict(kappa=11.3 / 25.6, dp=(19.9 - 14.8) * 1e3 / 25.6,
+                             q_rows=3.0e3 / 25.6),
+}
+RECORD = os.environ.get("CERTIS_RECORD", "order-controlled")
+KAPPA = CALIB[RECORD]["kappa"]          # 0.214 / 0.441
+DP = CALIB[RECORD]["dp"]                # candidates, verification only: 127 / 199
+QROWS = CALIB[RECORD]["q_rows"]         # the probe in candidate units: 88 / 117
+P_POST = DP                             # Eq. 9, Q cancelled
+N0_POST = round(DP / KAPPA)             # verification-only floor: 594 / 451
+N0_PRE = round((DP + QROWS) / KAPPA)    # probe-inclusive floor: 1,005 / 717
+# keep exp/veto_rule.py in step with these numbers; veto600.py asserts them
 
 
 # --------------------------------------------------------------------- store
@@ -473,13 +479,15 @@ class Certifier:
             return "R", None, 1.0
         # --- the criterion, with the veto sitting in front of the probe ------
         # Two policies, one difference: CERTIS-veto answers the metadata
-        # question first (|scope| <= N0_PRE) and therefore pays no probe, while
-        # CERTIS-crit probes every cap correction and would have been the
-        # "router" the paper describes.  Keeping both is what lets the
-        # comparison be "veto vs no veto" and not "veto vs a strawman".
+        # question first (|scope| <= N0_POST) and therefore pays no probe, while
+        # CERTIS-crit probes every cap correction and applies the post-probe
+        # form of Eq. (9), where the probe cancels because both branches pay it.
+        # Eq. (10), the probe-inclusive comparison against an unprobed
+        # recompute, is the pre-probe veto, not a selector; using it after a
+        # probe over-refuses the band by Q/c_B candidates.
         if self.policy in ("CERTIS-crit", "CERTIS-veto"):
             ns = self.s.scope_len(corr.code)
-            if self.policy == "CERTIS-veto" and ns <= N0_PRE:
+            if self.policy == "CERTIS-veto" and ns <= N0_POST:
                 self.counters["veto"] += 1
                 return "R", None, float("nan")
             lo, hi = sorted((corr.old, corr.new))
@@ -488,7 +496,7 @@ class Certifier:
             k_n = int(len(cand))
             frac = k_n / max(ns, 1)
             self.learned[corr.key()] = frac
-            if k_n + DP < KAPPA * ns:
+            if k_n + P_POST < KAPPA * ns:
                 return "B", cand, frac
             return "R", None, frac
         k = corr.key()

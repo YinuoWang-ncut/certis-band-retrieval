@@ -48,6 +48,12 @@ ROWS = {
         (E, "the rank probe re-expressed in the units of eq. (6)"),
     "exp/n0_impl/dline.py":
         (E, "solves eq. (6) for the decision term on the V-E table"),
+    "exp/synth_e2e.py":
+        (E, "five stages on data/synth; every flip checked, no CMS tables"),
+    "exp/scope_vs_D.py":
+        (E, "Sect. V-A's four scopes at five store sizes; the |D| sensitivity"),
+    "exp/fig_grid.py":
+        (P, "the two panels of Fig. 1, from the stored records"),
     # ---- on the entry point, corpus-gated (make full) ---------------------
     "exp/degree.py":
         (C, "degree of the real edit set; needs data/mue and data/cms"),
@@ -71,7 +77,7 @@ ROWS = {
     "exp/grid_fixedD.py":
         (P, "the 70-cell grid at fixed |D|; supersedes the calibration confound"),
     "exp/same_store.py":
-        (P, "one store, one |D|, one layout, measured side by side"),
+        (E, "the fixed-|D| grid: 70 cells in one store; its stored run is asserted"),
     "exp/certificate_reach.py":
         (P, "how far the emptiness certificate reaches, and the S/B correlation"),
     "exp/corpus_point.py":
@@ -125,6 +131,16 @@ ROWS = {
         (L, "withdrawn: one repetition of the 16.7M cell, wrong protocol"),
     "exp/n0_impl/legacy_withdrawn/scale_16m_reps.py":
         (L, "withdrawn with scale_16m.py; kept so the withdrawal is auditable"),
+    "exp/units_bound.py":
+        (E, "line-level band ceiling against the day count; every certificate recomputed"),
+    "exp/grid_regret.py":
+        (E, "the 24-cell and 70-cell grids scored apart, with regret per cell"),
+    "exp/lopo.py":
+        (E, "leave-one-process-out over the 23 recorded series; reads, does not re-time"),
+    "exp/zero_output.py":
+        (E, "empty band against a nonempty fully masked band, one store"),
+    "exp/build_amort.py":
+        (E, "build time, space per row and the amortisation count"),
     # ---- tooling, not experiments ---------------------------------------
     "tools/audit.py":
         (H, "this ledger: three-way consistency, exits non-zero on a regression"),

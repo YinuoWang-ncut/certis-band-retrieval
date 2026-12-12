@@ -6,6 +6,225 @@ One entry per released tree. The internal archives `ICDE2028_artifact_v1.2` …
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
 
+## v1.0-pvldb20-r7b — 2026-12-11 (the code was still choosing with Eq. (10))
+
+`certis.py` applied the probe-inclusive form after probing: `k + DP < KAPPA*n`
+with `DP = 316`, which is Eq. (10), although the paper had just been changed to
+say Eq. (9). The selector is now `k + P_POST < KAPPA*n` with `P_POST = DP`
+(verification only). Consequences, all recorded here:
+
+* 28 of the 600 archived corrections change branch (band 172 vs 144). The paper
+  states this in the ablation and labels Table 2's adaptive row the conservative
+  variant; that run predates the fix and is not re-timed.
+* `CALIB` now holds both records and `CERTIS_RECORD=recorded|order-controlled`
+  (default order-controlled) selects one; kappa, Delta-p, probe rows, both
+  floors and the veto all derive from it. No constant is typed twice.
+* `exp/out/synth_e2e.json` and the matching `expected.json` block were
+  re-recorded under the corrected selector (routed band/recompute 2 / 80,
+  above-floor 2 / 9, flips unchanged at 6,342). `reproduce.py --no-data` passes.
+
+## v1.0-pvldb20-r7 — 2026-12-11 (a fourth review: one record through everything)
+
+No new measurement. The thresholds, the census and one table row were recomputed
+from records already in the archive, and 959 was retired.
+
+* **959 retired.** It was the per-record median from the 14-run normalisation in
+  `exp/alt600.py`, read against a 23-run tuple. The abstract now quotes 594
+  (verification only) and 1,005 (probe charged); nothing in the paper uses a
+  threshold that is not one tuple's.
+* **Census recounted.** `exp/out/tuples.json` -> `census_600`: 430 at or below
+  1,005, 401 at or below 594, 170 and 199 above. The 427/173 pair is retired with
+  the 959 it was computed at. The text keeps the retrospective classification.
+* **Table 5 is verification-only.** Caption corrected; the CERTIS row's k* moves
+  from -121 (which used 959) to -43 = 0.214(394-594). The probe-inclusive floor
+  stays in Table 4.
+* **Eq. (9) in the algorithm.** `s4_certis.tex` cited Eq. (10) twice for the
+  selector; both cite Eq. (9) now.
+* **Theorem 4.7:** `M = |A_r|` throughout part (c), proof and corollary; `m`
+  reserved for `|N_r|`; part (b)'s jump language corrected.
+* **Fig. 2:** the marks are attributed to the order-controlled record; the text
+  no longer claims one crossing.
+* **Def. 4.2:** the subset claim is for parameter moves.
+* Body and acknowledgements end on p12; references on p13; abstract 250 words.
+
+## v1.0-pvldb20-r6 — 2026-12-11 (a third review: cost tuples, one build accounting, page limit)
+
+No new measurement. Two tables were rebuilt from records the archive already held,
+one script changed its reduction, and the build figure of r4 is withdrawn.
+
+* **Two calibration tuples, printed (Table 4).** `exp/out/tuples.json` is new: the
+  recorded scan-first tuple (14.8 / 19.9 us, 11.3 / 25.6 ns -> kappa 0.441, Delta-p
+  199, floors 451 / 717) and the order-controlled tuple over 23 runs (12.17 / 16.52
+  us, 7.31 / 34.11 ns -> kappa 0.214, Delta-p 127, floors 594 / 1,005), each with its
+  own accounting. The "three floors from one tuple" sentence is deleted; 959 is
+  labelled as the descriptive median of the per-record floors.
+* **The 77.0 us / 25.3-correction break-even is withdrawn.** That figure came from
+  `exp/bigscope.json`, the bare kernel with the mask and override disabled, and was
+  being read next to Fig. 2, which is the masked pipeline. `exp/fig_ratio.py` now
+  reduces one run once (`median(tB)/median(tR)`) and emits `tR_us`, `tB_us`,
+  `saving_us`; Table 6 takes its two arms from that, and the build column from
+  `exp/build_amort.json`: the band wins at 6,969 rows by 3.4 us and at 44,606 by
+  12.0 us (83 and 162 corrections to break even); at 412,875 rows and at 197 rows the
+  difference is a loss or below the floor, so no count repays.
+* **Eq. (9) and Eq. (10) are separated in words.** (9) is the post-probe choice, with
+  Q cancelling; (10) is a pre-probe veto rule, and the paper no longer treats it as a
+  selection rule.
+* **The 427 count is a retrospective classification.** The text says at the point of
+  use that Table II does not run with that veto enabled.
+* **Thm. 4.7 and notation.** `M = |A_r|` with the normalization scope named apart;
+  the single-rule contract carries its condition; `V_r` -> `S_r`; the pending
+  interval is the half-open `[theta-, theta+)` in O(1).
+* **Page limit.** Body and acknowledgements end on page 12; page 13 is references.
+
+## v1.0-pvldb20-r4 — 2026-12-11 (a second review: cost accounting, units, and the page limit)
+
+The r4 revision closes the second review's consistency findings. No measurement
+was re-run; four numbers the archive already held are now quoted in the text, one
+table was added, and one script prints a summary it had been computing.
+
+* **One accounting for the build.** Table 6 (build, space, break-even) is new and
+  `exp/build_amort.py` supplies every cell: 24 B/row throughout, 20.6 us at n = 197,
+  280.7 us at 6,969, 1,949.9 us at 44,606 (43.7 ns/row) with a 77.0 us
+  per-correction saving repaid after 25.3 corrections, 27,512.6 us at 412,875. The
+  matched condition is now stated in the text: one store, one layout, the build
+  rule of §6.1, verification only, probe excluded, maintenance charged separately,
+  and 25.3 a point estimate rather than a confidence bound. Space grows with the
+  index, not with n, which is why `exp/build_amort.py` reports it per row.
+* **The zero-output claim is scoped to a regime.** The generated flip-dense replay
+  characterizes one regime, not a universal upper bound: the empty band costs 6.0 us
+  against 16.1, the nonempty fully masked correction 80.6/85.8 us against 66.5/170.8.
+  §6.5 reports the two mechanisms apart (`exp/zero_output.py`, unchanged).
+* **The scope census behind the veto sentence.** The 600 corrections run from 272 to
+  5,731 rows: 427 at or below the floor n0 = 959, 173 above it. The sentence that
+  claimed every cell sat below the floor is gone; the median does, and 173 do not.
+* **LOPO reports macro and pooled.** `exp/lopo.py` now prints and stores
+  `lopo_agree_pooled` (82.3% over 13,800 decisions), `lopo_agree_macro` and
+  `n_decisions`, alongside the per-process range 77.8-88.7 and the 81.0% median.
+* **Figure 2's axis.** The caption now says the published per-code populations are
+  beneficiary-days used as numerical sizes for generated claim-line scopes; the
+  line counts are not observed.
+* **Reproduction scope, stated precisely.** `--no-data` reproduces the
+  corpus-independent experiments; corpus-derived counts need the fetched public
+  files; `--synthetic` reproduces the generated-workload experiments. The README,
+  this entry and the manuscript's acknowledgments now say the same thing.
+* **The page limit.** Body and acknowledgments end on page 12; page 13 carries
+  references only, as PVLDB requires. Nothing was set in a smaller size to achieve
+  it: the duplicated ceiling claim, the routing paragraph that repeated §6.5, and
+  the development history of the old veto counts were deleted.
+
+## v1.0-pvldb20-r3 — 2026-12-11 (probe accounting, one unit, and five analyses over records already here)
+
+The r3 revision answers the review's cost-model objections without re-running a
+duel. One accounting for the probe, one unit for the candidate count, and five
+analyses over records the archive already carried; every number quoted in the
+manuscript is either unchanged or reproduced here.
+
+* **The probe is a position, not a term in path R.** Eq. (8) charges $Q$ to no
+  path; the criterion is stated three times — verification (probe-free), a fixed
+  band that pays the probe, and a router that pays it before choosing, where it
+  cancels. Three floors follow from one tuple: 547 rows from the probe, 930 from
+  the fixed costs (the medians report 959), 1,477 from a router. `exp/cost_model.py`
+  is unchanged; the derivation is spelled out in `docs/claim-to-code.md`.
+* **One unit for the candidate count.** `exp/units_bound.py` replaces the day-level
+  ceiling `min(N, S/l)` with the line-level `floor(S/l)` against the conservative
+  denominator `N`: the day-level ceiling saturates on 291 of the 426 in-regime
+  moves, the line-level one exceeds the day count on 266, and every certificate
+  holds — 10 certified, 416 silent, 0 refused.
+* **Two grids scored apart, with regret.** `exp/grid_regret.py`: beyond the tie
+  band on the 24-cell grid, 14 of 15 agree with one false refusal and no false
+  admission (86.5 us of regret); on the 70-cell single-store grid, 14 false
+  admissions, 2 of them outside ±20%, 2.08 ms of regret. The manuscript now
+  reports the time each wrong decision costs, not agreement alone.
+* **Leave-one-process-out.** `exp/lopo.py` fits the tuple on 22 of the 23 recorded
+  processes and scores the 23rd: median 81.0% (77.8–88.7) over 13,800 decisions,
+  1,090 false admissions and 1,348 false refusals, 17.1 ms of extra time — 5.6% of
+  the summed scope recompute, 4.6 us at the median misroute. The within-run figure
+  is reported as a calibrated replay agreement, not as held-out accuracy.
+* **Zero output is two regimes.** `exp/zero_output.py` separates an empty band
+  (6.0 us against a 16.1 us scan on a 44,606-row scope) from a nonempty, fully
+  masked band (80.6 us against 66.5), which a flip-dense replay cannot.
+* **What the copy costs.** `exp/build_amort.py`: 44 ns and 24 bytes per row,
+  1.9 ms and 1.1 MB at 44,606 rows, repaid after 25 corrections at the one
+  published size where the band wins, and never at the other three.
+* **Two tables left the manuscript** and their numbers moved into the text: the
+  cross-denominator external comparison (formerly Tab. VI) and the 24-cell case
+  list. Table numbering is I ledger, II end-to-end, III correction families,
+  IV fittings; no number changed with the move.
+
+## v1.0-pvldb20-r2 — 2026-12-07 (two wrong statements removed, and the numbers that followed them)
+
+A reading of the proofs found two places where the paper asserted more than the
+argument carries. Both are corrected here, and the affected numbers recomputed
+from data already in the archive; nothing else moved.
+
+* **Prop. 1 equated the band with the support change.** It read
+  $\Delta=\{t:e_r(t)\text{ changes}\}=\Band_r$, so $|\Delta|=k_r$. But the
+  override conjunct of (1) does not read $\theta$: a member with
+  $\eta\wedge\omega_r=1$ stays false whichever way $f_r$ moves. The set whose
+  support changes is $S_r=\Band_r\setminus\{\eta\wedge\omega_r=1\}$, a band
+  member with no support change stays out of $S_r$, and the emitted verdict
+  changes are a subset of $S_r$ again (the multiplicity mask, less dedup). The
+  cost claim survives as $\Theta(|S_r|)$ with $|S_r|\le k_r$, so the order is
+  unchanged -- but the constant is not free: charging the support write lifts
+  $\kappa$ by 4--24% across the twelve cells of `exp/sigma_selfpay.py`, and the
+  floor moves with it.
+* **The density ceiling was taken at the wrong edge.** `exp/realband.py`
+  computed $k\le B\min(1,m/U)$ with $U=\max(\theta_0,\theta_1)$ from a Markov
+  step at $U$. Markov at the upper edge bounds the days *at or above* it, and
+  every band day is below it, so the step bounds nothing. The sound step is at
+  the lower edge, which the band includes: a band day carries at least $l$ units, so $k\le\min(N,S/l)$ with $l=\min(\theta_0,\theta_1)$ --- and for $l=1$ that is $N$, i.e. nothing.
+  It is also one-directional -- a ceiling admits, it never refuses.
+* **The numbers.** Of the 426 in-regime moves the corrected ceiling has median
+  1.00, with 1 on 291 moves and 0.55 at the lower quartile; $K+\Delta p<\kappa N$ certifies retrieval on 10,
+  is silent on 416, and refuses none. The earlier "$193$ admitted, $233$
+  excluded" was wrong twice over: the exclusion inverted the bound's use, and
+  the ceiling itself was invalid. What survives on published aggregates is
+  emptiness ($S-N+1<l$ forces $k=0$): four moves of the 426, thirteen of the
+  116 of \S V-G.
+* **`exp/realband.py --from-json`** recomputes those counts from the stored
+  rows ($S$, $N$, the edges) without the 10 GB utilisation release, and the
+  shipped `exp/realband.json` now carries the corrected `dens`/`K` fields.
+* **Text synced**: the abstract's first finding, \S 1's two sentences, \S V's
+  boundary paragraph and \S VII's construct paragraph; the paper is still
+  inside 12 body pages, references on 13, acknowledgements on 12.
+
+## v1.0-pvldb20 — 2026-12-07 (a corpus that ships, and a README a committee can use)
+
+The PVLDB Experiment, Analysis & Benchmark track asks for the reproducibility
+package at submission, and the previous tree answered a data question with a
+pointer: the 27 CMS releases are AMA property and cannot be redistributed, so
+`--no-data` was the only path a reviewer without a CPT licence could run, and
+it never executed the five stages. Two changes close that:
+
+* **`data/synth/` — a complete instance that ships.** 19,275 claim lines, 9,000
+  groups, 200 codes, 24 cap rules, 36 pairs, 86 corrections, 606 KB of CSV,
+  generated from seed 20261207 by `data/synth/make_corpus.py`. No CMS record,
+  no CPT descriptor, no beneficiary data. It is a shape and not a sample: the
+  population is skewed enough that 12 of 64 cap scopes sit above the 716-row
+  guard and 52 below it, and the override flag is present so the band stays a
+  superset.
+* **`exp/synth_e2e.py` — the five stages, end to end, on that corpus.** Asserts
+  Δ-completeness against full recomputation rather than timing anything: 6,342
+  flips, 0 missed, 0 extra, 8 of the 12 above-floor scopes routed to the band,
+  74 to the scope and 4 to the aggregate. `expected.json` pins the counts; a
+  green run prints `OK: every flip reproduced, none invented`. Under a second,
+  numpy only.
+* **`reproduce.py --synthetic`**, and the same block inside `--no-data`, so the
+  corpus-free path now covers the pipeline and not only the arithmetic.
+* **README: what each step costs and what it prints.** A table of command,
+  dependency, wall-clock on the reference box (6c/12t Zen3, 15.4 GB, Windows
+  11, CPython 3.13) and the line a green run ends with; hardware minimums
+  stated once, in one place.
+* **Two manifest defects fixed while adding a row.** `tools/manifest_src.py`,
+  the documented way to regenerate `manifest.tsv`, no longer reproduced the
+  shipped table: `exp/fig_grid.py` and `exp/scope_vs_D.py` had rows in the TSV
+  and none in ROWS, and `exp/same_store.py` was `provenance` in ROWS though
+  `reproduce.py` calls it. Regenerating now yields the same 60-row table the
+  audit reads, and `python tools/audit.py` reports `audit clean`.
+
+The release name on the front page of the README was stale (`v1.0-icde27`); it
+now names the tag the paper prints. No measured number changed.
+
 ## paper v8 (EAB track) — 2026-11-07 (same tree, 14-point revision, back inside 12 body pages)
 
 The manuscript is rebuilt against the fourteen-point punch list and the ICDE

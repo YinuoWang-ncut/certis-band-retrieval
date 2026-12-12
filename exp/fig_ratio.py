@@ -52,7 +52,7 @@ PAPER = os.environ.get("CERTIS_PAPER")
 
 DPI = 400
 W_IN, H_IN = 3.36, 1.70
-KAPPA, DP = 0.2142, 198.8
+KAPPA, DP = 0.214, 127.0
 DENS = 0.183
 
 
@@ -69,17 +69,18 @@ def points(runs):
     idxs = [i for i, r in enumerate(runs[0]["rows"])
             if abs(r["dens"] - DENS) < 0.01]
     for i in idxs:
-        ratio, lo, hi, ks = [], [], [], []
+        ratio, lo, hi, ks, tr, tb = [], [], [], [], [], []
         for r in runs:
             row = r["rows"][i]
             if abs(row["dens"] - DENS) >= 0.01:
                 continue
-            ratio.append(row["ratio"])
+            ratio.append(row["ratio"]); tr.append(row["tR"]); tb.append(row["tB"])
             lo.append(row["ratio_ci"][0])
             hi.append(row["ratio_ci"][1])
             ks.append(row["k"])
+        tR = float(np.median(tr)); tB = float(np.median(tb))
         out.append(dict(n=runs[0]["rows"][i]["n"], k=int(np.median(ks)),
-                        ratio=float(np.median(ratio)),
+                        ratio=tB / tR, tR_us=tR, tB_us=tB, saving_us=tR - tB,
                         lo=float(min(lo)), hi=float(max(hi)),
                         runs=[round(v, 4) for v in ratio]))
     return sorted(out, key=lambda c: c["n"])
@@ -159,7 +160,7 @@ def main():
                 ha="left", va="center")
     ax.annotate("band cheaper", xy=(5.0e3, 0.828), fontsize=5.5, color="#1f5e3a",
                 ha="left", va="center")
-    ax.annotate("both crossings lie\nbetween $n_0$ and $n^{*}$",
+    ax.annotate("the first crossing lies\nbetween $n_0$ and $n^{*}$",
                 xy=(2.05e2, 0.948), fontsize=4.9, color="#555555",
                 ha="left", va="top", linespacing=1.3)
 

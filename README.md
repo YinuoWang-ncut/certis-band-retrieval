@@ -2,10 +2,12 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12/actions/workflows/reproduce.yml)
 
-Release `v1.0-icde27`, the tree the paper's numbers were produced from. MIT for
-the code, not for the data. One row per claim, with the script and the output it
-is checked against: [`docs/claim-to-code.md`](docs/claim-to-code.md). What a green
-run prints on a clean machine: [`docs/EXPECTED_OUTPUT.txt`](docs/EXPECTED_OUTPUT.txt).
+Release tree `v1.0-pvldb20` (`CHANGELOG.md`), the tree the PVLDB submission's numbers were produced
+from. MIT for the code, not for the CMS data; the synthetic corpus this tree
+ships is ours and is released under the same terms as the code. One row per
+claim, with the script and the output it is checked against:
+[`docs/claim-to-code.md`](docs/claim-to-code.md). What a green run prints:
+[`docs/EXPECTED_OUTPUT.txt`](docs/EXPECTED_OUTPUT.txt).
 
 Everything in the paper that is a number comes from a script here, and
 `reproduce.py` re-derives it. Nothing is typed in from a previous run.
@@ -14,15 +16,27 @@ Everything in the paper that is a number comes from a script here, and
 
 ```bash
 python -m pip install -r requirements.txt
-python data/fetch.py          # 27 files, ~250 MB, verifies SHA-256
-python reproduce.py           # re-runs everything, exits 0 iff all checks pass
+python reproduce.py --synthetic   # <1 s: the five stages on the shipped corpus
+python reproduce.py --no-data     # 94 s: every corpus-independent number
+python data/fetch.py              # 27 files, ~250 MB, verifies SHA-256
+python reproduce.py               # everything, the corpus blocks included
 ```
 
-No corpus at hand? `python reproduce.py --no-data` still runs the eleven theorem
-witnesses, re-fits the six rows of the six-layout table out of stored repetitions,
-recomputes the boundary arithmetic and the decision line, and re-times every
-timing block that does not need the CMS tables — which is where the paper's
-claims that could be *wrong* live. The corpus-dependent checks need the tables.
+The first two commands need no CMS file at all. `data/synth/` is a complete
+instance -- 19,275 claim lines, 9,000 groups, 200 codes, 24 cap rules, 36 pairs
+and 86 corrections -- written from one seed by `data/synth/make_corpus.py`, and
+carrying none of the CPT-derived tables and none of the beneficiary records the
+CMS releases carry. `exp/synth_e2e.py` runs all five stages on it and checks
+every flip against full recomputation: 0 missed and 0 extra is the pass
+condition, and a green run prints `OK: every flip reproduced, none invented`.
+
+No corpus at hand? `python reproduce.py --no-data` runs the eleven theorem
+witnesses, the pipeline on `data/synth`, the six rows of the six-layout table
+re-fitted out of stored repetitions, the boundary arithmetic and the decision
+line, and re-times every block that does not need the CMS tables — which is
+where the paper's claims that could be *wrong* live. The corpus-dependent
+checks need the tables. `--synthetic` is that run's corpus block on its own:
+the five stages, one second, no download — the first thing to try.
 
 ```bash
 make verify                   # = make audit + make check
@@ -32,14 +46,38 @@ make verify                   # = make audit + make check
 every script in `exp/` and `tests/` has a row in `tools/manifest.tsv`, that row
 agrees with what `reproduce.py` actually calls, every script it calls carries a
 claim in `docs/claim-to-code.md`, and no script the manuscript names is missing,
-withdrawn or unreachable. It exits non-zero on the first disagreement. About a
-minute for the pair on a laptop; CI runs both on Python 3.10, 3.12 and 3.13.
+withdrawn or unreachable. It exits non-zero on the first disagreement. Under a
+second for the pair; CI runs both on Python 3.10, 3.12 and 3.13.
 
 If you already have the tables, skip the download and point at them:
 
 ```bash
 CERTIS_DATA=/path/to/dir/with/raw/and/mue python reproduce.py
 ```
+
+## What each step costs, and what you should see
+
+Wall-clock is measured on the reference box the paper's §V describes — 6 cores
+/ 12 threads (Zen3), 15.4 GB RAM, 8.1 GB/s streaming, Windows 11, CPython 3.13,
+numpy 2.5. Every step exits non-zero on a mismatch; the times are the only
+thing in the table that is not pinned.
+
+| step | command | needs | reference box | you should see |
+|---|---|---|---|---|
+| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 60 scripts, every one accounted for` |
+| theorem witnesses | `python tests/test_theorems.py` | nothing (stdlib) | 0.1 s | `11 / 11 passed` |
+| five stages on the shipped corpus | `python exp/synth_e2e.py` | numpy | 0.7 s | `OK: every flip reproduced, none invented` |
+| every corpus-free number | `python reproduce.py --no-data` | numpy, duckdb, matplotlib, pyarrow | 94 s | `all assertions hold`, exit 0 |
+| fetch the 27 releases | `python data/fetch.py` | network, ~250 MB | network-bound | 27 SHA-256 lines, each matching `data/manifest.csv` |
+| everything | `python reproduce.py` | the 27 files, plus the ~10 GB utilisation release for `utilization.py` and `empty_cases.py` | adds six corpus blocks; the utilisation release dominates | `all assertions hold` |
+| six bare layouts, re-timed | `python exp/n0_holdout/n0_holdout.py` | a JDK | ~90 s | the six layouts of §V-C re-measured, not read from the stored file |
+
+No GPU, no database server and no cluster: `certis.py` is numpy only, the engine
+comparison uses DuckDB and SQLite through the standard library, and the second
+machine of §V-B was a laptop. A JDK is needed only to re-time the six bare
+layouts; a Rust toolchain only to rebuild `exp/ivm_h2h/`. Timings in
+`expected.json` are `recorded`, never asserted — only the counts are host-free.
+
 
 ## Cross-machine and scale
 
@@ -103,12 +141,12 @@ tables must be fetched before any corpus script runs.
 summary from an AMD Ryzen 5 8640U (Zen4, six cores, 15.27 GB, Windows 11):
 `reproduce.py --no-data` passes all eleven witnesses there, and P0 at n = 436
 puts the band at 1.37x warm and 1.43x cold against 1.44x here, with both paths
-1.6-1.7x slower in absolute terms. Table V carries that box as two further
+1.6-1.7x slower in absolute terms. The §V-B table carries that box as two further
 rows (16.45 / 22.25 us, 1.35x), and the caption quotes 1.37x: the first is the
 quotient of the two medians, the second the median of the three paired ratios,
 and the aggregate prints both so they cannot be swapped. What does *not* cross
 the gap is any engine arm -- DuckDB, dataflow and Drools were not re-run there,
-and no cell in Table V compares one box against the other. The bare-layout
+and no cell in that table compares one box against the other. The bare-layout
 `kappa` of `scale_reps.py` was likewise *not* re-measured, so the ratio is
 replicated and the kappa column is still one host. `exp/reproduce_box2_record.txt`
 is the whole `--no-data` record block from that machine: it is identical to this
@@ -119,7 +157,7 @@ To make that box a *record* rather than a log, re-run it three times
 (`python exp/cross_machine.py --quick --tag box2`, ~1 min each): each run now
 writes `exp/cross_machine_box2-rK.json` with K auto-incrementing, so nothing
 overwrites, and `python exp/cross_machine.py --merge box2` reduces them into
-`exp/table_v_box2.json` plus the two lines Table V prints. The box did not send
+`exp/table_v_box2.json` plus the two lines §V-B prints. The box did not send
 those files back, so what ships is the summary; `--merge` fails loudly rather
 than guessing when they are absent.
 
@@ -158,7 +196,7 @@ scale" above. `cost_model.json`'s `derived.kappa` (0.0696) is an
 artifact-internal reduction that the paper does not print at all; it read 0.76
 until the same predicate was fixed in that file (see Corrections).
 
-Table VIII (the six bare layouts) is not in `recorded`. `n0_robust.json` stores all 25 repetitions of
+The six bare layouts (§V-C) are not in `recorded`. `n0_robust.json` stores all 25 repetitions of
 every point, so `fix_boot.py` re-fits the six rows from them without touching a
 clock and `reproduce.py` asserts the result; the interval endpoints depend on
 the bootstrap seed, which is 11, not the instance seed 20261105.
@@ -174,6 +212,11 @@ reproduce.py             the entry point; asserts expected.json
 expected.json            the golden values, split as above
 data/fetch.py            downloads and verifies the 27 CMS files
 data/manifest.csv|json   path, URL, byte count, SHA-256, and which script reads each
+data/synth/              the instance that ships: claims, rules, pairs and
+                         corrections as CSV, plus the seeded generator and
+                         synth_meta.json (sizes and SHA-256 of every file)
+exp/synth_e2e.py         five stages on data/synth; every flip checked against
+                         full recomputation, 0 missed and 0 extra asserted
 exp/degree.py            "Setup"  degree, end-dating, modifier distribution
 exp/delta.py             "Real correction streams"  published delta vs reconstruction
 exp/regime_bc.py         "Real correction streams"  the audit, regimes (b)/(c)
@@ -184,8 +227,8 @@ exp/ivm.py               "Baselines"  DuckDB: full, scope, band, and delta = ban
 exp/ivm_h2h/             "Baselines"  the head-to-head harness (Rust), its recipe
                          (mkdata.py regenerates the 24 MB instance from exp/ivm.py's
                          seed), the three raw runs, and aggregate.py which folds them
-exp/path_r_h2h/          "Baselines"  path R on the Table V instance, timed warm and
-                         cold by the same harness; its json is Table V's denominator,
+exp/path_r_h2h/          "Baselines"  path R on the §V-B instance, timed warm and
+                         cold by the same harness; its json is the §V-B denominator,
                          so that column is measured rather than extrapolated
 exp/java/CountOracle.java "Baselines"  four count structures, one JVM
 exp/run_duel_big.py      "End-to-end certification"  the seven-run harness (see kappa
@@ -197,9 +240,9 @@ certis.py                the core the two timing scripts import: classify,
                          refresh), verify. numpy only, ~700 lines, MIT.
                          exp/run_duel_big.py and the two scripts above
                          import it; CERTIS_PROTO overrides the location.
-exp/cross_machine.py     the second-machine pass: rebuilds Table V's denominator from a
+exp/cross_machine.py     the second-machine pass: rebuilds the §V-B denominator from a
                          seed, then prints this host's constants; --merge TAG
-                         reduces the r*.json of that tag into Table V's row
+                         reduces the r*.json of that tag into the §V-B row
 exp/cross_machine_box2.txt  the run summary that box returned (P0: 1.37x warm,
                          1.43x cold, 16.45 / 22.25 us); no r*.json was
                          collected, re-run the script three times for it
@@ -295,13 +338,25 @@ They are not redistributed: the CPT-derived tables are AMA property and CMS
 distributes them under its own terms. `manifest.csv` is the contract — if a
 re-fetched file's SHA-256 differs, CMS has reissued it, and the counts will move.
 
+**What ships instead.** `data/synth/` is 606 KB of CSV — 19,275 claim lines,
+9,000 groups, 200 codes, 24 cap rules, 36 pairs, 86 corrections — plus
+`make_corpus.py`, the generator that wrote it from seed 20261207, and
+`synth_meta.json`, which carries the byte count and SHA-256 of each file. It
+holds no CMS record, no CPT descriptor and no beneficiary data: the codes are
+integers, the amounts are drawn from a log-normal, and the units from a per-code
+Poisson. It is a shape, not a sample, and `exp/synth_e2e.py` is the run that uses
+it. Re-running `make_corpus.py` rewrites the instance; the shipped CSVs, not the
+seed, are what the asserted numbers belong to.
+
 ## Licence
 
-MIT for the code. Not for the data. See `LICENSE`.
+MIT for the code. Not for the CMS data. The synthetic corpus is generated by
+`data/synth/make_corpus.py` from no third-party material and is released under
+the code's terms. See `LICENSE`.
 
 ## Corrections (superseding `exp/n0_robust`)
 
-The six-layout table (Table VIII in the current draft; Table VII in the v18
+The six-layout table (§V-C in the current draft; Table VII in the v18
 draft this archive shipped with) is computed from `exp/n0_holdout/`, not from
 `exp/n0_robust/`. The
 earlier measurement had three defects, all of which pushed `kappa` toward 1:
@@ -338,7 +393,7 @@ which is the one thing that script existed to test; its band arm gathered from a
 cache-resident prefix and returned zero rows, so it timed rows a band cannot
 return (pass rate 0 of 4096). Both are fixed, and the withdrawn tree with its 50
 runs is in `exp/n0_impl/legacy_withdrawn/`. The number the paper took from it
-(0.32 in §V-E) was 11.5x high and contradicted this paper's own Table VIII,
+(0.32 in §V-E) was 11.5x high and contradicted this paper's own six-layout numbers,
 whose numpy row is 0.030; the corrected sweep gives 0.0337 / 0.0311 / 0.0276, so
 the sweep now agrees with the table instead of contradicting it. `cost_model.py`
 is fixed too: `derived.kappa` 0.76 -> 0.0696, a reduction the paper never
@@ -366,7 +421,7 @@ counterexample. It now states the sharp bound, sup k = Sigma * min{1, (mean - v1
 (theta0 - v1), (vP - mean)/(vP - theta1)}, reached by a two-atom extremal
 distribution, so no bound from (|delta|, Sigma, R, mean) comes in under it and the
 trivial k <= Sigma is all that remains when the mean sits inside the band. Proof by
-the two-moment linear programme. No measured number changed; Table VI, the
+the two-moment linear programme. No measured number changed; the end-to-end table (§V-A), the
 criterion and the artifact scripts are untouched. **This statement is narrowed in
 v19**: the bound is now presented as a relaxation over distributions sharing the
 same first two moments, not as the exact maximum candidate count of a finite
@@ -404,9 +459,9 @@ maximum candidate count of a finite database: at `theta0 = theta1` the band is
 empty while `Sigma * pbar > 0`, and the upper atom `vP` is excluded by the
 half-open endpoint. The atomic staircase property stands as before.
 
-*Evidence grade.* Table IV states, per measured block, the data, the output task,
+*Evidence grade.* `docs/claim-to-code.md` states, per measured block, the data, the output task,
 whether the number is measured or predicted, and what it bounds. The head-to-head
-table (VI) is demoted to a reference comparison: its denominator is a *predicted*
+table (§V-B) is demoted to a reference comparison: its denominator is a *predicted*
 19.7 us, so the ~7x is not one of this paper's results. The three-win-three-loss
 split over the six bare layouts stands, with two qualifiers now in the caption: it
 is measured under the bare-kernel cost model, and the 394-row instance sits below
@@ -442,9 +497,175 @@ portability is now "a unified scaling leaves the criterion unchanged, a deployme
 needs recalibration"; "existence is not cheaper than output" is now a statement
 about the corresponding access model's worst case.
 
-## Table and figure numbering in this version
+## Which tree this is
 
-Table I example records; II the three regimes; III ripple measurements; IV evidence
-grade; V end-to-end latency; VI reference head-to-head; VII the two correction
-families as published; VIII the seven fittings. Figure 1 band against ripple set;
-Figure 2 the six bare-layout thresholds.
+This is the `v1.0-pvldb20` tree, the artifact for the PVLDB Vol.20 Experiment,
+Analysis & Benchmark submission. The default branch of the repository holds the
+earlier `v1.0-icde27` tree (no `data/synth`, no `exp/zero_output.py`,
+`exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
+save path); pin the tag when you clone:
+
+```
+git clone --branch v1.0-pvldb20 https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12
+```
+
+If the tag is missing, the released zip attached to the submission is the artifact
+of record; it carries the same content.
+
+## v20 (PVLDB Vol.20, EA&B) — what r3 added, and what it did not re-run
+
+Five analyses were added; no timing was re-run, so each one reads records the
+archive already carried. All five are reachable from `reproduce.py` and
+asserted in `expected.json`.
+
+| claim in the paper | producer | reads | output |
+|---|---|---|---|
+| one unit for the candidate count; certificates unchanged (10/416/0) | `exp/units_bound.py` | `exp/realband.json` | `exp/out/units_bound.json` |
+| the two grids scored apart, with regret per cell | `exp/grid_regret.py` | `exp/bigscope.json`, `exp/out/same_store.json` | `exp/out/grid_regret.json` |
+| leave-one-process-out over 23 processes | `exp/lopo.py` | `exp/out/veto_duel_rot_*.json`, `exp/out/calib_series_*.json` | `exp/out/lopo.json` |
+| empty band against a nonempty fully masked band | `exp/zero_output.py` | `data/synth/synth_claims.csv` | `exp/out/zero_output.json` |
+| build, space and the amortisation count | `exp/build_amort.py` | `exp/bigscope.json` | `exp/out/build_amort.json` |
+
+*The probe, and the two tuples.* Eq. (8) charges neither path: the criterion is
+stated three times — verification (probe-free), a fixed band that pays the probe,
+and a router that pays it before choosing, where it cancels from the decision. Two
+calibrations are printed in Table 4 and never mixed: recorded scan-first
+(`F_R` 14.8 us, `F_B` 19.9 us, `c_R` 11.3 ns, `c_B` 25.6 ns) giving kappa 0.441,
+Delta-p 199 rows, and floors 451 (verification) and 717 (with probe); and
+order-controlled over 23 runs (12.2 / 16.5 us, 7.3 / 34.1 ns) giving kappa 0.214,
+Delta-p 127, floors 594 and 1,005. Each floor is `Delta-p/kappa` or
+`(Delta-p + Q/c_B)/kappa` inside one record; the 959 quoted in the text is the
+median of the per-record floors and is descriptive. `exp/out/tuples.json` stores
+both tuples with their derivation and with the fit medians they come from.
+
+*Table numbering in this version.* I the system ledger; II end-to-end latency;
+III the two correction families; IV the two calibration tuples; V the seven fittings; VI the build. The cross-denominator
+external comparison and the 24-cell case list are gone — their numbers sit in the
+text of §V-B and §V-E, and the grid's confusion counts and regret are printed by
+`exp/grid_regret.py`. Figure 1 is the band against the ripple set, Figure 2 the
+ratio against scope.
+
+### r4 — what the second review changed, and the numbers it added
+
+No new measurement was run for r4; four numbers that the archive already held are
+now quoted in the text, and one table was added.
+
+* **Scope of the 600-correction replay.** min 272, p25 300, median 401, p75 3,566,
+  max 5,731 rows; 427 corrections sit at or below the floor `n0 = 959` and 173
+  above it, where the per-correction veto does not apply (`exp/lopo.py`, `exp/out/lopo.json`).
+* **LOPO, macro and pooled.** 81.0% at the median process, **82.3% pooled** over the
+  13,800 out-of-sample decisions (1 - 2,438/13,800), range 77.8-88.7. `exp/lopo.py`
+  now prints both and stores `lopo_agree_pooled` / `lopo_agree_macro` / `n_decisions`.
+* **Build, space and break-even (Table 6).** n = 197 -> 20.6 us; 6,969 -> 281 us;
+  44,606 -> 1.9 ms; 412,875 -> 27.5 ms; space 24 B/row throughout
+  (`exp/build_amort.py`, `exp/out/build_amort.json`). The saving the count divides
+  comes from the *same* run Fig. 2 plots, under one reduction: 3.4 us at 6,969 rows
+  and 12.0 us at 44,606 (both 8% of the scope recompute), repaid after 83 and 162
+  corrections; at 412,875 the difference is not distinguishable from zero and at 197
+  the scope sits below the floor, so neither has a count that repays. The earlier
+  77.0 us / 25.3-correction figure came from the bare kernel with the mask and the
+  override disabled and is withdrawn (`exp/fig_ratio.py`, `exp/out/fig_ratio.json`).
+* **Zero output is two mechanisms, not one.** An empty band costs 6.0 us against a
+  16.1 us scan; a nonempty but fully masked correction costs 80.6 us at k = 3,233
+  and 85.8 us at k = 8,905 against 66.5 and 170.8 us. The generated replay therefore
+  prices one regime; §6.5 measures the other (`exp/zero_output.py`).
+* **Figure 2's axis.** The published per-code populations are beneficiary-days used
+  as numerical sizes for generated claim-line scopes; the line counts are not observed.
+
+### Table and figure numbering in this version (r4)
+
+Table I the system ledger; II end-to-end latency; III the two correction families
+as published; IV the seven fittings; V build, space and the amortisation count.
+Figure 1 the band against the ripple set; Figure 2 the ratio against scope. Older
+sections of this README cite table *roles* (§V-A end-to-end, §V-B the reference
+head-to-head, §V-C the six bare layouts) rather than numbers, because those roles
+survived two renumberings; the sections are stable, the numbers were not.
+
+*`--no-data` and `--synthetic`.* `--no-data` reproduces the corpus-independent
+experiments: the eleven theorem witnesses, the five stages on `data/synth`, the
+six bare layouts re-fitted from stored repetitions, the boundary arithmetic, the
+decision line and the three analyses over stored records. Corpus-derived counts —
+the 426 in-regime moves, the 10/416/0 certificates, the 27 CMS files — need the
+fetched public files; `--synthetic` reproduces the generated-workload experiments
+alone. Neither flag reproduces a corpus count from synthetic input, and the paper
+does not claim it.
+### r7 — one record through formula, algorithm, thresholds and figure
+
+The fourth review asked for one thing: the same calibration record has to govern
+the inequality, the algorithm, the table, the figure and the artifact.
+
+* **No threshold outside a tuple.** 959 is gone from the paper. It was the
+  per-record median produced by the 14-run normalisation inside `exp/alt600.py`,
+  and it was being read as if it belonged to the 23-run tuple printed in Table 4.
+  The abstract now quotes the tuple's own floors, 594 (verification only) and
+  1,005 (probe charged); Table 4's caption says the printed floors are the
+  tuple's and that per-record fits give 494--816 verification-only.
+* **The census is recounted at the tuple.** `exp/out/tuples.json` gains
+  `census_600`: of the 600 corrections, 430 sit at or below 1,005 and 401 at or
+  below 594; 170 and 199 are above. The 427/173 pair computed at 959 is retired.
+* **Table 5 is verification-only, and its CERTIS row was recomputed.** The
+  caption said the probe was included while every row was `n0 = dp/kappa`; the
+  CERTIS row now reads kappa 0.214, n0 594, dp 127, and k* = -43 =
+  kappa(394-594). The probe-inclusive floor stays in Table 4 and is not used here.
+* **The selector uses Eq. (9).** `s4_certis.tex` chose the band "when the band is
+  cheaper by Eq. (10)"; both occurrences now cite Eq. (9), the post-probe
+  comparison, since the probe is paid either way. Eq. (10) remains the pre-probe
+  veto.
+* **Theorem 4.7.** Part (c), its proof and the paragraph after it use `M = |A_r|`
+  (`pM` rows, `k = M`, `M beta + dp < kappa n`); `m = |N_r|` is reserved for the
+  normalization scope. Part (b) no longer says a jump is "the run's mass": one
+  atom crossed changes k by its mass, several at once by their total, and a width
+  below the minimum gap is a sufficient condition for a single-atom maximum.
+* **Fig. 2 reads as four points.** The caption states the marks are the
+  order-controlled record's (n0 = 594, n* = 4,097), and the text says the point
+  estimates favour the band at the two intermediate scopes and recomputation at
+  the smallest and largest, without claiming a monotone frontier.
+* **Def. 4.2** limits `rip subset band` to parameter moves and hands the
+  suppression neighbours to the general contract.
+* **The code now runs what the text says.** `certis.py` selected with
+  `k + DP < KAPPA*n` while `DP = 316` includes the probe, i.e. Eq. (10) applied
+  *after* probing. It now uses `k + P_POST < KAPPA*n` with `P_POST = DP` (127
+  rows, verification only), the same rule as `exp/lopo.py:63`. On the 600
+  archived corrections the two rules disagree on 28 (band chosen 172 vs 144);
+  the paper states this at the ablation and calls Table 2's adaptive row the
+  conservative variant. That run was measured before the fix and is reproduced
+  as archived rather than re-timed.
+* **Both records are switchable, nothing is typed twice.**
+  `CERTIS_RECORD=recorded|order-controlled` (default `order-controlled`)
+  rebuilds kappa, Delta-p, the probe rows, both floors (594 / 1,005 against
+  451 / 717) and the veto from `CALIB`. `expected.json`'s small synthetic run
+  was re-recorded under the corrected selector (routed band/recompute 2 / 80,
+  above-floor 2 / 9), and `reproduce.py --no-data` passes on the packaged
+  tree.
+* **Page limit** holds: body and acknowledgements end on p12, references alone on
+  p13; the abstract is 250 words.
+
+### r6 — what the third review changed (cost tuples, one accounting for the build)
+
+* **Two tuples, printed in full (Table 4).** `exp/out/tuples.json` is new and is the
+  only place the constants are turned into thresholds. Row 1 is the recorded
+  scan-first instrument (14.8 / 19.9 us, 11.3 / 25.6 ns): kappa 0.441, Delta-p 199
+  rows, floors 451 and 717. Row 2 is the order-controlled fit over 23 runs
+  (`exp/out/alt600.json`, `fits.alt` medians: 12.17 / 16.52 us, 7.31 / 34.11 ns):
+  kappa 0.214, Delta-p 127, floors 594 and 1,005. No threshold in the paper mixes the
+  two, and the earlier "three floors from one tuple" sentence is gone.
+* **Eq. (9) against Eq. (10).** The text now says which question each answers: (9) is
+  the choice a router makes *after* probing (Q cancels because both branches pay it),
+  (10) compares a probed band against an unprobed recompute and therefore supports
+  only a *pre-probe* veto, not a post-probe selection rule.
+* **Fig. 2 and the break-even table are one run.** `exp/fig_ratio.py` now emits
+  `tR_us`, `tB_us`, `saving_us` per scope and reduces with a single
+  `median(tB)/median(tR)`; the ratios are 1.02, 0.91, 0.92, 1.04 and the marks moved
+  to the order-controlled tuple (n0 = 593, n* = 4,097). Table VI is built from those
+  records, so the numbers in §V and Fig. 2 can no longer point opposite ways.
+* **427 is a retrospective classification.** Table II does not run with the
+  per-correction veto enabled; the text says so at the point of use, and keeps the
+  measured scope census (272 ... 5,731 rows) as the evidence it actually is.
+* **Theory and notation.** Thm. 4.7 uses `M = |A_r|`, the set the band counts, with
+  the normalization scope named separately; the single-rule contract of Thm. 4.6 is
+  stated with its condition (each candidate unsuppressed and at `sigma = s_r*`,
+  edited records evaluated separately); `|S_r|` replaces the undefined `V_r`; the
+  pending interval is written as the half-open `[theta-, theta+)` of Def. 4.3 in O(1).
+* **Page limit.** Body and acknowledgements end on page 12; page 13 carries the
+  references only, as PVLDB requires.
+

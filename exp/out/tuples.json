@@ -1,0 +1,102 @@
+{
+ "note": "Two calibration tuples are printed in Table 4 and never mixed. Every threshold is computed inside one tuple and one accounting convention. The 23-run medians give the printed floors 594 (verification only) and 1,005 (probe charged); per-record fits give 494--816 verification-only, which is aggregation, not a third tuple.",
+ "recorded_scan_first": {
+  "F_R_us": 14.8,
+  "F_B_us": 19.9,
+  "c_R_ns": 11.3,
+  "c_B_ns": 25.6,
+  "Q_us": 3.0,
+  "kappa": 0.441,
+  "d_p": 199.2,
+  "p": 316.4,
+  "n0_verification": 451,
+  "n0_with_probe": 717,
+  "accounting": "verification only (probe excluded)",
+  "provenance": "the scan-first instrument constants of the cost model (exp/boundary.py); fits recorded in exp/out/alt600.json, fits.rec"
+ },
+ "order_controlled": {
+  "F_R_us": 12.2,
+  "F_B_us": 16.5,
+  "c_R_ns": 7.3,
+  "c_B_ns": 34.1,
+  "Q_us": 3.0,
+  "kappa": 0.214,
+  "d_p": 127.4,
+  "p": 215.4,
+  "n0_verification": 594,
+  "n0_with_probe": 1005,
+  "accounting": "verification only (probe excluded)",
+  "runs": 23,
+  "provenance": "exp/out/alt600.json, fits.alt: medians over the 23 alternating runs; constants printed to one decimal"
+ },
+ "printed_in_table_4": {
+  "recorded": [
+   "0.441",
+   "199",
+   "451",
+   "717"
+  ],
+  "order_controlled": [
+   "0.214",
+   "127",
+   "594",
+   "1,005"
+  ],
+  "means": "kappa, Delta p, n0 verification-only, n0 with the 3.0 us probe"
+ },
+ "break_even_table": {
+  "number": 6,
+  "producer": "exp/fig_ratio.py (two arms, one reduction) + exp/build_amort.py",
+  "rows": [
+   {
+    "n": 197,
+    "T_R_us": 17.1,
+    "T_B_us": 17.4,
+    "ratio": 1.02,
+    "saving_us": -0.3,
+    "build_us": 20.6,
+    "break_even": null
+   },
+   {
+    "n": 6969,
+    "T_R_us": 40.0,
+    "T_B_us": 36.6,
+    "ratio": 0.91,
+    "saving_us": 3.4,
+    "build_us": 281,
+    "break_even": 83
+   },
+   {
+    "n": 44606,
+    "T_R_us": 148.6,
+    "T_B_us": 136.6,
+    "ratio": 0.92,
+    "saving_us": 12.0,
+    "build_us": 1950,
+    "break_even": 162
+   },
+   {
+    "n": 412875,
+    "T_R_us": 1156.7,
+    "T_B_us": 1205.2,
+    "ratio": 1.04,
+    "saving_us": -48.5,
+    "build_us": 27513,
+    "break_even": null
+   }
+  ]
+ },
+ "census_600": {
+  "source": "exp/duel_big/duel_big_run1.json, n_scope[:600]",
+  "rows": {
+   "min": 272,
+   "median": 401,
+   "max": 5731
+  },
+  "at_or_below_probe_inclusive_1005": 430,
+  "above_1005": 170,
+  "at_or_below_verification_594": 401,
+  "above_594": 199,
+  "retired": "427/173, computed at 959, which is neither tuple's floor"
+ }
+}

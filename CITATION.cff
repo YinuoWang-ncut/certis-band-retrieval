@@ -9,9 +9,9 @@ authors:
   - family-names: Wang
     given-names: Yinuo
     orcid: "https://orcid.org/0009-0002-2268-1663"
-    affiliation: "Brunel London School, North China University of Technology"
-version: v1.0-icde27
-date-released: "2026-11-06"
+    affiliation: "North China University of Technology"
+version: v1.0-pvldb20
+date-released: "2026-12-11"
 license: MIT
 type: software
 repository-code: "https://github.com/YinuoWang-ncut/certis_v1.0-icde27_paper-v12"

@@ -8,6 +8,7 @@ exp/bigscope.py	provenance	bare paths at five scope sizes; its stored run is wha
 exp/bootstrap_kappa.py	legacy	superseded as the paper's error bar; the paired interval replaced it
 exp/bootstrap_kappa_check.py	legacy	delta-method cross-check of the superseded bootstrap
 exp/boundary.py	entry	kappa and n_0 for the two accounts; asserted against boundary.json
+exp/build_amort.py	entry	build time, space per row and the amortisation count
 exp/build_triple.py	entry	bare kernels on that same store, under both compactions and gathers
 exp/certificate_reach.py	provenance	how far the emptiness certificate reaches, and the S/B correlation
 exp/cheap.py	corpus	the two cheaper certification structures, and the 13 of 98
@@ -18,17 +19,19 @@ exp/degree.py	corpus	degree of the real edit set; needs data/mue and data/cms
 exp/delta.py	corpus	the published delta and the four things it does not determine
 exp/e2e_repro.py	provenance	whether the end-to-end pipeline is runnable today; a one-off probe
 exp/empty_cases.py	corpus	one line per certified-empty move; the slack a reader can recount
-exp/fig_ratio.py	entry	Fig. 2: the ratio against scope, with paired bootstrap intervals
 exp/fig_grid.py	provenance	the two panels of Fig. 1, from the stored records
+exp/fig_ratio.py	entry	Fig. 2: the ratio against scope, with paired bootstrap intervals
 exp/fit_kappa_runs.py	provenance	turns the seven duel runs into the recorded kappa interval
 exp/fullpath_band_vs_scan.py	provenance	the six-density full-path comparison at 401 rows; stored
 exp/grid80.py	entry	the 80-cell calibration grid; its stored run is asserted
 exp/grid_calibration.py	legacy	the first 80-cell grid, whose stores grew with the scope; superseded
 exp/grid_fixedD.py	provenance	the 70-cell grid at fixed |D|; supersedes the calibration confound
+exp/grid_regret.py	entry	the 24-cell and 70-cell grids scored apart, with regret per cell
 exp/ivm.py	provenance	the IVM baseline; needs differential dataflow, so stored
 exp/ivm_h2h/aggregate.py	provenance	folds three harness runs into the table the paper prints
 exp/ivm_h2h/mkdata.py	provenance	dumps the instance for the Rust harness; a build step, not a run
 exp/layout_sensitivity.py	entry	six value/id width pairs, standing in for a third machine
+exp/lopo.py	entry	leave-one-process-out over the 23 recorded series; reads, does not re-time
 exp/masked_pipeline.py	entry	the pipeline at the four published scopes under eight builds
 exp/n0_holdout/analyze.py	entry	reduces the six-layout stores to Table VI; reads, does not re-time
 exp/n0_holdout/n0_holdout.py	provenance	out-of-grid holdout for the cost model; needs a JDK, so stored
@@ -54,8 +57,11 @@ exp/sigma_selfpay.py	entry	Prop. 4 measured in nesting order: mask, then update,
 exp/sql_same_instance.py	entry	DuckDB and SQLite on one instance, to price the candidate list
 exp/store_size.py	entry	one cell held fixed while the store grows; the |D| confound
 exp/synpuf_gate.py	provenance	the DE-SynPUF feasibility gate; it killed that branch, and it is why
+exp/synth_e2e.py	entry	five stages on data/synth; every flip checked, no CMS tables
+exp/units_bound.py	entry	line-level band ceiling against the day count; every certificate recomputed
 exp/utilization.py	corpus	the CY2024 aggregate behind the emptiness certificate; corpus
 exp/veto_duel_rot.py	provenance	the duel with arm order rotated inside each correction; 9 runs
+exp/zero_output.py	entry	empty band against a nonempty fully masked band, one store
 tests/test_theorems.py	entry	eleven theorem witnesses; run first, and a failure stops the run
 tools/audit.py	helper	this ledger: three-way consistency, exits non-zero on a regression
 tools/manifest_src.py	helper	the editable source of manifest.tsv; edit ROWS here and re-run it

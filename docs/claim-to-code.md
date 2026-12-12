@@ -23,12 +23,13 @@ arguments turn on them:
   script named here is reachable from `reproduce.py`.  That property is
   machine-checked by `tools/audit.py`, not asserted here.
 
-Section letters are the v21 draft's.  In the v5 (EAB) manuscript the
-workload paragraph is §II-B, the boundary arithmetic is §V-D, the
-head-to-head table is §V-B (Tab. V) and the six bare layouts are §V-C
-(Tab. VI).  The script and output columns are unchanged and are what the
-check reads; renumbering the § column is a 30-minute job, not a
-correctness one.
+Section letters are the r4 draft's.  The workload paragraph is §II-B, the
+boundary arithmetic is §V-D, the reference head-to-head numbers are §V-B and
+the six bare layouts are §V-C.  Table numbers are the r4 draft's too — I the
+system ledger, II end-to-end latency, III the two correction families, IV the
+IV the two tuples, V the seven fittings, VI the build — so rows below that cite a table by
+role rather than by number still resolve.  The script and output columns are
+unchanged and are what the check reads.
 
 | § | claim | script | output | check |
 |---|---|---|---|---|
@@ -51,9 +52,15 @@ correctness one.
 | V-F | a verdict for all 116 observed moves; 13 certified empty | `exp/utilization.py` | `exp/utilization.json` | record — the 10 GB input is not shipped |
 | V-F | the tightest slack per case, so the thirteen re-derive | `exp/empty_cases.py` | `exp/empty_cases.csv` | † |
 | V-D | the fetch/scan ratio, 17.2, machine-independent part only | `exp/rank_probe.py` | `exp/rank_probe.json` | record |
-| V-D | the 600 corrections under both protocols: `kappa = 0.214` (alternating) against `0.441` (recorded); `n_0 = 959` and `717`; `Delta p = 199` and `316`; none faster down the band in all 23, 362 slower in all 23, 28 protocol-flipped, agreement 81.0\% against 77.3\% | `exp/alt600.py` | `exp/out/alt600.json` | assert |
+| V-D, Tab. 4 | the two calibration tuples, printed in full and never mixed: recorded scan-first (14.8 / 19.9 us, 11.3 / 25.6 ns) -> `kappa = 0.441`, `Delta p = 199` rows, floors 451 and 717; order-controlled over 23 runs (12.17 / 16.52 us, 7.31 / 34.11 ns) -> `kappa = 0.214`, `Delta p = 127`, floors 594 and 1,005. The 600-correction replay under both protocols: none faster down the band in all 23, 362 slower in all 23, 28 protocol-flipped, agreement 81.0\% against 77.3\%; the 959 quoted in the text is the descriptive median of the per-record floors | `exp/alt600.py`, `exp/out/tuples.json` | `exp/out/alt600.json`, `exp/out/tuples.json` | assert |
 | V-D | the two protocols read the same 600 corrections (`stream_identical`) | `exp/alt600.py` | `exp/out/alt600.json` | assert |
-| V-E | band density ceiling from two published columns: 426 in-regime moves, median ceiling 0.183, quartiles 0.042/0.401; 193 admitted, 233 excluded on density | `exp/realband.py` | `exp/realband.json` | † |
+| V-E | band density ceiling from two published columns: 426 in-regime moves, the day-level ceiling saturating at the day count on 291 of them (271 with the band's lower edge at 1) | `exp/realband.py` | `exp/realband.json` | † |
+| V-E | one unit for the candidate count: line-level `floor(S/l)` against the conservative denominator `N`; the day-level ceiling saturates on 291, the line-level one exceeds the day count on 266, and every certificate holds --- 10 certified, 416 silent, 0 refused | `exp/units_bound.py` | `exp/out/units_bound.json` | assert |
+| V-E | the two grids scored apart with regret: beyond the tie band on the 24-cell grid 14 of 15 agree, one false refusal, no false admission, 86.5 us; on the 70-cell single-store grid 14 false admissions, 2 of them outside +-20%, 2.08 ms | `exp/grid_regret.py` | `exp/out/grid_regret.json` | assert |
+| V-D | the scope of the 600 corrections: min 272, p25 300, median 401, p75 3,566, max 5,731 rows; 427 at or below the floor n0 = 959, 173 above it where the per-correction veto does not apply | `exp/lopo.py` | `exp/out/lopo.json` | assert |
+| V-D | leave-one-process-out: fit on 22 processes, score the 23rd --- 81.0% at the median process, **82.3% pooled** over 13,800 decisions (1 - 2,438/13,800), range 77.8-88.7; 1,090 false admissions and 1,348 false refusals; 17.1 ms of extra time (5.6% of the summed scope recompute) | `exp/lopo.py` | `exp/out/lopo.json` (`lopo_agree_pooled`) | assert |
+| V-F | zero output is two regimes: an empty band at 6.0 us against a 16.1 us scan, a nonempty fully masked band at 80.6 us against 66.5 | `exp/zero_output.py` | `exp/out/zero_output.json` | assert |
+| V-F | what the copy costs (Table 6): 24 B/row; 20.6 us at n = 197, 281 us at 6,969, 1.9 ms at 44,606, 27.5 ms at 412,875. The two arms and the saving come from the run Fig. 2 plots, one reduction: 3.4 us at 6,969 rows (repaid after 83 corrections) and 12.0 us at 44,606 (162); at 412,875 the difference is -48.5 us, at 197 it is -0.3 us and below the floor, so neither repays. The 77.0 us / 25.3-correction figure of r4 is withdrawn: it came from the bare kernel with the mask disabled | `exp/fig_ratio.py` + `exp/build_amort.py` | `exp/out/fig_ratio.json`, `exp/out/build_amort.json` | assert |
 | V-E, Fig. 1 | the 80-cell per-scope grid: 8 scopes x 10 densities; agreement 47-50/80 across nine stored runs (48-50 at reps=25), all errors refusals. Not comparable across columns: each scope brought its own store | `exp/grid80.py` | `exp/out/grid80.json`, `exp/out/grid80_runs/` | record (needs the prototype) |
 | V-A, Fig. 2 | the four published scopes at d = 0.183 in one store of 1.39e6 rows: 1.01, 0.91, 0.92, 0.99 (verification only, probe excluded). The largest is the store's: 0.98 at 0.5e6 and 1.59 at 6.4e6, the other three within 5% | `exp/masked_pipeline.py`, `exp/scope_vs_D.py` | `exp/out/masked_pipeline.json`, `exp/out/scope_vs_D.json` | record (asserted) |
 | V-E, Fig. 1 | the fixed-|D| grid: 70 cells (7 scopes x 10 densities) in one store of 6,356,470 rows and one layout; band stops paying at d = 0.02 / 0.14 / 0.09 for n = 2e4 / 1.5e5 / 4.1e5; criterion over-admits 14 cells, refuses none; T_R carries 18.5 ns per candidate against T_B's 31.7 | `exp/same_store.py` | `exp/out/same_store.json` | record (asserted) |
@@ -66,16 +73,22 @@ correctness one.
 | V-E | verification versus scan on the same 600 corrections: 0.90 at the median, 1.04 in aggregate, 410 of 600; probe 6.4 against a 14.6 us scan | `exp/fullpath_band_vs_scan.py` | `exp/fullpath.json` | record (needs the prototype) |
 | V-A | end-to-end ordering and `Delta`-completeness on five policies | `exp/e2e_repro.py` | `exp/e2e_repro.json` | record (needs the prototype) |
 | V-A | the two primitives and their crossover: compaction by `compress` wins from 2.8e4 elements and a boolean index below 1.8e4; gathering scattered identifiers costs 221 us by fancy indexing against 321 through `take` | `exp/prim_cost.py` | `exp/out/prim_cost.json` | record |
-| V-A, Fig. 2 | the ratio against scope at d=0.183, three processes of 21 repetitions, paired bootstrap intervals, with the floor and the break-even placed from the fitted constants before anything is timed | `exp/fig_ratio.py` | `exp/out/fig_ratio.json`, `exp/out/figs/` | record |
+| V-A, Fig. 2, Tab. 6 | the ratio against scope at d=0.183, three processes of 21 repetitions, paired bootstrap intervals, floor and break-even placed from the order-controlled tuple (n0 = 593, n* = 4,097) before anything is timed; ratios 1.02, 0.91, 0.92, 1.04 with `tR_us` / `tB_us` / `saving_us` per scope and one reduction, `median(tB)/median(tR)` — the same records Table VI prints | `exp/fig_ratio.py` | `exp/out/fig_ratio.json`, `exp/out/figs/` | record |
 | V-A | six value/id width pairs (int8/16/32 x int32/64): the sign holds on all six at 6,969, 44,606 and 412,875 rows and does not at 197, which is the region the floor excludes | `exp/layout_sensitivity.py` | `exp/out/layout.json` | record |
 | V-A | one instance, two engines: DuckDB reads the candidate list by zone map and never chooses its ART for a range predicate; SQLite's B-tree counting costs 0.137 of the scope scan at 44,606 rows and materialising 1.51, because a B-tree returns identifiers to dereference | `exp/sql_same_instance.py` | `exp/out/sql_same_instance.json` | record |
 | IV-F, Prop. 4 | sigma maintenance priced in nesting order: the mask reads 2.8 ns per candidate, the update 8.1, both flat in n from k=300 to 150,000, so no term for sigma enters eq. (11) | `exp/sigma_selfpay.py` | `exp/out/sigma_selfpay.json` | record |
+| — | the five stages end to end on the shipped synthetic corpus: 19,275 lines, 86 corrections, 6,342 flips, 0 missed and 0 extra; 12 of the 64 cap scopes at or above the 716-row guard, 8 of them routed to the band, 74 to the scope and 4 to the aggregate | `exp/synth_e2e.py` | `exp/out/synth_e2e.json` | assert — no CMS tables |
 
 ## What the artifact does not contain
 
 1. **The corpus.** 27 CMS files, ~250 MB, fetched and SHA-256-verified by
    `data/fetch.py` against `data/manifest.csv`. The PTP and MUE tables carry CPT
-   content that is AMA property, so they are not redistributed.
+   content that is AMA property, so they are not redistributed. What does ship
+   is a second, complete instance that needs neither: `data/synth/` (19,275
+   claim lines, 200 codes, 24 cap rules, 36 pairs, 86 corrections), generated
+   by `data/synth/make_corpus.py` from one seed and free of CMS content. It is
+   the corpus `exp/synth_e2e.py` runs the five stages on, and the one the paper
+   points a reader at.
 2. **The ~10 GB utilisation release.** `exp/utilization.py` and
    `exp/empty_cases.py` read it; `exp/utilization.json` is the reference run over
    its 9.78M rows, shipped in its place.

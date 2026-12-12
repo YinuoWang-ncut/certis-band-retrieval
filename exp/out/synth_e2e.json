@@ -1,0 +1,20 @@
+{
+  "band_chosen_above_floor": 2,
+  "cap_scopes_above_floor": 9,
+  "corpus": "data/synth (no CMS content)",
+  "extra": 0,
+  "flips": 6342,
+  "missed": 0,
+  "n_cap_corrections": 64,
+  "n_codes": 200,
+  "n_corrections": 86,
+  "n_groups": 9000,
+  "n_lines": 19275,
+  "policy": "CERTIS-crit",
+  "routed_B": 2,
+  "routed_P": 4,
+  "routed_R": 80,
+  "scope_max": 3229,
+  "scope_median": 316,
+  "scope_min": 140
+}

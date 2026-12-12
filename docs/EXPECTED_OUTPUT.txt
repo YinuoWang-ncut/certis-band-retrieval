@@ -1,7 +1,8 @@
 $ python reproduce.py --no-data
-captured 2026-11-07, CPython 3.13.14 / numpy 2.5.4 / Windows 11; host CPU not
-characterised, so the elapsed times below are this box and nothing else. Every
-asserted value is host-free.
+captured 2026-12-07 from the shipped archive, CPython 3.13.16 / numpy 2.5.5 /
+Windows 11 on an AMD Ryzen 5 5600G (6 cores / 12 threads, Zen3), 15.4 GB; the
+elapsed times below are this box and nothing else. Every asserted value is
+host-free. The whole run is 95 s.
 ------------------------------------------------------------------------
 
 ========================================================================
@@ -90,6 +91,17 @@ $ python exp\boundary.py
   }
 }
 
+========================================================================
+the five stages on data/synth -- no CMS tables
+========================================================================
+
+$ python exp\synth_e2e.py
+synthetic corpus: 19275 lines, 9000 groups, 200 codes, 86 corrections
+scope of a cap rule: min 140, median 316, max 3229; 12 at or above the 716-row guard
+routed: R 74, B 8, P 4   flips 6342   missed 0   extra 0
+-> D:\期刊\2026-11-07-11-21-16\pvlDb_v20\artifact\certis_v1.0-pvldb20\exp\out\synth_e2e.json
+OK: every flip reproduced, none invented
+
 --no-data: skipping the corpus-dependent steps
 
 ========================================================================
@@ -175,12 +187,793 @@ sqlite           kappa 0.157  shift     0.0 (was     0.0)  k*_probe    63.8  win
 java c2          kappa 0.149  shift    59.8 (was   399.8)  k*_probe    58.4  win False
 java c1          kappa 0.945  shift    26.2 (was    27.7)  k*_probe   346.6  win True
 java int         kappa 0.813  shift    39.4 (was    48.5)  k*_probe   288.3  win True
--> D:\期刊\2026-11-06-21-54-20\release\certis\exp\n0_robust\probe_rows.json
+-> D:\期刊\2026-11-07-11-21-16\pvlDb_v20\artifact\certis_v1.0-pvldb20\exp\n0_robust\probe_rows.json
 
 $ python exp\n0_impl\dline.py
 array   kappa 0.329 Dp  438.4  k+Dp  620.4 vs kappa n  129.7  wins=False  a_d>20.2 ns (2.3x a_p), actual 0.00
 CERTIS  kappa 0.441 Dp  316.3  k+Dp  498.3 vs kappa n  173.9  wins=False  a_d>49.0 ns (3.1x a_p), actual 9.85
-wrote D:\期刊\2026-11-06-21-54-20\release\certis\exp\n0_impl\dline.json
+wrote D:\期刊\2026-11-07-11-21-16\pvlDb_v20\artifact\certis_v1.0-pvldb20\exp\n0_impl\dline.json
+
+========================================================================
+Sect. V-A, the build triple, on the idle box
+========================================================================
+
+$ python exp\build_triple.py --reps 25 --out exp\out\_repro_build_triple.json
+bare kernels on the pipeline's own store (12 codes, 1393941 lines), 25 reps
+-- no mask, no probe, no overlay
+scope          n        k | path R alloc->compress     path B fancy->take       | B/R
+median     44606     8163 |    109.0 ->     58.9 us       76.4 ->     37.5 us   thru 0.701  perpath 1.297  R x1.85
+q3        412875    75556 |   1045.8 ->    524.6 us      504.1 ->    226.9 us   thru 0.482  perpath 0.961  R x1.99
+
+the sentence Sect. V-A prints, from row 'median':
+  path R  109.0 us boolean-index, 58.9 us compress
+  path B  76.4 us fancy, 37.5 us take
+  so the cell is 0.70x one way, 1.30x per path -- both bare kernels.
+  the pipeline value for the same (n,k) is printed by
+  masked_pipeline.py and is NOT comparable to these: it charges the
+  mask on both paths, which cancels in the criterion but not in a
+  ratio of two costs.
+
+wrote exp\out\_repro_build_triple.json
+
+========================================================================
+Sect. V-A, the two primitives and the crossover
+========================================================================
+
+$ python exp\prim_cost.py --out exp\out\_repro_prim_cost.json
+gather k      80 | fancy       1.4 us | take(out=)       2.1 us | take/fancy 1.50
+gather k    1275 | fancy       4.5 us | take(out=)       7.4 us | take/fancy 1.64
+gather k    8163 | fancy      25.1 us | take(out=)      36.3 us | take/fancy 1.45
+gather k   75556 | fancy     212.0 us | take(out=)     317.1 us | take/fancy 1.50
+gather k  165563 | fancy     460.8 us | take(out=)     907.1 us | take/fancy 1.97
+compact n    1000 (kept    189) | bool       1.8 us | compress       3.2 us | compress/bool 1.78
+compact n    1613 (kept    292) | bool       2.5 us | compress       4.1 us | compress/bool 1.64
+compact n    2602 (kept    498) | bool       3.6 us | compress       5.3 us | compress/bool 1.47
+compact n    4198 (kept    787) | bool       5.1 us | compress       7.0 us | compress/bool 1.37
+compact n    6773 (kept   1196) | bool       7.9 us | compress       9.7 us | compress/bool 1.23
+compact n   10926 (kept   1950) | bool      12.5 us | compress      14.2 us | compress/bool 1.14
+compact n   17626 (kept   3198) | bool      19.8 us | compress      21.6 us | compress/bool 1.09
+compact n   28435 (kept   5222) | bool      50.8 us | compress      33.9 us | compress/bool 0.67
+compact n   45871 (kept   8488) | bool     118.3 us | compress      86.1 us | compress/bool 0.73
+compact n   74000 (kept  13571) | bool     168.1 us | compress      87.7 us | compress/bool 0.52
+compact n  119378 (kept  21774) | bool     282.1 us | compress     139.0 us | compress/bool 0.49
+compact n  192582 (kept  35375) | bool     459.7 us | compress     233.6 us | compress/bool 0.51
+compact n  310676 (kept  56854) | bool     746.6 us | compress     597.9 us | compress/bool 0.80
+compact n  501187 (kept  91942) | bool    1217.7 us | compress     695.6 us | compress/bool 0.57
+
+crossover: boolean index wins up to n = 17626, compress wins from n = 28435
+  scopes inside the bracket: none
+  above 320000 both are memory-bound and compress still wins:
+    n  501187  compress/boolean 0.57
+
+primitive-level check at the paper's (n, k) = (44606, 8163), on a synthetic array:
+  compaction over n   boolean     90.4 us   compress     52.3 us
+  gather of k         fancy       20.0 us   take         34.8 us
+  so B/R = 0.221 built throughout, 0.382 built per path
+  NOTE: these are primitives on a synthetic array with one code, not
+  the pipeline cell of the paper (0.36 / 0.63).  The gap is the store
+  itself -- twelve interleaved codes make both arms' accesses worse --
+  which is why masked_pipeline.py is the file that reports the cell.
+
+wrote exp\out\_repro_prim_cost.json
+
+========================================================================
+Fig. 2, the ratio against scope
+========================================================================
+
+$ python exp\fig_ratio.py --out exp\out\_repro_fig_ratio.json --figdir exp\out\_repro_figs --no-copy
+n     197 k      36  T_B/T_R 1.012 [0.994, 1.023]  runs [1.0058, 1.0118, 1.0175]
+n    6969 k    1275  T_B/T_R 0.914 [0.900, 0.974]  runs [0.9093, 0.9474, 0.9144]
+n   44606 k    8163  T_B/T_R 0.920 [0.805, 0.995]  runs [0.8283, 0.9525, 0.9199]
+n  412875 k   75556  T_B/T_R 0.988 [0.879, 1.219]  runs [0.988, 0.974, 1.004]
+wrote exp/out/figs/fig_ratio.pdf
+wrote exp/out/figs/fig_ratio.png
+
+========================================================================
+Sect. V-A, the pipeline under eight builds
+========================================================================
+
+$ python exp\masked_pipeline.py --reps 15 --sweep-reps 7 --out exp\out\_repro_masked15.json
+store: 12 codes, 1393941 lines, 24034 groups, index 0.4s, 44.6 MB; scratch 3.8 MB (n_max 412875, k_max 165563)
+environment: reference 2677 us (cv 10.2%), quiet-box drift band [0.90, 1.11]
+p5     n     197 k       8 d 0.041 | R     17.0  B     17.6  Q  3.70 | B/R 1.011 [0.994-1.024]  builds 1.011-1.133 | drift 0.92 | pred-scan ok
+p5     n     197 k      36 d 0.183 | R     17.3  B     17.5  Q  3.90 | B/R 1.011 [0.994-1.017]  builds 1.028-1.143 | drift 0.91 | pred-scan ok
+p5     n     197 k      79 d 0.401 | R     18.0  B     18.3  Q  4.00 | B/R 1.011 [1.000-1.023]  builds 1.017-1.141 | drift 1.25 | pred-scan ok  CONTAMINATED
+q1     n    6969 k     293 d 0.042 | R     24.0  B     21.4  Q  4.00 | B/R 0.887 [0.879-0.894]  builds 0.900-1.065 | drift 1.02 | pred-band ok
+q1     n    6969 k    1275 d 0.183 | R     40.6  B     36.6  Q  4.60 | B/R 0.907 [0.899-0.919]  builds 0.859-1.180 | drift 0.81 | pred-band ok  CONTAMINATED
+q1     n    6969 k    2795 d 0.401 | R     57.6  B     56.8  Q  4.60 | B/R 0.986 [0.972-1.029]  builds 0.933-1.269 | drift 1.00 | pred-scan ok
+median n   44606 k    1873 d 0.042 | R     61.6  B     46.0  Q  4.70 | B/R 0.740 [0.734-0.762]  builds 0.637-0.947 | drift 0.96 | pred-band ok
+median n   44606 k    8163 d 0.183 | R    154.0  B    141.0  Q  5.40 | B/R 0.912 [0.866-1.039]  builds 0.605-1.130 | drift 1.08 | pred-band ok
+median n   44606 k   17887 d 0.401 | R    258.4  B    293.1  Q  5.30 | B/R 1.135 [1.125-1.211]  builds 0.706-1.357 | drift 0.88 | pred-scan ok  CONTAMINATED
+q3     n  412875 k   17341 d 0.042 | R    546.4  B    326.1  Q  6.20 | B/R 0.624 [0.556-0.709]  builds 0.547-0.656 | drift 1.00 | pred-band ok
+q3     n  412875 k   75556 d 0.183 | R   1177.4  B   1179.1  Q 14.30 | B/R 0.988 [0.961-1.041]  builds 0.524-1.197 | drift 1.20 | pred-band ok  CONTAMINATED
+q3     n  412875 k  165563 d 0.401 | R   2495.8  B   3222.1  Q 17.30 | B/R 1.179 [1.137-1.231]  builds 0.710-1.560 | drift 0.96 | pred-scan ok
+
+THE CELL: n = 44606 (published median scope), d = 0.183, k = 8163
+  R    154.0   B    141.0   Q  5.40   routed    146.4 -> 0.941 x the scan  CI [0.903, 1.074]
+  B/R 0.912  95% CI [0.866, 1.039]   across the eight builds [0.605, 1.130]
+  build (rule): compact=fast for path R (n=44606), compact=alloc for path B (k=8163), gather=fancy
+
+the four cells at d = 0.183, paired bootstrap on the routed policy:
+  n     197  routed     21.2  -> 1.238  CI [1.221, 1.244]  sign resolved
+  n    6969  routed     41.2  -> 1.018  CI [1.012, 1.033]  sign resolved
+  n   44606  routed    146.4  -> 0.941  CI [0.903, 1.074]  UNRESOLVED
+  n  412875  routed   1193.4  -> 0.998  CI [0.972, 1.052]  UNRESOLVED
+
+criterion vs stopwatch: 11 of 12 cells agree  (7 of 8 on the cells the box was quiet for)
+environment: reference loop 3349 us, drift 0.81-1.25 over the 12 cells
+widest implementation span: n 412875 d 0.401  [0.710, 1.560]  (2.20x)
+
+wall 3s, wrote exp\out\_repro_masked15.json
+
+========================================================================
+Sect. V-A, one instance and two engines
+========================================================================
+
+$ python exp\sql_same_instance.py --reps 15 --out exp\out\_repro_sql_same.json
+instance: 457481 rows, 2 codes, two published scopes
+loaded both engines in 2s
+
+median: n 44606, k 8163, d 0.183
+  duckdb clustered SEQ  groups (1, 4)  count    1187 us   materialise     1017 us
+  duckdb insertion SEQ  groups (4, 4)  count    1668 us   materialise     2803 us
+  sqlite scope (rowid)   count    1996 us   materialise     2577 us
+  sqlite band (B-tree)   count     320 us   materialise     3810 us
+  sqlite full scan       count   13343 us   materialise    14905 us
+          R     plan: SEARCH lit USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)
+          B     plan: SEARCH lit_in USING INDEX si2 (code=? AND unit>? AND unit<?)
+          scan  plan: SCAN lit_in
+  sqlite  band/scope  0.160 (count)  1.478 (materialised)
+  CERTIS  band/scope  1.030  (same instance, same cell)
+
+q3: n 412875, k 75556, d 0.183
+  duckdb clustered SEQ  groups (3, 4)  count    1679 us   materialise     2088 us
+  duckdb insertion SEQ  groups (4, 4)  count    2345 us   materialise     4036 us
+  sqlite scope (rowid)   count   17415 us   materialise    24323 us
+  sqlite band (B-tree)   count    2664 us   materialise    21905 us
+  sqlite full scan       count   23090 us   materialise    29655 us
+          R     plan: SEARCH lit USING INTEGER PRIMARY KEY (rowid>? AND rowid<?)
+          B     plan: SEARCH lit_in USING INDEX si2 (code=? AND unit>? AND unit<?)
+          scan  plan: SCAN lit_in
+  sqlite  band/scope  0.153 (count)  0.901 (materialised)
+  CERTIS  band/scope  0.972  (same instance, same cell)
+
+wrote exp\out\_repro_sql_same.json
+removed the same_instance.sqlite scratch database
+
+========================================================================
+Sect. V-A, six width pairs
+========================================================================
+
+$ python exp\layout_sensitivity.py --reps 15 --out exp\out\_repro_layout.json
+p5     n     197 k      36 d 0.183 | B/R across six width pairs 0.873 - 1.150 | SIDES DISAGREE
+        int8   / int32   R      6.0  B      6.8  B/R 1.133
+        int8   / int64   R      6.3  B      5.6  B/R 0.889
+        int16  / int32   R      5.9  B      6.7  B/R 1.136
+        int16  / int64   R      6.3  B      5.5  B/R 0.873
+        int32  / int32   R      6.0  B      6.9  B/R 1.150
+        int32  / int64   R      6.5  B      6.2  B/R 0.954
+q1     n    6969 k    1275 d 0.183 | B/R across six width pairs 0.766 - 1.038 | SIDES DISAGREE
+        int8   / int32   R     18.4  B     19.1  B/R 1.038
+        int8   / int64   R     20.5  B     15.7  B/R 0.766
+        int16  / int32   R     19.2  B     18.3  B/R 0.953
+        int16  / int64   R     17.4  B     13.6  B/R 0.782
+        int32  / int32   R     18.0  B     17.4  B/R 0.967
+        int32  / int64   R     18.5  B     14.7  B/R 0.795
+median n   44606 k    8163 d 0.183 | B/R across six width pairs 0.630 - 0.860 | one side
+        int8   / int32   R     77.9  B     67.0  B/R 0.860
+        int8   / int64   R     97.8  B     61.6  B/R 0.630
+        int16  / int32   R     77.9  B     66.6  B/R 0.855
+        int16  / int64   R     80.9  B     59.2  B/R 0.732
+        int32  / int32   R     80.2  B     66.3  B/R 0.827
+        int32  / int64   R     81.9  B     57.6  B/R 0.703
+q3     n  412875 k   75556 d 0.183 | B/R across six width pairs 0.541 - 0.629 | one side
+        int8   / int32   R    845.9  B    491.3  B/R 0.581
+        int8   / int64   R   1199.0  B    665.8  B/R 0.555
+        int16  / int32   R    886.8  B    512.2  B/R 0.578
+        int16  / int64   R   1214.7  B    657.0  B/R 0.541
+        int32  / int32   R    905.5  B    558.1  B/R 0.616
+        int32  / int64   R   1220.5  B    767.5  B/R 0.629
+
+wrote exp\out\_repro_layout.json
+
+========================================================================
+Prop. 4, sigma maintenance priced by stage (re-times)
+========================================================================
+
+$ python exp\sigma_selfpay.py --reps 9 --out exp\out\_repro_sigma_selfpay.json
+store 1393941 rows, 12 cells
+  p5     n     197 k       8 | B: gather     7.9 +mask    6.0 +upd    2.4 =    16.3 | R: scan     7.1 +mask    6.1 +upd    2.3 =    15.5
+  p5     n     197 k      36 | B: gather     8.2 +mask    6.0 +upd    2.3 =    16.5 | R: scan     7.4 +mask    6.1 +upd    2.2 =    15.7
+  p5     n     197 k      79 | B: gather     8.5 +mask    6.3 +upd    2.3 =    17.1 | R: scan     7.5 +mask    6.5 +upd    2.2 =    16.2
+  q1     n    6969 k     293 | B: gather    11.1 +mask    7.5 +upd    2.5 =    21.1 | R: scan    12.7 +mask    7.8 +upd    2.5 =    23.0
+  q1     n    6969 k    1275 | B: gather    19.3 +mask   13.0 +upd    2.9 =    35.2 | R: scan    17.8 +mask   13.5 +upd    2.8 =    34.1
+  q1     n    6969 k    2795 | B: gather    30.2 +mask   20.5 +upd    2.9 =    53.6 | R: scan    23.3 +mask   21.6 +upd    2.7 =    47.6
+  median n   44606 k    1873 | B: gather    24.1 +mask   16.2 +upd    2.6 =    42.9 | R: scan    32.3 +mask   17.2 +upd    3.5 =    53.0
+  median n   44606 k    8163 | B: gather    68.9 +mask   45.2 +upd    4.0 =   118.1 | R: scan    65.0 +mask   47.0 +upd    3.4 =   115.4
+  median n   44606 k   17887 | B: gather   134.0 +mask   76.1 +upd    2.8 =   212.9 | R: scan    89.1 +mask   82.1 +upd   11.2 =   182.4
+  q3     n  412875 k   17341 | B: gather   433.9 +mask  157.1 +upd -103.9 =   487.1 | R: scan   939.0 +mask  107.3 +upd   -1.9 =  1044.4
+  q3     n  412875 k   75556 | B: gather  1187.9 +mask  208.7 +upd  -56.3 =  1340.3 | R: scan  1000.8 +mask  422.1 +upd   34.9 =  1457.8
+  q3     n  412875 k  165563 | B: gather  1681.9 +mask  607.1 +upd  386.1 =  2675.1 | R: scan  1384.6 +mask  817.4 +upd  151.5 =  2353.5
+
+=== 1. what sigma work costs, per path ===
+  scope      B: mask  B: update    R: mask  R: update
+  p5             6.0        2.3        6.1        2.2
+  q1            13.0        2.9       13.5        2.7
+  median        45.2        2.8       47.0        3.5
+  q3           208.7      -56.3      422.1       34.9
+
+  the update is a second pass over the same k identifiers the mask
+  just touched, so it costs about what the mask costs -- not zero,
+  and not a function of n.
+
+=== 2. does charging it change the sign? ===
+  n  412875 d 0.183  band wins when charged, loses when not
+  cells whose side of one changes: 1 / 12
+
+  sigma work (mask + update) is largest as a share of the band path
+  at n=197, d=0.042: 51.5% of it; as a share of the scan, 54.19%
+
+wrote exp\out\_repro_sigma_selfpay.json
+
+========================================================================
+Sec. V-A, the pipeline at the published scope sizes (re-times)
+========================================================================
+
+$ python exp\masked_pipeline.py --reps 13 --out exp\out\_repro_masked.json
+store: 12 codes, 1393941 lines, 24034 groups, index 0.4s, 44.6 MB; scratch 3.8 MB (n_max 412875, k_max 165563)
+environment: reference 2704 us (cv 11.3%), quiet-box drift band [0.84, 1.18]
+p5     n     197 k       8 d 0.041 | R     17.0  B     17.2  Q  3.90 | B/R 1.023 [0.984-1.035]  builds 1.012-1.138 | drift 0.92 | pred-scan ok
+p5     n     197 k      36 d 0.183 | R     17.5  B     17.8  Q  4.00 | B/R 1.017 [1.011-1.022]  builds 1.000-1.142 | drift 0.89 | pred-scan ok
+p5     n     197 k      79 d 0.401 | R     17.8  B     18.2  Q  3.90 | B/R 1.023 [1.017-1.035]  builds 1.000-1.143 | drift 1.14 | pred-scan ok
+q1     n    6969 k     293 d 0.042 | R     24.3  B     21.7  Q  4.10 | B/R 0.893 [0.887-0.893]  builds 0.864-1.071 | drift 0.97 | pred-band ok
+q1     n    6969 k    1275 d 0.183 | R     40.7  B     40.5  Q  4.70 | B/R 0.945 [0.892-1.028]  builds 0.888-1.153 | drift 1.12 | pred-band ok
+q1     n    6969 k    2795 d 0.401 | R     58.4  B     60.8  Q  5.40 | B/R 0.998 [0.982-1.021]  builds 0.932-1.241 | drift 0.97 | pred-scan ok
+median n   44606 k    1873 d 0.042 | R     61.3  B     45.4  Q  4.60 | B/R 0.738 [0.723-0.748]  builds 0.636-0.957 | drift 0.83 | pred-band ok  CONTAMINATED
+median n   44606 k    8163 d 0.183 | R    155.4  B    152.8  Q  5.60 | B/R 0.949 [0.909-1.065]  builds 0.594-1.172 | drift 0.95 | pred-band ok
+median n   44606 k   17887 d 0.401 | R    259.7  B    335.9  Q  5.80 | B/R 1.313 [1.216-1.461]  builds 0.759-1.336 | drift 1.08 | pred-scan ok
+q3     n  412875 k   17341 d 0.042 | R    574.1  B    439.6  Q  8.00 | B/R 0.768 [0.686-0.814]  builds 0.646-0.869 | drift 0.86 | pred-band ok
+q3     n  412875 k   75556 d 0.183 | R   1133.8  B   1113.9  Q  8.80 | B/R 0.988 [0.967-1.023]  builds 0.513-1.148 | drift 1.03 | pred-band ok
+q3     n  412875 k  165563 d 0.401 | R   2416.8  B   2649.0  Q 15.60 | B/R 1.095 [1.052-1.140]  builds 0.616-1.783 | drift 1.08 | pred-scan ok
+
+THE CELL: n = 44606 (published median scope), d = 0.183, k = 8163
+  R    155.4   B    152.8   Q  5.60   routed    158.4 -> 0.983 x the scan  CI [0.947, 1.091]
+  B/R 0.949  95% CI [0.909, 1.065]   across the eight builds [0.594, 1.172]
+  build (rule): compact=fast for path R (n=44606), compact=alloc for path B (k=8163), gather=fancy
+
+the four cells at d = 0.183, paired bootstrap on the routed policy:
+  n     197  routed     21.5  -> 1.244  CI [1.241, 1.250]  sign resolved
+  n    6969  routed     45.2  -> 1.053  CI [1.010, 1.139]  sign resolved
+  n   44606  routed    158.4  -> 0.983  CI [0.947, 1.091]  UNRESOLVED
+  n  412875  routed   1122.7  -> 0.994  CI [0.975, 1.030]  UNRESOLVED
+
+criterion vs stopwatch: 11 of 12 cells agree  (10 of 11 on the cells the box was quiet for)
+environment: reference loop 2926 us, drift 0.83-1.14 over the 12 cells
+widest implementation span: n 412875 d 0.401  [0.616, 1.783]  (2.90x)
+
+wall 3s, wrote exp\out\_repro_masked.json
+
+========================================================================
+Sect. V-E, the 80-cell grid and the store-size confound
+========================================================================
+
+$ python exp\grid80.py --reps 5 --out exp\out\_repro_grid80.json
+densities: 0.020 0.050 0.090 0.140 0.183 0.250 0.300 0.401 0.500 0.600
+
+== n = 197, published (1.0x the 1.6M reference)
+  197           n     197  k      4  d 0.020 | R      19.1  Bf     23.6  Q   3.7 | B/R  1.239 | pred scan meas scan 
+  197           n     197  k     10  d 0.051 | R      18.7  Bf     22.9  Q   3.7 | B/R  1.218 | pred scan meas scan 
+  197           n     197  k     18  d 0.091 | R      18.8  Bf     23.1  Q   3.7 | B/R  1.222 | pred scan meas scan 
+  197           n     197  k     28  d 0.142 | R      19.4  Bf     23.5  Q   3.7 | B/R  1.211 | pred scan meas scan 
+  197           n     197  k     36  d 0.183 | R      19.5  Bf     23.5  Q   3.7 | B/R  1.205 | pred scan meas scan 
+  197           n     197  k     49  d 0.249 | R      19.3  Bf     23.8  Q   3.6 | B/R  1.233 | pred scan meas scan 
+  197           n     197  k     59  d 0.299 | R      19.4  Bf     23.6  Q   3.6 | B/R  1.225 | pred scan meas scan 
+  197           n     197  k     79  d 0.401 | R      19.5  Bf     23.8  Q   3.6 | B/R  1.221 | pred scan meas scan 
+  197           n     197  k     98  d 0.497 | R      19.8  Bf     24.0  Q   3.6 | B/R  1.214 | pred scan meas scan 
+  197           n     197  k    118  d 0.599 | R      20.7  Bf     25.3  Q   3.7 | B/R  1.203 | pred scan meas scan 
+
+== n = 1000, interpolated (5.1x the 1.6M reference)
+  1k            n    1000  k     20  d 0.020 | R      19.4  Bf     22.9  Q   3.7 | B/R  1.173 | pred scan meas scan 
+  1k            n    1000  k     50  d 0.050 | R      20.5  Bf     24.1  Q   3.6 | B/R  1.172 | pred scan meas scan 
+  1k            n    1000  k     90  d 0.090 | R      27.2  Bf     31.0  Q   6.0 | B/R  1.211 | pred scan meas scan 
+  1k            n    1000  k    140  d 0.140 | R      21.6  Bf     25.5  Q   3.9 | B/R  1.175 | pred scan meas scan 
+  1k            n    1000  k    183  d 0.183 | R      22.3  Bf     26.6  Q   3.8 | B/R  1.193 | pred scan meas scan 
+  1k            n    1000  k    250  d 0.250 | R      22.4  Bf     26.6  Q   3.8 | B/R  1.185 | pred scan meas scan 
+  1k            n    1000  k    300  d 0.300 | R      24.0  Bf     28.9  Q   3.8 | B/R  1.203 | pred scan meas scan 
+  1k            n    1000  k    401  d 0.401 | R      25.9  Bf     30.3  Q   3.8 | B/R  1.165 | pred scan meas scan 
+  1k            n    1000  k    500  d 0.500 | R      26.9  Bf     31.9  Q   3.8 | B/R  1.186 | pred scan meas scan 
+  1k            n    1000  k    600  d 0.600 | R      27.9  Bf     33.7  Q   3.8 | B/R  1.205 | pred scan meas scan 
+
+== n = 6969, published (35.4x the 1.6M reference)
+  6969          n    6969  k    139  d 0.020 | R      23.4  Bf     25.2  Q   3.6 | B/R  1.075 | pred band meas scan <-- WRONG
+  6969          n    6969  k    348  d 0.050 | R      27.7  Bf     29.9  Q   3.8 | B/R  1.072 | pred band meas scan <-- WRONG
+  6969          n    6969  k    627  d 0.090 | R      32.4  Bf     35.7  Q   3.9 | B/R  1.093 | pred band meas scan <-- WRONG
+  6969          n    6969  k    976  d 0.140 | R      38.6  Bf     41.8  Q   4.3 | B/R  1.094 | pred band meas scan <-- WRONG
+  6969          n    6969  k   1275  d 0.183 | R      41.7  Bf     46.3  Q   4.1 | B/R  1.121 | pred band meas scan <-- WRONG
+  6969          n    6969  k   1742  d 0.250 | R      46.1  Bf     52.6  Q   4.2 | B/R  1.139 | pred scan meas scan 
+  6969          n    6969  k   2091  d 0.300 | R      50.6  Bf     58.4  Q   4.3 | B/R  1.150 | pred scan meas scan 
+  6969          n    6969  k   2795  d 0.401 | R      59.3  Bf     68.0  Q   4.2 | B/R  1.146 | pred scan meas scan 
+  6969          n    6969  k   3484  d 0.500 | R      66.4  Bf     76.9  Q   4.3 | B/R  1.157 | pred scan meas scan 
+  6969          n    6969  k   4181  d 0.600 | R      75.0  Bf     88.3  Q   4.2 | B/R  1.173 | pred scan meas scan 
+
+== n = 20000, interpolated (101.5x the 1.6M reference)
+  20k           n   20000  k    400  d 0.020 | R      32.7  Bf     30.9  Q   3.9 | B/R  0.927 | pred band meas band 
+  20k           n   20000  k   1000  d 0.050 | R      43.5  Bf     42.1  Q   4.3 | B/R  0.981 | pred band meas band 
+  20k           n   20000  k   1800  d 0.090 | R      54.8  Bf     55.5  Q   4.3 | B/R  1.015 | pred band meas scan <-- WRONG
+  20k           n   20000  k   2800  d 0.140 | R      69.2  Bf     71.0  Q   4.5 | B/R  1.026 | pred band meas scan <-- WRONG
+  20k           n   20000  k   3660  d 0.183 | R      78.2  Bf     84.4  Q   4.4 | B/R  1.079 | pred band meas scan <-- WRONG
+  20k           n   20000  k   5000  d 0.250 | R      94.1  Bf    103.7  Q   4.3 | B/R  1.098 | pred scan meas scan 
+  20k           n   20000  k   6000  d 0.300 | R     105.5  Bf    116.7  Q   4.4 | B/R  1.106 | pred scan meas scan 
+  20k           n   20000  k   8020  d 0.401 | R     128.6  Bf    145.3  Q   4.4 | B/R  1.123 | pred scan meas scan 
+  20k           n   20000  k  10000  d 0.500 | R     149.5  Bf    172.4  Q   4.5 | B/R  1.146 | pred scan meas scan 
+  20k           n   20000  k  12000  d 0.600 | R     172.2  Bf    199.7  Q   4.5 | B/R  1.159 | pred scan meas scan 
+
+== n = 44606, published (226.4x the 1.6M reference)
+  44606         n   44606  k    892  d 0.020 | R      46.1  Bf     39.7  Q   4.0 | B/R  0.859 | pred band meas band 
+  44606         n   44606  k   2230  d 0.050 | R      68.4  Bf     63.2  Q   4.4 | B/R  0.930 | pred band meas band 
+  44606         n   44606  k   4015  d 0.090 | R     114.1  Bf     97.7  Q   8.4 | B/R  0.827 | pred band meas band 
+  44606         n   44606  k   6245  d 0.140 | R     125.4  Bf    124.5  Q   4.6 | B/R  0.994 | pred band meas band 
+  44606         n   44606  k   8163  d 0.183 | R     148.2  Bf    154.0  Q   4.6 | B/R  1.040 | pred band meas scan <-- WRONG
+  44606         n   44606  k  11152  d 0.250 | R     181.0  Bf    193.6  Q   4.8 | B/R  1.074 | pred scan meas scan 
+  44606         n   44606  k  13382  d 0.300 | R     206.0  Bf    225.7  Q   4.7 | B/R  1.091 | pred scan meas scan 
+  44606         n   44606  k  17887  d 0.401 | R     257.2  Bf    285.1  Q   4.9 | B/R  1.115 | pred scan meas scan 
+  44606         n   44606  k  22303  d 0.500 | R     306.1  Bf    349.5  Q   5.0 | B/R  1.129 | pred scan meas scan 
+  44606         n   44606  k  26764  d 0.600 | R     506.8  Bf    589.2  Q   6.9 | B/R  1.173 | pred scan meas scan 
+
+== n = 150000, interpolated (761.4x the 1.6M reference)
+  150k          n  150000  k   3000  d 0.020 | R     116.6  Bf     73.6  Q   4.2 | B/R  0.631 | pred band meas band 
+  150k          n  150000  k   7500  d 0.050 | R     223.0  Bf    145.0  Q   4.7 | B/R  0.649 | pred band meas band 
+  150k          n  150000  k  13500  d 0.090 | R     369.7  Bf    236.3  Q   5.0 | B/R  0.639 | pred band meas band 
+  150k          n  150000  k  21000  d 0.140 | R     360.4  Bf    346.1  Q   5.0 | B/R  0.971 | pred band meas band 
+  150k          n  150000  k  27450  d 0.183 | R     438.4  Bf    440.9  Q   5.0 | B/R  0.996 | pred band meas scan <-- WRONG
+  150k          n  150000  k  37500  d 0.250 | R     553.7  Bf    585.1  Q   5.3 | B/R  1.047 | pred scan meas scan 
+  150k          n  150000  k  45000  d 0.300 | R     622.4  Bf    675.0  Q   5.4 | B/R  1.081 | pred scan meas scan 
+  150k          n  150000  k  60150  d 0.401 | R     855.1  Bf    942.7  Q   5.9 | B/R  1.117 | pred scan meas scan 
+  150k          n  150000  k  75000  d 0.500 | R     960.4  Bf   1111.8  Q   7.8 | B/R  1.175 | pred scan meas scan 
+  150k          n  150000  k  90000  d 0.600 | R    1426.5  Bf   1299.6  Q   6.0 | B/R  0.894 | pred scan meas band <-- WRONG
+
+== n = 412875, published (2095.8x the 1.6M reference)
+  412875        n  412875  k   8258  d 0.020 | R     308.7  Bf    164.9  Q   5.2 | B/R  0.525 | pred band meas band 
+  412875        n  412875  k  20644  d 0.050 | R     651.2  Bf    373.7  Q   6.8 | B/R  0.572 | pred band meas band 
+  412875        n  412875  k  37159  d 0.090 | R    1894.3  Bf   2301.2  Q  21.6 | B/R  1.862 | pred band meas scan <-- WRONG
+  412875        n  412875  k  57803  d 0.140 | R    2038.0  Bf   3063.8  Q  16.7 | B/R  1.254 | pred band meas scan <-- WRONG
+  412875        n  412875  k  75556  d 0.183 | R    1867.0  Bf   3157.3  Q  23.9 | B/R  1.630 | pred band meas scan <-- WRONG
+  412875        n  412875  k 103219  d 0.250 | R    1672.6  Bf   2703.6  Q  17.4 | B/R  1.679 | pred scan meas scan 
+  412875        n  412875  k 123862  d 0.300 | R    1906.2  Bf   3301.6  Q  18.6 | B/R  1.712 | pred scan meas scan 
+  412875        n  412875  k 165563  d 0.401 | R    3377.5  Bf   3801.5  Q  19.0 | B/R  1.115 | pred scan meas scan 
+  412875        n  412875  k 206438  d 0.500 | R    3573.9  Bf   5004.4  Q  21.1 | B/R  1.394 | pred scan meas scan 
+  412875        n  412875  k 247725  d 0.600 | R    3735.3  Bf   5133.9  Q  19.1 | B/R  1.329 | pred scan meas scan 
+
+== n = 1600000, interpolated (8121.8x the 1.6M reference)
+  1m6           n 1600000  k  32000  d 0.020 | R    3302.5  Bf   1429.1  Q  16.8 | B/R  0.474 | pred band meas band 
+  1m6           n 1600000  k  80000  d 0.050 | R    3796.4  Bf   3006.0  Q  22.7 | B/R  0.774 | pred band meas band 
+  1m6           n 1600000  k 144000  d 0.090 | R    6793.1  Bf   6969.2  Q  26.8 | B/R  1.024 | pred band meas scan <-- WRONG
+  1m6           n 1600000  k 224000  d 0.140 | R    7548.5  Bf   9922.5  Q  22.7 | B/R  1.351 | pred band meas scan <-- WRONG
+  1m6           n 1600000  k 292800  d 0.183 | R    8323.5  Bf  13182.8  Q  26.8 | B/R  1.440 | pred band meas scan <-- WRONG
+  1m6           n 1600000  k 400000  d 0.250 | R    9160.4  Bf  13979.0  Q  34.5 | B/R  1.550 | pred scan meas scan 
+  1m6           n 1600000  k 480000  d 0.300 | R   10747.7  Bf  14852.3  Q  43.1 | B/R  1.385 | pred scan meas scan 
+  1m6           n 1600000  k 641600  d 0.401 | R   12358.1  Bf  17680.1  Q  32.1 | B/R  1.430 | pred scan meas scan 
+  1m6           n 1600000  k 800000  d 0.500 | R   15847.6  Bf  19178.0  Q  29.3 | B/R  1.229 | pred scan meas scan 
+  1m6           n 1600000  k 960000  d 0.600 | R   16754.8  Bf  21466.6  Q  30.7 | B/R  1.272 | pred scan meas scan 
+
+==============================================================================
+SIGN SURFACE  (b = criterion says band, . = says scan)
+==============================================================================
+            0.02  0.05  0.09  0.14  0.18  0.25  0.30  0.40  0.50  0.60
+     197 . . . . . . . . . .
+    1000 . . . . . . . . . .
+    6969 b b b b b . . . . .
+   20000 b b b b b . . . . .
+   44606 b b b b b . . . . .
+  150000 b b b b b . . . . .
+  412875 b b b b b . . . . .
+ 1600000 b b b b b . . . . .
+
+MEASURED SURFACE  (b = the stopwatch says band)
+     197 . . . . . . . . . .
+    1000 . . . . . . . . . .
+    6969 . . . . . . . . . .
+   20000 b b . . . . . . . .
+   44606 b b b b . . . . . .
+  150000 b b b b . . . . . b
+  412875 b b . . . . . . . .
+ 1600000 b b . . . . . . . .
+
+DISAGREEMENTS  (17 of 80 cells)
+   n  412875  d 0.090  k  37159 | B/R  1.862  |B/R-1| 0.862  (OUTSIDE the tie band)
+   n  412875  d 0.183  k  75556 | B/R  1.630  |B/R-1| 0.630  (OUTSIDE the tie band)
+   n 1600000  d 0.183  k 292800 | B/R  1.440  |B/R-1| 0.440  (OUTSIDE the tie band)
+   n 1600000  d 0.140  k 224000 | B/R  1.351  |B/R-1| 0.351  (OUTSIDE the tie band)
+   n  412875  d 0.140  k  57803 | B/R  1.254  |B/R-1| 0.254  (OUTSIDE the tie band)
+   n    6969  d 0.183  k   1275 | B/R  1.121  |B/R-1| 0.121  (inside the tie band)
+   n  150000  d 0.600  k  90000 | B/R  0.894  |B/R-1| 0.106  (inside the tie band)
+   n    6969  d 0.140  k    976 | B/R  1.094  |B/R-1| 0.094  (inside the tie band)
+   n    6969  d 0.090  k    627 | B/R  1.093  |B/R-1| 0.093  (inside the tie band)
+   n   20000  d 0.183  k   3660 | B/R  1.079  |B/R-1| 0.079  (inside the tie band)
+   n    6969  d 0.020  k    139 | B/R  1.075  |B/R-1| 0.075  (inside the tie band)
+   n    6969  d 0.050  k    348 | B/R  1.072  |B/R-1| 0.072  (inside the tie band)
+   n   44606  d 0.183  k   8163 | B/R  1.040  |B/R-1| 0.040  (inside the tie band)
+   n   20000  d 0.140  k   2800 | B/R  1.026  |B/R-1| 0.026  (inside the tie band)
+   n 1600000  d 0.090  k 144000 | B/R  1.024  |B/R-1| 0.024  (inside the tie band)
+   n   20000  d 0.090  k   1800 | B/R  1.015  |B/R-1| 0.015  (inside the tie band)
+   n  150000  d 0.183  k  27450 | B/R  0.996  |B/R-1| 0.004  (inside the tie band)
+
+agreement: 63/80
+    within the tie band (|B/R-1| <= 0.20): 34/46
+    beyond it:                            29/34
+    false admissions beyond the tie band: 5
+    false refusals beyond it:             0
+    largest |B/R-1| among disagreements:  0.862
+delta-completeness on all 80 cells: True
+
+wall 33s
+wrote exp\out\_repro_grid80.json
+
+$ python exp\scope_vs_D.py --reps 11 --out exp\out\_repro_scope_vs_D.json
+mp12      |D|   1393941 (2.79 MB of units, 12 codes, pad 0)
+   n     197  k     36 | R     17.2  B     17.6  Q  3.80 us | B/R  1.000  +probe  1.218
+   n    6969  k   1275 | R     39.5  B     35.9  Q  4.30 us | B/R  0.904  +probe  1.013
+   n   44606  k   8163 | R    146.5  B    117.8  Q  4.90 us | B/R  0.806  +probe  0.838
+   n  412875  k  75556 | R   1124.7  B   1091.4  Q  7.40 us | B/R  0.964  +probe  0.971
+cells4    |D|    464647 (0.93 MB of units,  4 codes, pad 0)
+   n     197  k     36 | R     17.0  B     17.2  Q  3.70 us | B/R  1.006  +probe  1.229
+   n    6969  k   1275 | R     39.0  B     34.7  Q  4.30 us | B/R  0.891  +probe  1.000
+   n   44606  k   8163 | R    144.5  B    125.8  Q  4.80 us | B/R  0.867  +probe  0.900
+   n  412875  k  75556 | R   1125.3  B   1085.0  Q  6.10 us | B/R  0.959  +probe  0.963
+pad1393k  |D|   1393941 (2.79 MB of units,  5 codes, pad 929294)
+   n     197  k     36 | R     17.1  B     17.3  Q  3.80 us | B/R  1.012  +probe  1.229
+   n    6969  k   1275 | R     39.6  B     36.2  Q  4.40 us | B/R  0.911  +probe  1.023
+   n   44606  k   8163 | R    146.6  B    117.6  Q  4.80 us | B/R  0.801  +probe  0.834
+   n  412875  k  75556 | R   1164.6  B   1132.1  Q  8.10 us | B/R  0.972  +probe  0.979
+pad2M     |D|   2000000 (4.00 MB of units,  5 codes, pad 1535353)
+   n     197  k     36 | R     17.0  B     17.3  Q  3.70 us | B/R  1.028  +probe  1.239
+   n    6969  k   1275 | R     40.1  B     36.2  Q  4.40 us | B/R  0.900  +probe  1.007
+   n   44606  k   8163 | R    147.9  B    119.1  Q  5.00 us | B/R  0.791  +probe  0.825
+   n  412875  k  75556 | R   1184.2  B   1213.3  Q 10.80 us | B/R  0.997  +probe  1.006
+pad4M     |D|   4000000 (8.00 MB of units,  5 codes, pad 3535353)
+   n     197  k     36 | R     31.5  B     30.4  Q  6.10 us | B/R  1.063  +probe  1.220
+   n    6969  k   1275 | R     55.8  B     49.9  Q  7.00 us | B/R  0.870  +probe  0.977
+   n   44606  k   8163 | R    148.4  B    120.7  Q  5.20 us | B/R  0.818  +probe  0.852
+   n  412875  k  75556 | R   1344.5  B   2219.1  Q 17.50 us | B/R  1.575  +probe  1.587
+pad6356k  |D|   6356470 (12.71 MB of units,  5 codes, pad 5891823)
+   n     197  k     36 | R     17.1  B     17.4  Q  3.90 us | B/R  1.018  +probe  1.244
+   n    6969  k   1275 | R     40.6  B     38.4  Q  4.70 us | B/R  0.938  +probe  1.055
+   n   44606  k   8163 | R    151.1  B    124.4  Q  5.20 us | B/R  0.822  +probe  0.856
+   n  412875  k  75556 | R   1588.8  B   2788.9  Q 18.00 us | B/R  1.604  +probe  1.614
+
+==============================================================================
+
+T_B/T_R, band WITHOUT the probe (what Fig. 2 plots)
+store            |D|     197    6969   44606  412875
+mp12         1393941   1.000   0.904   0.806   0.964
+cells4        464647   1.006   0.891   0.867   0.959
+pad1393k     1393941   1.012   0.911   0.801   0.972
+pad2M        2000000   1.028   0.900   0.791   0.997
+pad4M        4000000   1.063   0.870   0.818   1.575
+pad6356k     6356470   1.018   0.938   0.822   1.604
+
+T_B/T_R, band WITH the probe (what Sect. V-E plots)
+store            |D|     197    6969   44606  412875
+mp12         1393941   1.218   1.013   0.838   0.971
+cells4        464647   1.229   1.000   0.900   0.963
+pad1393k     1393941   1.229   1.023   0.834   0.979
+pad2M        2000000   1.239   1.007   0.825   1.006
+pad4M        4000000   1.220   0.977   0.852   1.587
+pad6356k     6356470   1.244   1.055   0.856   1.614
+
+control: masked_pipeline.json prints 1.01, 0.91, 0.92, 0.99 (ratio)
+  this run: 1.000, 0.904, 0.806, 0.964
+  its ratio_full at the same cells: 1.218, 1.013, 0.838, 0.971
+Sect. V-E (70 cells, |D| = 6.36M, probe inside the band arm): 1.2, 1.2, 1.1, 1.7
+
+movement from the four-cell store to the 6.36M one:
+  n     197  without probe 1.006 -> 1.018   with probe 1.229 -> 1.244
+  n    6969  without probe 0.891 -> 0.938   with probe 1.000 -> 1.055
+  n   44606  without probe 0.867 -> 0.822   with probe 0.900 -> 0.856
+  n  412875  without probe 0.959 -> 1.604   with probe 0.963 -> 1.614
+
+wrote exp\out\_repro_scope_vs_D.json  (16s)
+
+$ python exp\same_store.py --reps 11 --out exp\out\_repro_same_store.json
+store 6356470 rows (12.7 MB of units), 70 cells, buffer path on
+  197     n     197 d 0.020 k      4 | R      18.8  Bf      22.6 | B/R  1.207 | c_R 95.43  c_B 4800.00 | pred scan meas scan 
+  197     n     197 d 0.051 k     10 | R      19.3  Bf      23.2 | B/R  1.206 | c_R 97.97  c_B 1960.00 | pred scan meas scan 
+  197     n     197 d 0.091 k     18 | R      19.3  Bf      23.6 | B/R  1.215 | c_R 97.97  c_B 1105.56 | pred scan meas scan 
+  197     n     197 d 0.142 k     28 | R      19.4  Bf      23.5 | B/R  1.211 | c_R 98.48  c_B 703.57 | pred scan meas scan 
+  197     n     197 d 0.183 k     36 | R      19.9  Bf      24.1 | B/R  1.204 | c_R 101.02  c_B 558.33 | pred scan meas scan 
+  197     n     197 d 0.249 k     49 | R      19.8  Bf      24.0 | B/R  1.208 | c_R 100.51  c_B 410.20 | pred scan meas scan 
+  197     n     197 d 0.299 k     59 | R      20.0  Bf      24.3 | B/R  1.215 | c_R 101.52  c_B 345.76 | pred scan meas scan 
+  197     n     197 d 0.401 k     79 | R      20.2  Bf      24.7 | B/R  1.214 | c_R 102.54  c_B 264.56 | pred scan meas scan 
+  197     n     197 d 0.497 k     98 | R      20.3  Bf      24.9 | B/R  1.219 | c_R 103.05  c_B 214.29 | pred scan meas scan 
+  197     n     197 d 0.599 k    118 | R      20.4  Bf      25.0 | B/R  1.221 | c_R 103.55  c_B 179.66 | pred scan meas scan 
+  1k      n    1000 d 0.020 k     20 | R      20.3  Bf      23.9 | B/R  1.185 | c_R 20.30  c_B 1005.00 | pred scan meas scan 
+  1k      n    1000 d 0.050 k     50 | R      20.6  Bf      23.9 | B/R  1.156 | c_R 20.60  c_B 402.00 | pred scan meas scan 
+  1k      n    1000 d 0.090 k     90 | R      21.1  Bf      24.6 | B/R  1.167 | c_R 21.10  c_B 232.22 | pred scan meas scan 
+  1k      n    1000 d 0.140 k    140 | R      22.8  Bf      26.9 | B/R  1.172 | c_R 22.80  c_B 162.14 | pred scan meas scan 
+  1k      n    1000 d 0.183 k    183 | R      23.2  Bf      27.4 | B/R  1.181 | c_R 23.20  c_B 127.32 | pred scan meas scan 
+  1k      n    1000 d 0.250 k    250 | R      24.1  Bf      27.9 | B/R  1.154 | c_R 24.10  c_B 96.80 | pred scan meas scan 
+  1k      n    1000 d 0.300 k    300 | R      24.7  Bf      29.7 | B/R  1.194 | c_R 24.70  c_B 86.00 | pred scan meas scan 
+  1k      n    1000 d 0.401 k    401 | R      26.0  Bf      31.1 | B/R  1.187 | c_R 26.00  c_B 66.83 | pred scan meas scan 
+  1k      n    1000 d 0.500 k    500 | R      27.5  Bf      33.1 | B/R  1.200 | c_R 27.50  c_B 58.20 | pred scan meas scan 
+  1k      n    1000 d 0.600 k    600 | R      30.0  Bf      36.9 | B/R  1.227 | c_R 30.00  c_B 54.67 | pred scan meas scan 
+  6969    n    6969 d 0.020 k    139 | R      23.5  Bf      25.7 | B/R  1.090 | c_R  3.37  c_B 157.55 | pred band meas scan <-- WRONG
+  6969    n    6969 d 0.050 k    348 | R      27.9  Bf      30.6 | B/R  1.093 | c_R  4.00  c_B 77.30 | pred band meas scan <-- WRONG
+  6969    n    6969 d 0.090 k    627 | R      32.9  Bf      37.5 | B/R  1.136 | c_R  4.72  c_B 52.31 | pred band meas scan <-- WRONG
+  6969    n    6969 d 0.140 k    976 | R      38.6  Bf      44.0 | B/R  1.137 | c_R  5.54  c_B 41.09 | pred band meas scan <-- WRONG
+  6969    n    6969 d 0.183 k   1275 | R      43.1  Bf      49.8 | B/R  1.156 | c_R  6.18  c_B 35.69 | pred band meas scan <-- WRONG
+  6969    n    6969 d 0.250 k   1742 | R      48.5  Bf      57.0 | B/R  1.172 | c_R  6.96  c_B 30.42 | pred scan meas scan 
+  6969    n    6969 d 0.300 k   2091 | R      54.3  Bf      63.4 | B/R  1.174 | c_R  7.79  c_B 28.36 | pred scan meas scan 
+  6969    n    6969 d 0.401 k   2795 | R      63.2  Bf      75.2 | B/R  1.188 | c_R  9.07  c_B 25.44 | pred scan meas scan 
+  6969    n    6969 d 0.500 k   3484 | R      72.0  Bf      86.8 | B/R  1.203 | c_R 10.33  c_B 23.62 | pred scan meas scan 
+  6969    n    6969 d 0.600 k   4181 | R      80.3  Bf      97.6 | B/R  1.218 | c_R 11.52  c_B 22.27 | pred scan meas scan 
+  20k     n   20000 d 0.020 k    400 | R      32.2  Bf      31.8 | B/R  0.985 | c_R  1.61  c_B 70.50 | pred band meas band 
+  20k     n   20000 d 0.050 k   1000 | R      42.3  Bf      44.0 | B/R  1.040 | c_R  2.12  c_B 39.90 | pred band meas scan <-- WRONG
+  20k     n   20000 d 0.090 k   1800 | R      56.0  Bf      59.0 | B/R  1.050 | c_R  2.80  c_B 30.17 | pred band meas scan <-- WRONG
+  20k     n   20000 d 0.140 k   2800 | R      71.6  Bf      76.2 | B/R  1.061 | c_R  3.58  c_B 25.57 | pred band meas scan <-- WRONG
+  20k     n   20000 d 0.183 k   3660 | R      82.3  Bf      89.9 | B/R  1.094 | c_R  4.12  c_B 23.20 | pred band meas scan <-- WRONG
+  20k     n   20000 d 0.250 k   5000 | R      99.0  Bf     111.3 | B/R  1.122 | c_R  4.95  c_B 21.30 | pred scan meas scan 
+  20k     n   20000 d 0.300 k   6000 | R     113.0  Bf     129.3 | B/R  1.143 | c_R  5.65  c_B 20.57 | pred scan meas scan 
+  20k     n   20000 d 0.401 k   8020 | R     136.2  Bf     159.1 | B/R  1.168 | c_R  6.81  c_B 19.25 | pred scan meas scan 
+  20k     n   20000 d 0.500 k  10000 | R     161.0  Bf     190.8 | B/R  1.181 | c_R  8.05  c_B 18.55 | pred scan meas scan 
+  20k     n   20000 d 0.600 k  12000 | R     186.3  Bf     220.8 | B/R  1.185 | c_R  9.32  c_B 18.38 | pred scan meas scan 
+  44606   n   44606 d 0.020 k    892 | R      46.7  Bf      42.3 | B/R  0.897 | c_R  1.05  c_B 42.60 | pred band meas band 
+  44606   n   44606 d 0.050 k   2230 | R      69.4  Bf      65.8 | B/R  0.945 | c_R  1.56  c_B 27.58 | pred band meas band 
+  44606   n   44606 d 0.090 k   4015 | R     104.9  Bf      95.2 | B/R  0.903 | c_R  2.35  c_B 22.62 | pred band meas band 
+  44606   n   44606 d 0.140 k   6245 | R     129.7  Bf     132.5 | B/R  1.020 | c_R  2.91  c_B 20.40 | pred band meas scan <-- WRONG
+  44606   n   44606 d 0.183 k   8163 | R     156.2  Bf     171.3 | B/R  1.121 | c_R  3.50  c_B 20.48 | pred band meas scan <-- WRONG
+  44606   n   44606 d 0.250 k  11152 | R     190.5  Bf     215.9 | B/R  1.136 | c_R  4.27  c_B 19.08 | pred scan meas scan 
+  44606   n   44606 d 0.300 k  13382 | R     215.1  Bf     252.0 | B/R  1.174 | c_R  4.82  c_B 19.74 | pred scan meas scan 
+  44606   n   44606 d 0.401 k  17887 | R     282.3  Bf     345.1 | B/R  1.222 | c_R  6.33  c_B 20.38 | pred scan meas scan 
+  44606   n   44606 d 0.500 k  22303 | R     340.1  Bf     487.4 | B/R  1.388 | c_R  7.62  c_B 22.06 | pred scan meas scan 
+  44606   n   44606 d 0.600 k  26764 | R     397.9  Bf     488.1 | B/R  1.211 | c_R  8.92  c_B 17.75 | pred scan meas scan 
+  150k    n  150000 d 0.020 k   3000 | R     121.0  Bf      79.7 | B/R  0.649 | c_R  0.81  c_B 24.90 | pred band meas band 
+  150k    n  150000 d 0.050 k   7500 | R     233.7  Bf     151.8 | B/R  0.654 | c_R  1.56  c_B 19.80 | pred band meas band 
+  150k    n  150000 d 0.090 k  13500 | R     374.3  Bf     250.8 | B/R  0.676 | c_R  2.50  c_B 17.74 | pred band meas band 
+  150k    n  150000 d 0.140 k  21000 | R     379.8  Bf     377.2 | B/R  0.969 | c_R  2.53  c_B 17.74 | pred band meas band 
+  150k    n  150000 d 0.183 k  27450 | R     476.0  Bf     478.5 | B/R  1.008 | c_R  3.17  c_B 17.56 | pred band meas scan <-- WRONG
+  150k    n  150000 d 0.250 k  37500 | R     632.3  Bf     746.1 | B/R  1.078 | c_R  4.22  c_B 29.22 | pred scan meas scan 
+  150k    n  150000 d 0.300 k  45000 | R     768.0  Bf    1307.0 | B/R  1.785 | c_R  5.12  c_B 31.38 | pred scan meas scan 
+  150k    n  150000 d 0.401 k  60150 | R    1062.4  Bf    2156.8 | B/R  2.263 | c_R  7.08  c_B 33.01 | pred scan meas scan 
+  150k    n  150000 d 0.500 k  75000 | R    1287.6  Bf    2596.6 | B/R  2.042 | c_R  8.58  c_B 37.53 | pred scan meas scan 
+  150k    n  150000 d 0.600 k  90000 | R    1462.4  Bf    3155.2 | B/R  2.131 | c_R  9.75  c_B 43.38 | pred scan meas scan 
+  412875  n  412875 d 0.020 k   8258 | R     302.8  Bf     156.1 | B/R  0.516 | c_R  0.73  c_B 18.48 | pred band meas band 
+  412875  n  412875 d 0.050 k  20644 | R     608.5  Bf     336.9 | B/R  0.565 | c_R  1.47  c_B 16.85 | pred band meas band 
+  412875  n  412875 d 0.090 k  37159 | R    1072.7  Bf     671.2 | B/R  0.587 | c_R  2.60  c_B 21.67 | pred band meas band 
+  412875  n  412875 d 0.140 k  57803 | R    1253.6  Bf    1710.1 | B/R  1.338 | c_R  3.04  c_B 30.50 | pred band meas scan <-- WRONG
+  412875  n  412875 d 0.183 k  75556 | R    1874.7  Bf    3230.3 | B/R  1.723 | c_R  4.54  c_B 40.71 | pred band meas scan <-- WRONG
+  412875  n  412875 d 0.250 k 103219 | R    2033.1  Bf    3725.4 | B/R  1.828 | c_R  4.92  c_B 39.66 | pred scan meas scan 
+  412875  n  412875 d 0.300 k 123862 | R    2478.1  Bf    4564.2 | B/R  1.736 | c_R  6.00  c_B 36.33 | pred scan meas scan 
+  412875  n  412875 d 0.401 k 165563 | R    3203.9  Bf    5275.5 | B/R  1.566 | c_R  7.76  c_B 31.86 | pred scan meas scan 
+  412875  n  412875 d 0.500 k 206438 | R    3721.2  Bf    5837.3 | B/R  1.579 | c_R  9.01  c_B 27.83 | pred scan meas scan 
+  412875  n  412875 d 0.600 k 247725 | R    4682.9  Bf    5908.0 | B/R  1.255 | c_R 11.34  c_B 24.22 | pred scan meas scan 
+
+==============================================================================
+|D| = 6356470 rows, 70 cells, 11 repetitions
+==============================================================================
+
+RATIO  T_B/T_R   (>1: the band is dearer)
+n          0.02   0.05   0.09   0.14   0.18   0.25   0.30   0.40   0.50   0.60
+     197   1.21   1.21   1.22   1.21   1.20   1.21   1.21   1.21   1.22   1.22
+    1000   1.18   1.16   1.17   1.17   1.18   1.15   1.19   1.19   1.20   1.23
+    6969   1.09   1.09   1.14   1.14   1.16   1.17   1.17   1.19   1.20   1.22
+   20000   0.98   1.04   1.05   1.06   1.09   1.12   1.14   1.17   1.18   1.19
+   44606   0.90   0.95   0.90   1.02   1.12   1.14   1.17   1.22   1.39   1.21
+  150000   0.65   0.65   0.68   0.97   1.01   1.08   1.78   2.26   2.04   2.13
+  412875   0.52   0.56   0.59   1.34   1.72   1.83   1.74   1.57   1.58   1.26
+
+MEASURED  (b = the stopwatch prefers the band)
+     197      .      .      .      .      .      .      .      .      .      .
+    1000      .      .      .      .      .      .      .      .      .      .
+    6969      .      .      .      .      .      .      .      .      .      .
+   20000      b      .      .      .      .      .      .      .      .      .
+   44606      b      b      b      .      .      .      .      .      .      .
+  150000      b      b      b      b      .      .      .      .      .      .
+  412875      b      b      b      .      .      .      .      .      .      .
+
+CRITERION eq.(12), kappa 0.2142, dp 198.8
+     197      .      .      .      .      .      .      .      .      .      .
+    1000      .      .      .      .      .      .      .      .      .      .
+    6969      b      b      b      b      b      .      .      .      .      .
+   20000      b      b      b      b      b      .      .      .      .      .
+   44606      b      b      b      b      b      .      .      .      .      .
+  150000      b      b      b      b      b      .      .      .      .      .
+  412875      b      b      b      b      b      .      .      .      .      .
+
+baselines: all-band 11/70, all-scan 59/70
+  eq.(12) as printed                     56/70   false-admit 14  false-refuse  0
+  within the tie band 25/37, beyond it 31/33
+
+is the density term visible?  per row, the ratio against d:
+   n     197   +0.00 per 0.1 of d   R2 0.59   ratio spans 1.20-1.22
+   n    1000   +0.01 per 0.1 of d   R2 0.59   ratio spans 1.15-1.23
+   n    6969   +0.02 per 0.1 of d   R2 0.90   ratio spans 1.09-1.22
+   n   20000   +0.03 per 0.1 of d   R2 0.90   ratio spans 0.98-1.19
+   n   44606   +0.07 per 0.1 of d   R2 0.79   ratio spans 0.90-1.39
+   n  150000   +0.31 per 0.1 of d   R2 0.87   ratio spans 0.65-2.26
+   n  412875   +0.15 per 0.1 of d   R2 0.33   ratio spans 0.52-1.83
+
+cost fit (|D| = 6356470)  T_R = -6.6 us + 0.75 ns/row * n + 17.1 ns/cand * k   (R2 0.995)
+                     T_B = 2.8 us + 29.19 ns/cand * k                       (R2 0.958)
+  path R already pays 59% of path B's per-candidate cost (mask and emit gather the flips)
+  net k coefficient c-b = +12.08 ns/cand;  kappa = a/(c-b) = 0.062
+  dp = (F_B-F_R)/(c-b) = 773 rows
+  fitted costs, in-sample                65/70   false-admit  0  false-refuse  5
+  fitted costs, leave one scope out      62/70   false-admit  0  false-refuse  8
+
+wrote exp\out\_repro_same_store.json
+
+$ python exp\store_size.py --out exp\out\_repro_store_size.json
+codes  1  store    412875 lines (   0.8 MB unit) | R   1146.5 us  Bf   1114.3 us | B/R  0.964 | c_R  2.78 ns/row  c_B 14.75 ns/cand
+codes  2  store    825750 lines (   1.7 MB unit) | R   1186.9 us  Bf   1167.8 us | B/R  0.966 | c_R  2.87 ns/row  c_B 15.46 ns/cand
+codes  4  store   1651500 lines (   3.3 MB unit) | R   1288.2 us  Bf   1336.7 us | B/R  1.022 | c_R  3.12 ns/row  c_B 17.69 ns/cand
+codes  8  store   3303000 lines (   6.6 MB unit) | R   1282.7 us  Bf   1886.5 us | B/R  1.474 | c_R  3.11 ns/row  c_B 24.97 ns/cand
+codes 16  store   6606000 lines (  13.2 MB unit) | R   1514.7 us  Bf   2716.9 us | B/R  1.733 | c_R  3.67 ns/row  c_B 35.96 ns/cand
+
+ratio moves 0.964 -> 1.733 as the store grows 16x (1.798x)
+    1 code(s): c_B 14.75 ns/candidate, c_R  2.78 ns/row, kappa 0.188
+    2 code(s): c_B 15.46 ns/candidate, c_R  2.87 ns/row, kappa 0.186
+    4 code(s): c_B 17.69 ns/candidate, c_R  3.12 ns/row, kappa 0.176
+    8 code(s): c_B 24.97 ns/candidate, c_R  3.11 ns/row, kappa 0.124
+   16 code(s): c_B 35.96 ns/candidate, c_R  3.67 ns/row, kappa 0.102
+
+wrote D:\期刊\2026-11-07-11-21-16\pvlDb_v20\artifact\certis_v1.0-pvldb20\exp\out\store_size.json
+
+========================================================================
+Sect. V-D, the 600 corrections under both protocols -- no corpus needed
+========================================================================
+
+$ python exp\alt600.py
+stream identity across 30 runs (7 recorded, 23 alternating = 9 rot + 14 calib): identical
+n: median 401 [272, 5731]   k: median 97 [1, 2020]   k/n median 0.303
+corrections with n > 959 rows (order-controlled floor): 173; n > 1111: 165
+
+1. per-process two-line fits
+   prot     file     c_R ns   c_B ns   kappa       p dp(q3.0) n0(q3.0)   R2 tR
+   rec      r1        10.50    21.85  0.4807   231.0   368.3     766   0.543
+   rec      r2        10.89    22.34  0.4876   245.6   379.9     779   0.529
+   rec      r3        10.85    23.72  0.4576   228.9   355.3     777   0.511
+   rec      r4        12.83    38.24  0.3355   136.1   214.5     640   0.496
+   rec      r5        10.72    22.34  0.4800   243.8   378.1     788   0.535
+   rec      r6        10.88    23.55  0.4621   223.2   350.6     759   0.517
+   rec      r7        12.14    39.18  0.3099   126.8   203.4     656   0.494
+   alt      rot0       5.62    25.01  0.2249   183.4   303.3    1349   0.564
+   alt      rot1       6.56    33.40  0.1963   128.2   218.0    1111   0.545
+   alt      rot2       5.99    26.73  0.2242   172.6   284.8    1270   0.508
+   alt      rot3       6.22    29.21  0.2129   153.4   256.1    1203   0.548
+   alt      rot4       6.72    33.50  0.2006   148.8   238.3    1188   0.522
+   alt      rot5       8.66    44.43  0.1949   113.1   180.6     927   0.327
+   alt      rot6      10.28    56.02  0.1836    97.5   151.0     823   0.363
+   alt      rot7       7.96    43.70  0.1822    93.1   161.8     888   0.420
+   alt      rot8       7.56    39.51  0.1912   128.5   204.4    1069   0.377
+   alt      calib_series_00     6.81    31.22  0.2182   145.3   241.4    1106   0.459
+   alt      calib_series_01    10.29    50.22  0.2049   101.3   161.0     786   0.151
+   alt      calib_series_02     8.50    40.62  0.2094   107.8   181.7     868   0.410
+   alt      calib_series_03     7.69    36.26  0.2121   125.6   208.3     982   0.414
+   alt      calib_series_04     7.37    35.48  0.2076   105.7   190.2     916   0.433
+   alt      calib_series_05     6.92    32.02  0.2161   123.2   216.9    1004   0.463
+   alt      calib_series_06     7.29    33.28  0.2190   131.4   221.6    1011   0.455
+   alt      calib_series_07     8.45    41.38  0.2042   106.9   179.4     879   0.424
+   alt      calib_series_08     7.28    33.65  0.2164   131.1   220.2    1018   0.469
+   alt      calib_series_09     7.09    34.11  0.2080   110.5   198.5     954   0.473
+   alt      calib_series_10     7.12    32.57  0.2186   122.7   214.8     983   0.426
+   alt      calib_series_11     7.56    35.02  0.2159   115.5   201.2     932   0.420
+   alt      calib_series_12     8.12    39.07  0.2078   110.2   187.0     900   0.414
+   alt      calib_series_13     7.31    33.08  0.2210   122.5   213.2     965   0.513
+
+   rec  median 7 procs: c_R 10.88 [10.50, 12.83] ns  c_B 23.55 [21.85, 39.18] ns  kappa 0.4621 [0.3099, 0.4876]
+        p 228.9  dp(Q=3.0) 355.3 -> n0 766 [640, 788]   dp(Q=8.1) 570.3 -> n0 1246 [1037, 1263]
+        R2: tR 0.517  tB 0.750
+   alt  median 23 procs: c_R 7.31 [5.62, 10.29] ns  c_B 34.11 [25.01, 56.02] ns  kappa 0.2094 [0.1822, 0.2249]
+        p 122.7  dp(Q=3.0) 208.3 -> n0 982 [786, 1349]   dp(Q=8.1) 348.9 -> n0 1673 [1281, 2256]
+        R2: tR 0.433  tB 0.760
+
+2. arm-level order effect (same 600 corrections, both protocols)
+   median tR: recorded 18.05 us, alternating 13.85 us  (-23.3%)
+   median tB: recorded 20.20 us, alternating 17.97 us  (-11.0%)
+   band is cheaper in 170/600 recorded (median run), 101/600 alternating (median run)
+
+3. per-correction vote (7 recorded runs, 23 alternating runs)
+   recorded   histogram 0..7: [296, 82, 33, 19, 13, 22, 62, 73]
+   alternating histogram 0..23: [362, 86, 18, 8, 4, 2, 0, 2, 3, 1, 9, 4, 8, 11, 24, 14, 8, 6, 6, 10, 4, 5, 5, 0]
+   recorded    band in all 7 runs: 73    band in none: 296
+   alternating band in all 23 runs: 0    band in none: 362
+   all 30 runs  band in every run: 0    band in no run: 217
+   protocol decides it: 28 corrections win 7/7 recorded but 0/23 alternating; 0 the other way
+
+   class                      count   med n   med k     k/n speedup rec speedup alt
+   split alt (0<v<na)           238     504     104   0.311       1.05       1.05
+   band never alt               362     347      92   0.294       1.19       1.49
+   band all 7 rec                73    3871    1257   0.328       0.67       1.04
+   band never rec               296     310      25   0.082       1.26       1.38
+
+4. criterion vs measurement, each run judged by its own fit
+   prot   file    takes  right  wrong   miss agree%  R2 tR
+   rec    r1        169    464     63     73   77.3  0.543
+   rec    r2        170    484     50     66   80.7  0.529
+   rec    r3        158    476     54     70   79.3  0.511
+   rec    r4        110    390     71    139   65.0  0.496
+   rec    r5        160    468     53     79   78.0  0.535
+   rec    r6        163    462     59     79   77.0  0.517
+   rec    r7        107    413     65    122   68.8  0.494
+   alt    rot0       68    508     49     43   84.7  0.564
+   alt    rot1       71    535     44     21   89.2  0.545
+   alt    rot2       69    505     50     45   84.2  0.508
+   alt    rot3       71    509     51     40   84.8  0.548
+   alt    rot4       70    528     54     18   88.0  0.522
+   alt    rot5       74    532     46     22   88.7  0.327
+   alt    rot6       77    523     53     24   87.2  0.363
+   alt    rot7       78    517     50     33   86.2  0.420
+   alt    rot8       71    505     54     41   84.2  0.377
+   alt    calib_series_00     71    487     41     72   81.2  0.459
+   alt    calib_series_01     80    486     52     62   81.0  0.151
+   alt    calib_series_02     78    487     47     66   81.2  0.410
+   alt    calib_series_03     74    475     47     78   79.2  0.414
+   alt    calib_series_04     79    477     47     76   79.5  0.433
+   alt    calib_series_05     76    472     45     83   78.7  0.463
+   alt    calib_series_06     74    485     43     72   80.8  0.455
+   alt    calib_series_07     78    474     50     76   79.0  0.424
+   alt    calib_series_08     74    482     46     72   80.3  0.469
+   alt    calib_series_09     78    465     49     86   77.5  0.473
+   alt    calib_series_10     77    473     47     80   78.8  0.426
+   alt    calib_series_11     77    471     45     84   78.5  0.420
+   alt    calib_series_12     78    483     47     70   80.5  0.414
+   alt    calib_series_13     77    476     45     79   79.3  0.513
+
+   rec  takes 107--170 (median 160)  agreement 65.0%--80.7% (median 77.3%)
+   alt  takes 68--80 (median 76)  agreement 77.5%--89.2% (median 81.0%)
+
+5. the corpus point (n=394, k=182): does the band win?
+   prot   file      kappa       n0       k+p   kappa*n verdict
+   rec    r1       0.4807      766       413       189 recompute
+   rec    r2       0.4876      779       428       192 recompute
+   rec    r3       0.4576      777       411       180 recompute
+   rec    r4       0.3355      640       318       132 recompute
+   rec    r5       0.4800      788       426       189 recompute
+   rec    r6       0.4621      759       405       182 recompute
+   rec    r7       0.3099      656       309       122 recompute
+   alt    rot0     0.2249     1349       365        89 recompute
+   alt    rot1     0.1963     1111       310        77 recompute
+   alt    rot2     0.2242     1270       355        88 recompute
+   alt    rot3     0.2129     1203       335        84 recompute
+   alt    rot4     0.2006     1188       331        79 recompute
+   alt    rot5     0.1949      927       295        77 recompute
+   alt    rot6     0.1836      823       279        72 recompute
+   alt    rot7     0.1822      888       275        72 recompute
+   alt    rot8     0.1912     1069       311        75 recompute
+   alt    calib_series_00   0.2182     1106       327        86 recompute
+   alt    calib_series_01   0.2049      786       283        81 recompute
+   alt    calib_series_02   0.2094      868       290        82 recompute
+   alt    calib_series_03   0.2121      982       308        84 recompute
+   alt    calib_series_04   0.2076      916       288        82 recompute
+   alt    calib_series_05   0.2161     1004       305        85 recompute
+   alt    calib_series_06   0.2190     1011       313        86 recompute
+   alt    calib_series_07   0.2042      879       289        80 recompute
+   alt    calib_series_08   0.2164     1018       313        85 recompute
+   alt    calib_series_09   0.2080      954       293        82 recompute
+   alt    calib_series_10   0.2186      983       305        86 recompute
+   alt    calib_series_11   0.2159      932       298        85 recompute
+   alt    calib_series_12   0.2078      900       292        82 recompute
+   alt    calib_series_13   0.2210      965       305        87 recompute
+
+   rec  corpus point: band admitted in 0/7 runs
+   alt  corpus point: band admitted in 0/23 runs
+
+6. routing surcharge over the whole stream (paired, per correction)
+   rec  mean(tB-tR) -1.75 us = -6.0% of mean tR 29.01 us   median +2.49 us
+   alt  mean(tB-tR) +5.38 us = +24.2% of mean tR 22.24 us   median +4.06 us
+   alt  on the 80 corrections the alternating criterion admits: mean(tB-tR) +0.94 us (+5.1%)
+   alt  on the other 520: +6.06 us (+26.6%)
+
+7. restatement of the printed constants
+   quantity                             recorded alternating
+   kappa (c_R/c_B)                          0.46       0.21
+   p, candidates (ex post)                228.87     122.68
+   dp, candidates (Q=3.0)                 355.33     208.29
+   n0, rows (Q=3.0)                       766.14     982.03
+   dp, candidates (Q=8.1)                 570.32     348.94
+   n0, rows (Q=8.1)                      1246.45    1673.04
+
+wrote D:\期刊\2026-11-07-11-21-16\pvlDb_v20\artifact\certis_v1.0-pvldb20\exp\out\alt600.json
 
 ========================================================================
 assert: deterministic values
@@ -192,6 +985,17 @@ exp/delta.json           ok
 exp/n0_holdout/n0_holdout_summary.json ok
 exp/n0_impl/dline.json   ok
 exp/n0_robust/probe_rows.json ok
+exp/out/alt600.json      ok
+exp/out/build_triple.json ok
+exp/out/grid80.json      ok
+exp/out/masked_pipeline.json ok
+exp/out/mp_run1.json     ok
+exp/out/mp_run2.json     ok
+exp/out/mp_run3.json     ok
+exp/out/same_store.json  ok
+exp/out/scope_vs_D.json  ok
+exp/out/store_size.json  ok
+exp/out/synth_e2e.json   ok
 exp/regime_bc.json       ok
 
 ========================================================================
@@ -220,6 +1024,46 @@ record: host-dependent, printed not asserted
   16m.reps                                   50           50
   1m.kappa.median                            0.0337       0.03368480100106291
   4m.kappa.median                            0.0311       0.031129577146911506
+  rows[0].B_fancy_us                         64           61.40000004961621
+  rows[0].R_alloc_us                         106          104.79999946255703
+  rows[0].R_compress_us                      60           57.80000083177583
+  rows[0].R_speedup_from_compress            1.7          1.8131487535367423
+  rows[0].ratio_Ralloc_Bfancy                0.63         0.5858778660733984
+  rows[0].ratio_Rcompress_Bfancy             1.04         1.0622837225957489
+  density                                    0.183        0.183
+  agree                                      50           50
+  agree_off                                  28           28
+  off_cells                                  44           44
+  rows[3].ratio_max                          0.68         0.7964111241640254
+  rows[3].ratio_min                          0.56         0.5946759262322195
+  cells                                      12           12
+  delta_complete                             True         True
+  agree                                      12           12
+  agree                                      11           11
+  agree                                      10           10
+  crossover                                  {'boolean_wins_up_to': 17626, 'compress_wins_from': 28435} {'boolean_wins_up_to': 17626, 'compress_wins_from': 28435, 'range_used': 320000, 'above_range': [[501187, 0.7550682662809813]]}
+  baselines                                  {'all_band': 11, 'all_scan': 59} {'all_band': 11, 'all_scan': 59}
+  cost_fit                                   {'b_ns_per_cand': 18.517, 'c_ns_per_cand': 31.652, 'share_of_c': 0.585} {'F_R': -12.827345652016934, 'a_ns_per_row': 0.7397745312907539, 'b_ns_per_cand': 18.517343728337913, 'F_B': -20.236063083548395, 'c_ns_per_cand': 31.651544805652833, 'share_of_c': 0.585037597439187, 'R2_R': 0.987058782760235, 'R2_B': 0.9689732227348429, 'net_k_ns': 13.13420107731492, 'kappa': 0.05632428854530596, 'delta_p': -564.0782707619439, 'pred': [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, False, False, False, False, False, False, False, True, True, False, False, False, False, False, False, False, False, True, True, False, False, False, False, False, False, False, False, True, True, False, False, False, False, False, False, False, False, True, True, False, False, False, False, False, False, False, False]}
+  printed                                    {'agree': 56} {'tag': 'eq.(12) as printed', 'agree': 56, 'cells': 70, 'false_admit': 14, 'false_refuse': 0}
+  ratios.cells4_n412875.ratio_full           0.97         0.9713
+  ratios.mp12_n197.ratio                     1.0          1.0
+  ratios.mp12_n412875.ratio                  1.12         1.1236
+  ratios.mp12_n44606.ratio                   0.81         0.8105
+  ratios.mp12_n6969.ratio                    0.89         0.8946
+  ratios.pad6356k_n412875.ratio_full         1.56         1.5634
+  cells                                      12           12
+  instance_rows                              457481       457481
+  rows[0].sq_ratio_B_over_R                  0.138        0.1476005053825257
+  rows[0].sq_ratio_B_over_R_mat              1.44         1.4422859532958847
+  rows[1].sq_ratio_B_over_R                  0.123        0.12371681742004882
+  rows[1].sq_ratio_B_over_R_mat              0.93         0.9267377842154182
+  factor                                     2.99         2.9915787473842066
+  ratio_high                                 1.102        1.1020573173825352
+  ratio_low                                  0.368        0.3683865311405084
+  rows[0].c_B_ns                             11.5         11.530520479501792
+  rows[0].c_R_ns                             5.86         5.862791405733006
+  rows[4].c_B_ns                             47.0         46.998252972728345
+  rows[4].c_R_ns                             7.46         7.464002423544445
   fetch_over_scan                            17.21        17.21
   rank_probe_ns_per_group                    3851.2       3851.2
   scan_ns_per_row                            0.2794       0.2794

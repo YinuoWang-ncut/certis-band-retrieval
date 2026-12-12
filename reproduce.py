@@ -3,7 +3,10 @@
 
     python reproduce.py             everything (needs the 27 CMS files)
     python reproduce.py --no-data   only what takes no corpus: the eleven
-                                    witnesses and the boundary arithmetic
+                                    witnesses, the boundary arithmetic and the
+                                    pipeline end to end on the shipped corpus
+    python reproduce.py --synthetic only the last of those, on its own: the
+                                    five stages over data/synth, no CMS tables
 
 Two kinds of check, deliberately separated:
 
@@ -108,14 +111,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-data", action="store_true",
                     help="skip everything that needs the CMS tables")
+    ap.add_argument("--synthetic", action="store_true",
+                    help="run only the pipeline on the shipped synthetic corpus")
     a = ap.parse_args()
 
     ok = True
+
+    # The synthetic corpus: 19,275 lines, 86 corrections, no CMS content.  It
+    # is the one block that exercises all five stages without a download, so it
+    # runs under both entry points; --synthetic exists for the reviewer who
+    # wants only this.  Under a second, and asserted.
+    if a.synthetic:
+        print("=" * 72)
+        print("the five stages on data/synth -- no CMS tables")
+        print("=" * 72)
+        ok &= run("synth_e2e", [PY, os.path.join("exp", "synth_e2e.py")], ROOT)
+        return 0 if ok else 1
+
     print("=" * 72)
     print("witnesses and arithmetic -- no corpus needed")
     print("=" * 72)
     ok &= run("test_theorems", [PY, os.path.join("tests", "test_theorems.py")], ROOT)
     ok &= run("boundary", [PY, os.path.join("exp", "boundary.py")], ROOT)
+
+    print("\n" + "=" * 72)
+    print("the five stages on data/synth -- no CMS tables")
+    print("=" * 72)
+    ok &= run("synth_e2e", [PY, os.path.join("exp", "synth_e2e.py")], ROOT)
 
     if a.no_data:
         print("\n--no-data: skipping the corpus-dependent steps")
@@ -257,6 +279,22 @@ def main():
     print("Sect. V-D, the 600 corrections under both protocols -- no corpus needed")
     print("=" * 72)
     ok &= run("alt600", [PY, os.path.join("exp", "alt600.py")], ROOT)
+
+    print("\n" + "=" * 72)
+    print("The r3 analyses: units, two grids, LOPO, zero output, build -- no corpus")
+    print("=" * 72)
+    # One unit for the candidate count: the day-level ceiling min(N, S/l) becomes
+    # the line-level floor(S/l) against the conservative denominator N.  Reads the
+    # per-move aggregates realband.py stored, so it needs no CMS file.
+    ok &= run("units_bound", [PY, os.path.join("exp", "units_bound.py")], ROOT)
+    # The two grids scored apart, with the time each wrong decision costs.
+    ok &= run("grid_regret", [PY, os.path.join("exp", "grid_regret.py")], ROOT)
+    # Leave-one-process-out over the 23 recorded series: fit on 22, score the 23rd.
+    ok &= run("lopo", [PY, os.path.join("exp", "lopo.py")], ROOT)
+    # Empty band against a nonempty, fully masked band, one store, one scope.
+    ok &= run("zero_output", [PY, os.path.join("exp", "zero_output.py")], ROOT)
+    # Build, space and the count at which the copy repays itself.
+    ok &= run("build_amort", [PY, os.path.join("exp", "build_amort.py")], ROOT)
 
     # ----------------------------------------------------------------------
     path = os.path.join(ROOT, "expected.json")

@@ -1,0 +1,24 @@
+{
+ "kappa": 0.214,
+ "dp": 199.0,
+ "n": 426,
+ "admit_old": 10,
+ "admit_new": 10,
+ "silent_new": 416,
+ "refuse_new": 0,
+ "changed": [],
+ "dens_old": {
+  "p25": 0.5534460093896714,
+  "p50": 1.0,
+  "one": 292
+ },
+ "dens_new": {
+  "p25": 0.5521126760563381,
+  "p50": 1.0001666435704526,
+  "one": 292
+ },
+ "weighted_old": 0.6947937775223758,
+ "weighted_new": 0.6994851923827468,
+ "empty_by_aggregate": 4,
+ "note": "day-level ceiling min(N,S/l) replaced by line-level floor(S/l) against the conservative denominator N"
+}

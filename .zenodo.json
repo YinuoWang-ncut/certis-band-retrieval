@@ -4,13 +4,13 @@
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
-  "version": "v1.0-icde27",
-  "publication_date": "2026-11-06",
+  "version": "v1.0-pvldb20",
+  "publication_date": "2026-12-11",
   "creators": [
     {
       "name": "Wang, Yinuo",
       "orcid": "0009-0002-2268-1663",
-      "affiliation": "Brunel London School, North China University of Technology"
+      "affiliation": "North China University of Technology"
     }
   ],
   "keywords": [
@@ -27,5 +27,5 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Companion artifact for an ICDE 2028 submission. The related identifier is filled in after the paper has a DOI."
+  "notes": "Companion artifact for a PVLDB Vol.20 Experiment, Analysis & Benchmark submission (the `v1.0-pvldb20` tree). The related identifier is filled in after the paper has a DOI."
 }
