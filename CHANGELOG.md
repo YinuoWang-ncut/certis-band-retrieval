@@ -6,6 +6,57 @@ One entry per released tree. The internal archives `v1.2` …
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
 
+## v1.0-pvldb20-r9 — 2026-12-12 (three comparisons kept apart; no new measurement)
+
+The sixth review found one scoring problem and a list of cheap errors, all in
+the writing. Nothing was re-run and no archived number changed; the archive is
+re-tagged because `exp/fig_ratio.py` redraws Fig. 2.
+
+* **The three comparisons now have three names.** Sec. 5 opens on the selector
+  probing the count and evaluating (9), the probe being common to both branches;
+  the pre-probe veto is named as the other comparison, (10) against
+  no-probe recomputation, which needs `n` alone and can only refuse; the batch
+  walkthrough says at the criterion that the probe is already paid and (9)
+  prices execution only. Sec. 6.1 attributes the 1,005-row floor to (10) with the
+  3.0 us probe charged, and 594 to (9); Table 2's routed row stays labelled as a
+  pre-fix archived measurement, with 28/600 re-decided offline.
+* **10/426 is stated as a verification-only pass.** An aggregate upper bound on
+  the candidate count is not a price for locating the index range. The paragraph
+  now says 10 of 426 pass the calibrated criterion (9), 416 are inconclusive,
+  none is refused, and only the empty-band certificate (11) avoids the range
+  lookup. The same sentence appears in Sec. 1.
+* **The cap band is a half-open interval on the right side.** `[900, 1000)` read
+  as caps is `(900, 1000]` (equivalently `[901, 1001)`), and the fixed `r2` is
+  said to apply only to the claim carrying its item code, so the reader can see
+  why 960 has support and 950 does not.
+* **Fig. 2 says what it is.** The in-figure note is `fitted crossing at this
+  density`; the axis is `generated scope size (claim lines, log scale)`; the
+  beneficiary-day derivation stays in the caption, where the caption also says
+  the marks are model values, not an observed first crossing.
+* **Dropped and renamed.** The 0.19 us-per-claim-line sentence is gone: 19.2 us
+  per correction over a 1%-of-rules batch does not convert into a per-row cost.
+  "The same five stages at the published sizes" is now "Matched verification at
+  the published-size scopes", since Fig. 2 and Table 6 charge neither the probe
+  nor maintenance. Sec. 6.1's 44,606 prediction uses the order-controlled tuple,
+  `k = 8,163` and `dp = 127` against `kappa*n = 9,546`.
+* **Counts and provenance.** 81.0% is the median held-out process and 82.3% the
+  pooled rate over 13,800 decisions. The 98 upward moves are split 13 certified
+  empty / 23 inside-on-the-mean / 27 undecided by the aggregate / 35 on codes
+  this release does not carry, which sums to 98. The published extract is
+  described as stratified by place of service and summed by script, with the
+  certificates covering only groups both published and matched. Sec. 7 says
+  "three aggregate-derived timing cases"; the 394-row example now refuses on the
+  fixed charge alone (budget already -43) before `k` is read, with 182 > 84 as
+  the supplementary point.
+* **Internal tuple note.** `exp/masked_pipeline.py` still carries the recorded
+  `dp = 198.8` so that its archived output stays reproducible; recomputing the
+  flags with the order-controlled 127 changes no cell (nearest margin, at
+  n = 6,969: 1,402 vs 1,492.6).
+
+Verified before tagging: `reproduce.py --no-data` exits 0 with 11 of 11
+witnesses and eight asserted files `ok`; `tests/test_cap_endpoint.py` passes;
+`tools/audit.py` reports no orphan or unlisted script.
+
 ## v1.0-pvldb20-r8 — 2026-12-12 (endpoints, provenance, and one baseline that flips)
 
 The fifth review named four things that had to be settled before submission and

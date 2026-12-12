@@ -23,8 +23,9 @@ within-run bootstrap width.
 The curve is not monotone and the figure says so: the ratio falls to a minimum at
 the median scope and returns to parity at the upper quartile, because the mask
 adds a term proportional to k to both paths and k keeps growing after the scan's
-per-row cost has flattened.  Only the first crossing is a prediction of eq. (9)
-at this density, and it sits inside the interval the criterion marks.
+per-row cost has flattened.  The mark at n* is where the fitted model crosses at
+this density; four measured scopes cannot locate a first crossing, and no line is
+drawn between them.
 
   python fig_ratio.py          # writes paper/fig_ratio.{pdf,png}
 """
@@ -142,7 +143,7 @@ def main():
     ax.yaxis.set_major_formatter(
         mticker.FixedFormatter(["0.85", "0.90", "0.95", "1.00", "1.05"]))
     ax.yaxis.set_minor_locator(mticker.NullLocator())
-    ax.set_xlabel("scope length $n$ (beneficiary-days, log scale)", fontsize=6.3,
+    ax.set_xlabel("generated scope size (claim lines, log scale)", fontsize=6.3,
                   labelpad=2)
     ax.set_ylabel("$T_{\\mathrm{band}}/T_{\\mathrm{scope}}$", fontsize=6.3,
                   labelpad=3)
@@ -160,7 +161,7 @@ def main():
                 ha="left", va="center")
     ax.annotate("band cheaper", xy=(5.0e3, 0.828), fontsize=5.5, color="#1f5e3a",
                 ha="left", va="center")
-    ax.annotate("the first crossing lies\nbetween $n_0$ and $n^{*}$",
+    ax.annotate("fitted crossing\nat this density",
                 xy=(2.05e2, 0.948), fontsize=4.9, color="#555555",
                 ha="left", va="top", linespacing=1.3)
 
