@@ -20,6 +20,8 @@ ROWS = {
     # ---- on the entry point, no corpus -----------------------------------
     "tests/test_theorems.py":
         (E, "eleven theorem witnesses; run first, and a failure stops the run"),
+    "tests/test_cap_endpoint.py":
+        (E, "cap endpoints: units at C and C+1, both paths, plus the theta=C counterfactual"),
     "exp/boundary.py":
         (E, "kappa and n_0 for the two accounts; asserted against boundary.json"),
     "exp/alt600.py":

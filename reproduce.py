@@ -132,6 +132,7 @@ def main():
     print("witnesses and arithmetic -- no corpus needed")
     print("=" * 72)
     ok &= run("test_theorems", [PY, os.path.join("tests", "test_theorems.py")], ROOT)
+    ok &= run("cap_endpoint", [PY, os.path.join("tests", "test_cap_endpoint.py")], ROOT)
     ok &= run("boundary", [PY, os.path.join("exp", "boundary.py")], ROOT)
 
     print("\n" + "=" * 72)

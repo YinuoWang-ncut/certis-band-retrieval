@@ -34,6 +34,7 @@ unchanged and are what the check reads.
 | § | claim | script | output | check |
 |---|---|---|---|---|
 | III, Thm. 1–5 | the eleven statements, one witness each | `tests/test_theorems.py` | stdout: `11 / 11 passed` | assert (exit status) |
+| S2.1, S6.3: a cap rule is `units <= C`, judged as `x >= theta` with `theta = C + 1` | `tests/test_cap_endpoint.py`, `exp/out/cap_endpoint.json` |
 | IV-B | degree, end-dating, modifier distribution | `exp/degree.py` | `exp/degree.json` | assert |
 | IV-B | published delta vs reconstruction; 4,249 / 4,146; zero disappeared pairs; 14 end-dated deletions; 5 of 7 indicator flips; 31 unsigned revisions | `exp/delta.py` | `exp/delta.json` | assert |
 | IV-B | relative regimes (b)/(c), semi-synthetic | `exp/regime_bc.py` | `exp/regime_bc.json` | assert |

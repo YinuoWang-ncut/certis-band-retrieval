@@ -62,6 +62,7 @@ exp/units_bound.py	entry	line-level band ceiling against the day count; every ce
 exp/utilization.py	corpus	the CY2024 aggregate behind the emptiness certificate; corpus
 exp/veto_duel_rot.py	provenance	the duel with arm order rotated inside each correction; 9 runs
 exp/zero_output.py	entry	empty band against a nonempty fully masked band, one store
+tests/test_cap_endpoint.py	entry	cap endpoints: units at C and C+1, both paths, plus the theta=C counterfactual
 tests/test_theorems.py	entry	eleven theorem witnesses; run first, and a failure stops the run
 tools/audit.py	helper	this ledger: three-way consistency, exits non-zero on a regression
 tools/manifest_src.py	helper	the editable source of manifest.tsv; edit ROWS here and re-run it
