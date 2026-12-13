@@ -56,13 +56,18 @@ sys.path.insert(0, ROOT)
 
 import certis as C  # noqa: E402  the one calibration record, not a copy
 
-KAPPA = C.KAPPA                      # 0.2143, order-controlled (Table IV)
-DP = C.DP                            # 127.4 candidates, verification only
-Q_ROWS = C.QROWS                     # the 3.0 us probe in candidate units: 88
+# The record is named here, not inherited from CERTIS_RECORD: this file reports
+# the order-controlled composition the paper prints, so an environment variable
+# must not be able to relabel its output.  Row lengths are read off the same
+# record, which is why the two floors below are consistent by construction.
+REC = dict(C.CALIB["order-controlled"])
+KAPPA = REC["kappa"]                 # 0.2143, order-controlled (Table IV)
+DP = REC["dp"]                       # 127.4 candidates, verification only
+Q_ROWS = REC["q_rows"]               # the 3.0 us probe in candidate units: 88
 PROBE_US = 3.0                       # Table IV's n0+Q convention
 C_B_NS = PROBE_US * 1e3 / Q_ROWS     # candidate marginal cost, ns per row
-FLOOR_POST = C.N0_POST               # 594
-FLOOR_PRE = C.N0_PRE                 # 1,005
+FLOOR_POST = round(DP / KAPPA)               # 594, verification only
+FLOOR_PRE = round((DP + Q_ROWS) / KAPPA)     # 1,005, probe charged
 
 
 def policy(n, k, tR, tB, probe_us=PROBE_US, q_rows=Q_ROWS):

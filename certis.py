@@ -262,8 +262,9 @@ class Certifier:
                  Eq. (criterion) executed as written; the probe is paid on
                  every cap correction
       CERTIS-veto  the same criterion behind a metadata guard: |scope| <=
-                 N0_PRE -> R with no probe.  The only policy here that never
-                 pays a probe it cannot recover
+                 N0_PRE -> R with no probe, i.e. the probe-inclusive form of
+                 Eq. (10).  The only policy here that never pays a probe it
+                 cannot recover
       ORACLE     clairvoyant routing: the cheaper path for this correction,
                  measured.  An upper bound on any policy, not a competitor.
     """
@@ -487,7 +488,10 @@ class Certifier:
         # probe over-refuses the band by Q/c_B candidates.
         if self.policy in ("CERTIS-crit", "CERTIS-veto"):
             ns = self.s.scope_len(corr.code)
-            if self.policy == "CERTIS-veto" and ns <= N0_POST:
+            # Eq. (10) with the probe charged: kappa n <= dp + Q/c_B.  Comparing
+            # n against N0_PRE is the integer form of the same predicate, since
+            # N0_PRE is the first scope at which the inequality fails.
+            if self.policy == "CERTIS-veto" and KAPPA * ns <= DP + QROWS:
                 self.counters["veto"] += 1
                 return "R", None, float("nan")
             lo, hi = sorted((corr.old, corr.new))
