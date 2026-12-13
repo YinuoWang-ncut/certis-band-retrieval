@@ -1,3 +1,16 @@
+## r16 — the end-to-end record gets an entry; two untraceable timings leave
+
+* `exp/tab2_main.py` + `exp/out/tab2_main.json`: Table 2 is now read from
+  `exp/prototype/w12/w12_results.json` and `w12_out.txt` by a shipped, asserted
+  entry (7,260 / 28.7 / 23.6 / 27.0 us, 42,116 flips, missed = extra = 0). README
+  and `docs/claim-to-code.md` point at it; `reproduce.py --no-data` calls it.
+* The two zero-output pairs (6.0 vs 16.1, 80.6 vs 66.5 us) are withdrawn: the run
+  named in the paper does not order the arms that way. The mechanism stays, the
+  numbers go.
+* Table VI loses the build and break-even columns: the build is a separate run
+  (`build_amort.json`), and dividing one run's build by another run's saving is
+  not a count. Verification arms, ratios and space stay.
+
 # Changelog
 
 One entry per released tree. The internal archives `v1.2` …

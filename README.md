@@ -357,6 +357,32 @@ end-to-end harness fit (`t_R = 11.3 ns*|sigma| + 14.8 us`, `t_B = 25.6 ns*|B| +
 accounting-dependent and reporting one number as if it were the constant was a
 defect of the earlier draft.
 
+## The record behind Table 2 (end-to-end, §V-A)
+
+Table 2 is one run and the record ships; no number in it is synthesised from the record.
+
+* **Instance.** 350,000 groups, 1,000 rules, 1% of the rule set corrected per batch
+  (about 10 rules), 60 batches, 600 corrections, 996,298 claim lines. Rule topology:
+  the 2026 PTP full tables and the 2026 Q2 MUE table as shipped (17,741 codes,
+  2,329,847 pairs, 2,637,645 raw rows). The cap/pair/value-relative mix is the one
+  `exp/prototype/w12/run_w12.py` draws at `pi_c = 0.01`; the per-batch shares are the
+  last column of the paper's table.
+* **Selector version.** The routed row is the archived selector, which applies the
+  probe-inclusive form *after* probing. It is not the post-probe rule of Eq. (9) and
+  not the pre-probe veto of Eq. (10); those are measured on the cap-only replay and
+  the paper's caption says so.
+* **Record.** `exp/prototype/w12/w12_results.json` — the three cells with
+  `n_l = 996298`, `n_corr = 600` (`lat_p50`, `lat_p99`, `missed`, `extra`,
+  `flips_total = 42116`, `paths`) — and `exp/prototype/w12/w12_out.txt`, the run's own
+  log, one line per arm, including `FULL= 7.26ms` for all three.
+* **Summary command.** `python exp/tab2_main.py` reads both, rounds to the precision
+  the paper quotes, writes `exp/out/tab2_main.json` and asserts 7,260 / 28.7 / 23.6 /
+  27.0 us and 42,116 flips. `python reproduce.py --no-data` calls it.
+* **What this record is not.** The empty-band and fully-masked timings of §V-B come
+  from a different run (`exp/out/zero_output.json`), and index construction from
+  another (`exp/out/build_amort.json`). Neither is a source for Table 2, and neither
+  is quoted as a paper number.
+
 ## Data
 
 27 files, all from `cms.gov`, fetched 2026-11-03/04: 16 PTP full-table shards
@@ -656,9 +682,9 @@ the inequality, the algorithm, the table, the figure and the artifact.
   *after* probing. It now uses `k + P_POST < KAPPA*n` with `P_POST = DP` (127
   rows, verification only), the same rule as `exp/lopo.py:63`. On the 600
   archived corrections the two rules disagree on 28 (band chosen 172 vs 144);
-  the paper states this at the ablation and calls Table 2's adaptive row the
-  conservative variant. That run was measured before the fix and is reproduced
-  as archived rather than re-timed.
+  the ablation no longer quotes this count: the two 28s in circulation (this one
+  and the order-flip count of the strategy replay) are different quantities, and
+  the paper keeps only the archived timing and says it is archived.
 * **Both records are switchable, nothing is typed twice.**
   `CERTIS_RECORD=recorded|order-controlled` (default `order-controlled`)
   rebuilds kappa, Delta-p, the probe rows, both floors (594 / 1,005 against

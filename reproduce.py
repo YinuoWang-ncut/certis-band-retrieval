@@ -171,6 +171,7 @@ def main():
     # composition of the recorded arms with the calibrated tuple, not a timing,
     # so it is corpus-free and its three counts are asserted below.
     ok &= run("policy600", [PY, os.path.join("exp", "policy600.py")], ROOT)
+    ok &= run("tab2_main", [PY, os.path.join("exp", "tab2_main.py")], ROOT)
 
     # The build triple goes first among the timing blocks, before grid80 and
     # store_size have allocated their stores.  On a box that has just walked

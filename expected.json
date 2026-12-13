@@ -220,6 +220,9 @@
    "stream_identical": true,
    "take_alt": 80
   },
+  "exp/out/build_amort.json": {
+   "reps": 7
+  },
   "exp/out/build_triple.json": {
    "cap": [
     4,
@@ -246,6 +249,37 @@
    "false_admissions": 0,
    "reps": 25
   },
+  "exp/out/grid_regret.json": {
+   "grid24": {
+    "all": {
+     "agree": 18,
+     "cells": 24,
+     "false_admit": 4,
+     "false_refuse": 2
+    },
+    "beyond": {
+     "agree": 14,
+     "cells": 15,
+     "false_admit": 0,
+     "false_refuse": 1
+    }
+   },
+   "grid70": {
+    "all": {
+     "agree": 56,
+     "cells": 70,
+     "false_admit": 14,
+     "false_refuse": 0
+    }
+   }
+  },
+  "exp/out/lopo.json": {
+   "n_processes": 23,
+   "summary": {
+    "false_admit_total": 1090,
+    "false_refuse_total": 1348
+   }
+  },
   "exp/out/masked_pipeline.json": {
    "cells": 12,
    "delta_complete": true
@@ -261,6 +295,20 @@
   "exp/out/mp_run3.json": {
    "cells": 12,
    "delta_complete": true
+  },
+  "exp/out/policy600.json": {
+   "band_by_9": 74,
+   "band_inside_veto": 9,
+   "below_floor": 430,
+   "cells12": {
+    "agree": [
+     12,
+     11,
+     10
+    ],
+    "of": 12
+   },
+   "probes_bought": 170
   },
   "exp/out/same_store.json": {
    "D": 6356470,
@@ -300,6 +348,34 @@
    "scope_max": 3229,
    "scope_median": 316,
    "scope_min": 140
+  },
+  "exp/out/tab2_main.json": {
+   "arms_us": {
+    "band": 28.7,
+    "full": 7260.0,
+    "routed": 27.0,
+    "scope_recompute": 23.6
+   },
+   "flips": 42116,
+   "instance": {
+    "n_batches": 60,
+    "n_corr": 600,
+    "n_l": 996298
+   },
+   "set_equality_300": true
+  },
+  "exp/out/units_bound.json": {
+   "admit_new": 10,
+   "admit_old": 10,
+   "empty_by_aggregate": 4,
+   "n": 426,
+   "refuse_new": 0,
+   "silent_new": 416
+  },
+  "exp/out/zero_output.json": {
+   "lines_per_group": 3,
+   "n_rows": 44606,
+   "reps": 201
   },
   "exp/regime_bc.json": {
    "atom_profile": {
@@ -359,67 +435,6 @@
     "1": 41,
     "2": 5493,
     "3": 9678
-   }
-  },
-  "exp/out/units_bound.json": {
-   "n": 426,
-   "admit_old": 10,
-   "admit_new": 10,
-   "silent_new": 416,
-   "refuse_new": 0,
-   "empty_by_aggregate": 4
-  },
-  "exp/out/grid_regret.json": {
-   "grid24": {
-    "all": {
-     "cells": 24,
-     "agree": 18,
-     "false_admit": 4,
-     "false_refuse": 2
-    },
-    "beyond": {
-     "cells": 15,
-     "agree": 14,
-     "false_admit": 0,
-     "false_refuse": 1
-    }
-   },
-   "grid70": {
-    "all": {
-     "cells": 70,
-     "agree": 56,
-     "false_admit": 14,
-     "false_refuse": 0
-    }
-   }
-  },
-  "exp/out/lopo.json": {
-   "n_processes": 23,
-   "summary": {
-    "false_admit_total": 1090,
-    "false_refuse_total": 1348
-   }
-  },
-  "exp/out/zero_output.json": {
-   "n_rows": 44606,
-   "lines_per_group": 3,
-   "reps": 201
-  },
-  "exp/out/build_amort.json": {
-   "reps": 7
-  },
-  "exp/out/policy600.json": {
-   "band_by_9": 74,
-   "band_inside_veto": 9,
-   "below_floor": 430,
-   "probes_bought": 170,
-   "cells12": {
-    "agree": [
-     12,
-     11,
-     10
-    ],
-    "of": 12
    }
   }
  },
