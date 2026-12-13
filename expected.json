@@ -409,9 +409,18 @@
    "reps": 7
   },
   "exp/out/policy600.json": {
-   "band_by_9": 65,
+   "band_by_9": 74,
+   "band_inside_veto": 9,
    "below_floor": 430,
-   "probes_bought": 170
+   "probes_bought": 170,
+   "cells12": {
+    "agree": [
+     12,
+     11,
+     10
+    ],
+    "of": 12
+   }
   }
  },
  "recorded": {

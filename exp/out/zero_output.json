@@ -6,9 +6,9 @@
   {
    "arm": "empty band",
    "k": 0,
-   "tB_us": 3.8000002859917004,
-   "tB_p90_us": 3.999999989900971,
-   "tR_us": 10.600000223348616,
+   "tB_us": 3.6999999792897142,
+   "tB_p90_us": 3.8999996831989847,
+   "tR_us": 10.400000064691994,
    "probe_us": 3.099999958067201,
    "flips": 0
   },
@@ -16,33 +16,33 @@
    "arm": "masked band 1%",
    "k": 0,
    "tB_us": 3.7999998312443495,
-   "tB_p90_us": 3.9000001379463356,
+   "tB_p90_us": 3.8000007407390513,
    "tR_us": 10.49999991664663,
    "flips": 0,
-   "tB_flip_us": 3.9000001379463356,
+   "tB_flip_us": 3.8000007407390513,
    "flips_if_unmasked": 0
   },
   {
    "arm": "masked band 3%",
    "k": 3233,
-   "tB_us": 42.19999982524314,
-   "tB_p90_us": 47.80000017490238,
-   "tR_us": 58.799999806069536,
+   "tB_us": 41.1000000895001,
+   "tB_p90_us": 43.399999412940815,
+   "tR_us": 58.10000038763974,
    "flips": 0,
-   "tB_flip_us": 44.2000000475673,
+   "tB_flip_us": 43.30000047048088,
    "flips_if_unmasked": 3233
   },
   {
    "arm": "masked band 10%",
    "k": 8905,
-   "tB_us": 84.79999996779952,
-   "tB_p90_us": 88.90000026440248,
-   "tR_us": 160.90000008261995,
+   "tB_us": 83.70000068680383,
+   "tB_p90_us": 106.29999997036066,
+   "tR_us": 160.09999944799347,
    "flips": 0,
-   "tB_flip_us": 89.69999998953426,
+   "tB_flip_us": 89.29999967222102,
    "flips_if_unmasked": 8905
   }
  ],
- "ns_per_candidate_masked": 7.51057830439993,
+ "ns_per_candidate_masked": 7.510578384574007,
  "note": "one store, one scope, one band; only the override flag differs between the flip arm and the masked arm; every arm enters through _path_B, so the probe is charged; the empty arm is an interval holding no observed unit"
 }

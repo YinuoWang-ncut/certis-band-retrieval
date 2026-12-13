@@ -4,54 +4,76 @@
 
 Why this file exists
 --------------------
-The paper prints the criterion and the two floors, but never prices the three
+The paper prints two criteria and their two floors, but never prices the three
 policies a deployment can actually run: recompute the scope every time; pay the
-probe and then choose by (9); or apply the scope-only veto of (10) first and buy
-the probe only on the corrections that survive it.  The last one is what (10) is
-for, and its cost has never been reported next to the other two.
+probe and choose by the post-probe selector; or apply the scope-only veto first
+and buy the probe only on the corrections that survive it.  The last one is what
+(10) is for, and its cost has never been reported next to the other two.
+
+One record, two criteria
+------------------------
+Both criteria come from the same calibration record --- the order-controlled fit
+of Table IV, imported from `certis.CALIB`, not restated here:
+
+    post-probe   k + dp < kappa n          the probe is paid, so Q cancels
+    probe-free   kappa n <= dp + Q/c_B     against a recompute that never probes
+
+`dp` is a length in candidates and `Q/c_B` is the probe expressed in the same
+unit at the candidate marginal cost c_B, so the two terms add.  Nothing mixes
+the order-controlled `kappa` with the scan-first `dp`: an earlier revision of
+this file did exactly that, which put the verification-only floor near 928 rows
+instead of 594 while the probe-inclusive floor stayed hard-coded at 1,005.
 
 What it reads, and what it does not re-measure
 ----------------------------------------------
 `exp/out/veto_duel_rot_*.json`: the 600 corrections under the alternating-order
 protocol, each with its scope length n, its candidate count k, and the two arms
 tR, tB as the mean of one cold and one warm observation.  Nothing here times
-anything.  A policy's cost is a composition of those recorded arms plus the
-probe at the calibrated 3.0 us, which is the same accounting the paper applies
-to its routed cells, so the number is a statement about *which arm a policy
-picks*, not a new stopwatch on the picking.
+anything: a policy's cost is a composition of those recorded arms plus the probe
+at the calibrated price, so the number says *which arm a policy picks*, not how
+fast the picking was.
 
-The criterion is the paper's own tuple, not refitted here: k + 198.8 < 0.2142 n
-picks the band once k is known, and n >= 1,005 is the scope below which no
-candidate count admits the band, so the veto refuses the probe without reading
-k.  The second table prices the same three policies at the published scope
-sizes from `exp/out/mp_run*.json`, where the band's sign is known to change.
+Two secondary tables use the same record: the twelve published cells of
+`exp/out/mp_run*.json`, where each cell carries its own probe price tQ (so the
+veto is evaluated at tQ/c_B, not at the global 3.0 us), and the criterion's
+agreement with those cells' stopwatch verdicts, which the paper quotes as
+10--12 of twelve in three processes.
 
-  python policy600.py        # prints both tables, writes exp/out/policy600.json
+  python policy600.py        # prints the tables, writes exp/out/policy600.json
 """
 import glob
 import io
 import json
 import os
+import sys
 
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 OUT = os.path.join(HERE, "out")
+sys.path.insert(0, ROOT)
 
-KAPPA = 0.2142          # order-controlled record, Table 4
-DP = 198.8              # its probe term, in candidate units
-PROBE_US = 3.0          # the probe, Table 4's n0+Q convention
-FLOOR = 1005            # p/kappa, probe inclusive
+import certis as C  # noqa: E402  the one calibration record, not a copy
+
+KAPPA = C.KAPPA                      # 0.2143, order-controlled (Table IV)
+DP = C.DP                            # 127.4 candidates, verification only
+Q_ROWS = C.QROWS                     # the 3.0 us probe in candidate units: 88
+PROBE_US = 3.0                       # Table IV's n0+Q convention
+C_B_NS = PROBE_US * 1e3 / Q_ROWS     # candidate marginal cost, ns per row
+FLOOR_POST = C.N0_POST               # 594
+FLOOR_PRE = C.N0_PRE                 # 1,005
 
 
-def policies(n, k, tR, tB, probe=PROBE_US, floor=FLOOR):
-    band = (k + DP) < KAPPA * n
-    fixed = tR.copy()
-    probe9 = probe + np.where(band, tB, tR)
-    survive = n >= floor
-    veto10 = np.where(survive, probe + np.where(band, tB, tR), tR)
-    return dict(band=band, survive=survive, fixed=fixed, probe9=probe9,
-                veto10=veto10)
+def policy(n, k, tR, tB, probe_us=PROBE_US, q_rows=Q_ROWS):
+    """Compose the three policies for one correction (or a vector of them)."""
+    n, k, tR, tB = (np.atleast_1d(np.asarray(x, float)) for x in (n, k, tR, tB))
+    band = (k + DP) < KAPPA * n          # (9): the probe is already paid
+    veto = KAPPA * n <= (DP + q_rows)    # (10): no candidate count admits it
+    fixed = tR
+    probe9 = probe_us + np.where(band, tB, tR)
+    veto10 = np.where(veto, tR, probe9)
+    return dict(band=band, veto=veto, fixed=fixed, probe9=probe9, veto10=veto10)
 
 
 def main():
@@ -59,44 +81,51 @@ def main():
     if not rot:
         raise SystemExit("need exp/out/veto_duel_rot_*.json (the 600-correction "
                          "replay under the alternating protocol)")
+
+    print("the 600 corrections, %d alternating runs" % len(rot))
+    print("  record: kappa %.4f, dp %.1f rows, probe %.1f us = %.1f rows, "
+          "floors %d / %d" % (KAPPA, DP, PROBE_US, Q_ROWS, FLOOR_POST, FLOOR_PRE))
+
     tot = {"fixed": [], "probe9": [], "veto10": []}
-    probes, banded, below = [], [], []
+    banded, vetoed, bought, inside = [], [], [], []
     for f in rot:
         d = json.load(io.open(f, encoding="utf-8"))
-        n = np.asarray(d["n_scope"], float)
-        k = np.asarray(d["n_band"], float)
-        tR = np.asarray(d["tR"], float) * 1e6
-        tB = np.asarray(d["tB"], float) * 1e6
-        p = policies(n, k, tR, tB)
-        for key in tot:
+        p = policy(d["n_scope"], d["n_band"],
+                   np.asarray(d["tR"], float) * 1e6, np.asarray(d["tB"], float) * 1e6,
+                   PROBE_US, Q_ROWS)
+        for key in tot:                       # sum inside a run, median across runs
             tot[key].append(float(np.sum(p[key])))
-        probes.append(int(p["survive"].sum()))
-        banded.append(int(p["band"].sum()))
-        below.append(int((~p["survive"]).sum()))
+        banded.append(int(np.sum(p["band"])))
+        inside.append(int(np.sum(p["band"] & p["veto"])))
+        vetoed.append(int(np.sum(p["veto"])))
+        bought.append(int(np.sum(~p["veto"])))
 
     med = {k: float(np.median(v)) for k, v in tot.items()}
-    print("the 600 corrections, %d alternating runs, arms composed with the "
-          "calibrated tuple" % len(rot))
-    print("  band by (9): %d of 600;  scope below the floor: %d;  probes bought "
-          "by the veto: %d of 600"
-          % (int(np.median(banded)), int(np.median(below)), int(np.median(probes))))
-    print("  %-11s %10s %10s" % ("policy", "total us", "vs fixed"))
+    n_band, n_veto, n_buy = (int(np.median(banded)), int(np.median(vetoed)),
+                             int(np.median(bought)))
+    n_band_inside = int(np.median(inside))
+    print("  band taken by (9): %d of 600;  vetoed by (10): %d;  probes bought: %d"
+          % (n_band, n_veto, n_buy))
+    print("  %-11s %10s %9s" % ("policy", "total us", "vs fixed"))
     for key, name in (("fixed", "fixed"), ("probe9", "probe-first"),
                       ("veto10", "veto-first")):
-        print("  %-11s %10.0f %9.2fx" % (name, med[key], med[key] / med["fixed"]))
-    print("  the veto refuses %d probes and recovers %.0f us of the %.0f it "
-          "costs to probe every correction"
-          % (600 - int(np.median(probes)), med["probe9"] - med["veto10"],
-             med["probe9"] - med["fixed"]))
+        print("  %-11s %10.1f %8.3fx" % (name, med[key], med[key] / med["fixed"]))
+    print("  %d of the %d band choices fall inside the vetoed %d (n between the "
+          "two floors)" % (n_band_inside, n_band, n_veto))
+    print("  the veto saves %.0f us of probe-first and still costs %.1f%% more "
+          "than the fixed scan" % (med["probe9"] - med["veto10"],
+                                   100 * (med["veto10"] / med["fixed"] - 1)))
 
-    cells = []
+    # ---- the twelve published cells, each at its own probe price ------------
+    cells, cells12 = [], {}
     runs = [json.load(io.open(f, encoding="utf-8"))
             for f in sorted(glob.glob(os.path.join(OUT, "mp_run*.json")))]
     if runs:
-        print()
-        print("  the published scope sizes, medians over %d processes:" % len(runs))
-        print("  %-7s %6s %8s %8s %8s %8s %8s %11s"
-              % ("cell", "d", "n", "k", "A", "B", "C", "B/A  C/A"))
+        print("\n  the published cells, medians over %d processes" % len(runs))
+        print("  %-7s %6s %8s %8s %8s %8s %10s  %-4s %-4s %-4s"
+              % ("cell", "d", "n", "k", "tQ", "A", "B    C/A", "band", "meas",
+                 "veto"))
+        agree_counts = []
         for i, r0 in enumerate(runs[0]["rows"]):
             rs = [run["rows"][i] for run in runs]
             n_ = float(r0["n"])
@@ -104,29 +133,43 @@ def main():
             tR_ = float(np.median([r["tR"] for r in rs]))
             tB_ = float(np.median([r["tB"] for r in rs]))
             tQ_ = float(np.median([r["tQ"] for r in rs]))
-            p = policies(np.array([n_]), np.array([k_]), np.array([tR_]),
-                         np.array([tB_]), probe=tQ_)
+            q_cell = tQ_ * 1e3 / C_B_NS          # this cell's probe, in rows
+            p = policy(n_, k_, tR_, tB_, tQ_, q_cell)
             cells.append(dict(tag=r0["tag"], d=round(r0["dens"], 3), n=int(n_),
-                              k=int(k_), A=float(p["fixed"][0]),
-                              B=float(p["probe9"][0]), C=float(p["veto10"][0]),
-                              band=bool(p["band"][0])))
-            print("  %-7s %6.3f %8d %8d %8.1f %8.1f %8.1f %5.2f %5.2f"
-                  % (r0["tag"], r0["dens"], n_, k_, p["fixed"][0],
-                     p["probe9"][0], p["veto10"][0],
-                     p["probe9"][0] / p["fixed"][0],
-                     p["veto10"][0] / p["fixed"][0]))
+                              k=int(k_), probe_us=round(tQ_, 2),
+                              fixed=float(p["fixed"][0]), probe9=float(p["probe9"][0]),
+                              veto10=float(p["veto10"][0]),
+                              band=bool(p["band"][0]), veto=bool(p["veto"][0])))
+            print("  %-7s %6.3f %8d %8d %8.1f %8.1f %8.1f %10.2f  %-4s %-4s %-4s"
+                  % (r0["tag"], r0["dens"], n_, k_, tQ_, p["fixed"][0],
+                     p["probe9"][0], p["veto10"][0] / p["fixed"][0],
+                     "yes" if p["band"][0] else "no",
+                     "yes" if r0["meas_band"] else "no",
+                     "yes" if p["veto"][0] else "no"))
+        for run in runs:   # the criterion against each process's stopwatch
+            ok = 0
+            for r in run["rows"]:
+                pred = bool(float(r["k"]) + DP < KAPPA * float(r["n"]))
+                ok += int(pred == bool(r["meas_band"]))
+            agree_counts.append(ok)
+        print("  criterion vs stopwatch, per process: %s of twelve"
+              % " / ".join(str(x) for x in agree_counts))
+        cells12 = dict(agree=agree_counts, of=len(runs[0]["rows"]))
 
     res = dict(source=[os.path.basename(f) for f in rot],
-               tuple=dict(kappa=KAPPA, dp=DP, probe_us=PROBE_US, floor=FLOOR),
+               tuple=dict(record="order-controlled", kappa=KAPPA, dp=DP,
+                          q_rows=Q_ROWS, probe_us=PROBE_US, c_b_ns=C_B_NS,
+                          floor_post=FLOOR_POST, floor_pre=FLOOR_PRE),
                n_runs=len(rot), n_corr=600,
-               band_by_9=int(np.median(banded)),
-               below_floor=int(np.median(below)),
-               probes_bought=int(np.median(probes)),
+               band_by_9=n_band, band_inside_veto=n_band_inside,
+               below_floor=n_veto, probes_bought=n_buy,
                totals_us=med,
                ratio_to_fixed={k: med[k] / med["fixed"] for k in med},
-               cells_published=cells)
-    with io.open(os.path.join(OUT, "policy600.json"), "w", encoding="utf-8") as fh:
+               cells_published=cells, cells12=cells12)
+    with io.open(os.path.join(OUT, "policy600.json"), "w", encoding="utf-8",
+                 newline="\n") as fh:
         json.dump(res, fh, indent=1)
+        fh.write("\n")
     print("\nwrote exp/out/policy600.json")
 
 
