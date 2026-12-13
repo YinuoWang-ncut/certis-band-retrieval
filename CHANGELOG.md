@@ -6,6 +6,24 @@ One entry per released tree. The internal archives `v1.2` …
 re-measured on a corrected instrument (see the first entry), and the publication
 furniture added (`docs/`, `CITATION.cff`, CI, `Makefile`).
 
+## v1.0-pvldb20-r12 — 2026-12-13 (the three policies, and what (10) buys)
+
+The paper priced the criterion and both floors but never compared the policies a
+deployment can run. It does now, and the answer is negative in the useful
+direction: at the replay's median scope of 401 rows, removing the double charge
+and allowing the router to skip the probe does not make routing win.
+
+* `exp/policy600.py` composes the recorded arms into three policies -- fixed
+  scan, probe then (9), and the scope-only veto of (10) then (9) -- using the
+  paper's own tuple (0.2142, 198.8, 3.0 us, floor 1,005) on the nine rotating
+  runs. Probe-first costs 1.16x the fixed scan; the veto refuses 430 of the 600
+  probes and still costs 1.05x; the band is taken on 65 corrections.
+* The same composition at the four published scopes shows where the sign flips:
+  1.22x at 197 rows without the veto and 1.00x with it, 0.82x at 44,606 rows and
+  d = 0.04, 0.68x at 412,875 rows and the same density.
+* Registered in `tools/manifest.tsv` (provenance), `docs/claim-to-code.md` (V-D)
+  and `expected.json` (recorded); `tools/audit.py` now accounts for 67 scripts.
+
 ## v1.0-pvldb20-r11 — 2026-12-12 (the CMS input list, corrected against a cold run)
 
 The README named the wrong second table. It listed the by-Provider release

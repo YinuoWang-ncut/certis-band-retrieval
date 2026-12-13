@@ -64,7 +64,7 @@ thing in the table that is not pinned.
 
 | step | command | needs | reference box | you should see |
 |---|---|---|---|---|
-| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 66 scripts, every one accounted for` |
+| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 67 scripts, every one accounted for` |
 | theorem witnesses | `python tests/test_theorems.py` | nothing (stdlib) | 0.1 s | `11 / 11 passed` |
 | five stages on the shipped corpus | `python exp/synth_e2e.py` | numpy | 0.7 s | `OK: every flip reproduced, none invented` |
 | every corpus-free number | `python reproduce.py --no-data` | numpy, duckdb, matplotlib, pyarrow | 94 s | `all assertions hold`, exit 0 |
