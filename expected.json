@@ -407,6 +407,11 @@
   },
   "exp/out/build_amort.json": {
    "reps": 7
+  },
+  "exp/out/policy600.json": {
+   "band_by_9": 65,
+   "below_floor": 430,
+   "probes_bought": 170
   }
  },
  "recorded": {
@@ -526,13 +531,6 @@
    "fetch_over_scan": 17.21,
    "rank_probe_ns_per_group": 3851.2,
    "scan_ns_per_row": 0.2794
-  },
-  "exp/out/policy600.json": {
-   "band_by_9": 65,
-   "below_floor": 430,
-   "probes_bought": 170,
-   "ratio_to_fixed.probe9": 1.16,
-   "ratio_to_fixed.veto10": 1.05
   }
  }
 }

@@ -167,6 +167,11 @@ def main():
     ok &= run("n0_robust/probe_rows", [PY, os.path.join("exp", "n0_robust", "probe_rows.py")], ROOT)
     ok &= run("n0_impl/dline", [PY, os.path.join("exp", "n0_impl", "dline.py")], ROOT)
 
+    # The three routing policies over the 600 corrections (Sect. V-D): a
+    # composition of the recorded arms with the calibrated tuple, not a timing,
+    # so it is corpus-free and its three counts are asserted below.
+    ok &= run("policy600", [PY, os.path.join("exp", "policy600.py")], ROOT)
+
     # The build triple goes first among the timing blocks, before grid80 and
     # store_size have allocated their stores.  On a box that has just walked
     # several gigabytes the two compactions converge -- `compress` is

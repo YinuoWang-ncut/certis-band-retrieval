@@ -21,8 +21,9 @@ and allowing the router to skip the probe does not make routing win.
 * The same composition at the four published scopes shows where the sign flips:
   1.22x at 197 rows without the veto and 1.00x with it, 0.82x at 44,606 rows and
   d = 0.04, 0.68x at 412,875 rows and the same density.
-* Registered in `tools/manifest.tsv` (provenance), `docs/claim-to-code.md` (V-D)
-  and `expected.json` (recorded); `tools/audit.py` now accounts for 67 scripts.
+* Registered as an entry script in `tools/manifest.tsv`, `docs/claim-to-code.md`
+  (V-D) and `expected.json` (asserted: 65, 430, 170), so `reproduce.py --no-data`
+  checks the composition on every run; `tools/audit.py` accounts for 67 scripts.
 
 ## v1.0-pvldb20-r11 — 2026-12-12 (the CMS input list, corrected against a cold run)
 
