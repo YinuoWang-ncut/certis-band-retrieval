@@ -1,0 +1,54 @@
+{
+ "arms_us": {
+  "band": 46.9,
+  "full": 14755.0,
+  "routed": 49.8,
+  "scope_recompute": 42.8
+ },
+ "flip_set_agrees_across_policies": true,
+ "flips": 42111,
+ "gates": {
+  "band": {
+   "extra": 0,
+   "flips": 42111,
+   "missed": 0,
+   "n_corr": 600,
+   "n_l": 996298
+  },
+  "routed": {
+   "extra": 0,
+   "flips": 42111,
+   "missed": 0,
+   "n_corr": 600,
+   "n_l": 996298
+  },
+  "scope_recompute": {
+   "extra": 0,
+   "flips": 42111,
+   "missed": 0,
+   "n_corr": 600,
+   "n_l": 996298
+  }
+ },
+ "instance": {
+  "n_batches": 60,
+  "n_g": 350000,
+  "n_rules": 1000,
+  "pi_c": 0.01,
+  "seed": 20261128,
+  "topology": {
+   "codes": 17741,
+   "ptp_pairs": 2329847,
+   "ptp_rows_raw": 2637645
+  }
+ },
+ "machine": "this host",
+ "p99_us": {
+  "band": 204.8,
+  "routed": 256.4,
+  "scope_recompute": 244.7
+ },
+ "record_flips": 42116,
+ "timing_ratio_vs_record": 1.84,
+ "wall_seconds": 22.0
+}

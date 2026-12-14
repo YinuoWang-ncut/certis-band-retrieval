@@ -109,7 +109,10 @@ def load_topology():
     p_uni = np.ones(n_codes) / n_codes
     wdeg = deg + 1.0
     p_deg = wdeg / wdeg.sum()
-    pair_codes = [(cid[a], cid[b]) for a, b in pairs]
+    # Deterministic order: the set's iteration order moves with the hash seed,
+    # and with it the rule index each pair gets, so the flip count drifted by
+    # up to 0.05% between processes.  rule_keys is already sorted by (x, y).
+    pair_codes = [(int(k // L.BIG), int(k % L.BIG)) for k in rule_keys]
     return dict(cid=cid, cap_of_code=cap_of_code, rule_keys=rule_keys,
                 topo=topo, raw_rows=raw_rows, p_uni=p_uni, p_deg=p_deg,
                 pair_codes=pair_codes, n_codes=n_codes)

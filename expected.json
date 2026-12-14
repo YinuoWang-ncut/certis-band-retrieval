@@ -438,6 +438,73 @@
    }
   }
  },
+ "exp/out/tab2_main.json": {
+  "arms_us": {
+   "band": 28.7,
+   "full": 7260.0,
+   "routed": 27.0,
+   "scope_recompute": 23.6
+  },
+  "flips": 42116,
+  "flips_deterministic": 42111,
+  "gates": {
+   "band": {
+    "extra": 0,
+    "missed": 0
+   },
+   "routed": {
+    "extra": 0,
+    "missed": 0
+   },
+   "scope_recompute": {
+    "extra": 0,
+    "missed": 0
+   }
+  },
+  "instance": {
+   "n_batches": 60,
+   "n_corr": 600,
+   "n_g": 350000,
+   "n_l": 996298,
+   "n_rules": 1000,
+   "pi_c": 0.01,
+   "topology": {
+    "codes": 17741,
+    "mue_cap_median": 1.0,
+    "mue_cap_p90": 4.0,
+    "mue_indicator_split": {
+     "1": 41,
+     "2": 5417,
+     "3": 9637
+    },
+    "mue_rules": 15095,
+    "ptp_degree_max": 11084,
+    "ptp_degree_median": 92,
+    "ptp_degree_p90": 362,
+    "ptp_density": 0.01480558889856152,
+    "ptp_pairs": 2329847
+   }
+  },
+  "p99_us": {
+   "band": 106.4,
+   "routed": 81.9,
+   "scope_recompute": 73.9
+  },
+  "paths": {
+   "B": 0,
+   "P": 33,
+   "R": 567
+  },
+  "rerun_us": {
+   "band": 46.9,
+   "full": 14755.0,
+   "routed": 49.8,
+   "scope_recompute": 42.8
+  },
+  "set_equality_300": true,
+  "source": "exp/prototype/w12/w12_results.json",
+  "timing_ratio_vs_record": 1.84
+ },
  "recorded": {
   "exp/boundary.json": {
    "accountings.microbenchmark.kappa": 0.0696,

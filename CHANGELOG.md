@@ -1,3 +1,25 @@
+## r18 -- the reproduction gate the package opened by itself
+
+* `exp/run_duel_big.py` no longer needs `CERTIS_PROTO`: it finds the shipped
+  `exp/prototype/w12/run_w12.py`, `certis.py` at the root and `w8_lib.py`, and
+  REFUSES to start only when a reader's variable points somewhere without them.
+  README said the prototype was not shipped; it is, and the two sentences now say
+  where it is.
+* `w8_lib.py` read the CMS corpus from a path inside the author's working
+  directory, and skipped missing files silently, so a reader's run stopped at
+  `[ptp] 0 rows`. It now resolves `CERTIS_DATA`, then `data/raw` and `data/mue`,
+  then the archive root; it accepts the long CMS filenames as aliases of the
+  manifest names; and it exits with the missing filenames instead of continuing
+  on an empty topology. `data/manifest.csv` names the eight Q4 PTP shards and the
+  Q2 MUE release as inputs of the duel harness and `run_w12`.
+* `run_w12.load_topology` derived the pair order from a set, so the flip count
+  moved with `PYTHONHASHSEED` (42,098-42,130 observed). It now derives it from the
+  sorted `(x, y)` keys: 42,111 in every process. The paper prints 42,111; the
+  archive keeps its 42,116 and `exp/tab2_main.py` pins both.
+* `exp/tab2_rerun.py` (new, provenance): re-measures the Table 2 cell rather than
+  re-reading it, asserts the three gates, and writes `exp/out/tab2_rerun.json`
+  (counts host-free, timings the machine's own).
+
 ## r17 — the lossy band gets priced, and Table 1's PostgreSQL row gets a record
 
 * `exp/brin_same_instance.py` + `exp/out/brin_same_instance.json`: on one

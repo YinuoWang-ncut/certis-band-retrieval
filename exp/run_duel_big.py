@@ -31,15 +31,19 @@ import time
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W12 = os.environ.get("CERTIS_PROTO")
-if not W12:
+ROOT = os.path.normpath(os.path.join(HERE, ".."))
+PROTO = os.environ.get("CERTIS_PROTO") or os.path.join(HERE, "prototype", "w12")
+
+if not os.path.exists(os.path.join(PROTO, "run_w12.py")):
     raise SystemExit(
-        "this harness times the prototype, which the artifact does not\n"
-        "ship: set CERTIS_PROTO to the directory holding certis.py and\n"
-        "run_w12.py.  The seven recorded runs are in exp/duel_big/, and\n"
-        "exp/fit_kappa_runs.py reduces them into exp/kappa_runs.json.")
-sys.path.insert(0, W12)
-sys.path.insert(0, os.path.normpath(os.path.join(W12, "..", "w8")))
+        "CERTIS_PROTO points at %s, which holds no run_w12.py.  Without the\n"
+        "variable this harness uses the tree shipped here: exp/prototype/w12\n"
+        "(with certis.py at the archive root and w8_lib.py in exp/prototype/w8).\n"
+        "The seven recorded runs are in exp/duel_big/, and exp/fit_kappa_runs.py\n"
+        "reduces them into exp/kappa_runs.json." % PROTO)
+sys.path.insert(0, ROOT)                               # certis.py, shipped
+sys.path.insert(0, PROTO)                              # run_w12.py
+sys.path.insert(0, os.path.join(HERE, "prototype", "w8"))   # w8_lib.py
 
 import run_w12 as W                                    # noqa: E402
 import certis as C                                     # noqa: E402

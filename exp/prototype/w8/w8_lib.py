@@ -24,7 +24,9 @@ Nothing here is estimated that could be measured: |scope|, |band| and |A| are
 exact counts on the instance, and every timings figure is a wall-clock
 measurement on this machine.
 """
+import io
 import os
+import re
 import zipfile
 import glob
 import csv
@@ -35,8 +37,46 @@ import math
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-W3 = os.path.normpath(os.path.join(HERE, "..", "..", "2026-11-03-20-37-57", "w3_data"))
-RAW = os.path.join(W3, "raw")
+ROOT = os.path.normpath(os.path.join(HERE, "..", "..", ".."))
+
+# The corpus is fetched, not redistributed: `python data/fetch.py` puts it in
+# data/raw and data/mue.  CERTIS_DATA points at any tree with the same layout,
+# which is how the README asks an external reader to supply it.  Before this
+# change the loader read a path from the original working directory, so a
+# reader's run stopped at "0 rows" without saying why.
+def data_dirs():
+    cands = [os.environ.get("CERTIS_DATA"), os.environ.get("CERTIS_W3"),
+             os.path.join(ROOT, "data"), ROOT]
+    return [os.path.normpath(c) for c in cands if c and os.path.isdir(c)]
+
+
+def _find(fname, subs=("raw", "", "data/raw")):
+    for d in data_dirs():
+        for sub in subs:
+            p = os.path.join(d, sub, fname) if sub else os.path.join(d, fname)
+            if os.path.exists(p):
+                return p
+    return None
+
+
+_ALIAS = {"ccipra": "practitioner", "ccioph": "hospital"}
+
+
+def resolve_ptp(fname):
+    """Canonical manifest name, or the same release under its long CMS name."""
+    p = _find(fname)
+    if p:
+        return p
+    m = re.match(r"q(\d{4})q(\d)_(ccipra|ccioph)_(f\d)\.zip$", fname)
+    if m:
+        y, q, kind, fx = m.groups()
+        for d in data_dirs():
+            for sub in ("raw", ""):
+                hits = sorted(glob.glob(os.path.join(
+                    d, sub, f"*{y}q{q}*{_ALIAS[kind]}*{kind}*{fx}.zip")))
+                if hits:
+                    return hits[0]
+    return None
 
 PTP_Q4 = ["q2026q4_ccipra_f1.zip", "q2026q4_ccipra_f2.zip",
           "q2026q4_ccipra_f3.zip", "q2026q4_ccipra_f4.zip"]
@@ -51,9 +91,11 @@ def parse_ptp(files=PTP_Q4, verbose=True):
     """Distinct (col1, col2) edit pairs from the real NCCI PTP full tables."""
     pairs = set()
     raw_rows = 0
+    misses = []
     for fn in files:
-        p = os.path.join(RAW, fn)
-        if not os.path.exists(p):
+        p = resolve_ptp(fn)
+        if p is None:
+            misses.append(fn)
             continue
         with zipfile.ZipFile(p) as z:
             name = [n for n in z.namelist() if n.lower().endswith(".txt")][0]
@@ -74,6 +116,12 @@ def parse_ptp(files=PTP_Q4, verbose=True):
             if a and b and a != "Column 1":
                 raw_rows += 1
                 pairs.add((a, b))
+    if misses:
+        raise SystemExit(
+            "[ptp] %d of %d files not found: %s\n"
+            "  fetch them with `python data/fetch.py` (data/manifest.csv carries\n"
+            "  the url and SHA-256 of each), or point CERTIS_DATA at a directory\n"
+            "  holding raw/ and mue/." % (len(misses), len(files), ", ".join(misses)))
     if verbose:
         print(f"[ptp] {raw_rows} rows -> {len(pairs)} distinct pairs")
     return pairs, raw_rows
@@ -82,13 +130,33 @@ def parse_ptp(files=PTP_Q4, verbose=True):
 def parse_mue(season="mue_2026q2_pra"):
     """code -> (cap, adjudication indicator). Indicator 1 = line edit,
     2/3 = date-of-service edit: that is the scope class, and it is real."""
-    p = os.path.join(W3, "mue", season)
-    csvs = glob.glob(os.path.join(p, "*.csv"))
-    if not csvs:
-        return {}
+    text = None
+    for d in data_dirs():
+        for sub in ("mue", "", "data/mue"):
+            folder = os.path.join(d, sub, season) if sub else os.path.join(d, season)
+            hits = sorted(glob.glob(os.path.join(folder, "*.csv"))
+                          ) if os.path.isdir(folder) else []
+            if hits:
+                text = open(hits[0], encoding="cp1252", errors="replace").read()
+                break
+            zp = folder + ".zip"
+            if os.path.exists(zp):
+                with zipfile.ZipFile(zp) as zf:
+                    for nm in zf.namelist():
+                        if nm.lower().endswith(".csv"):
+                            text = zf.read(nm).decode("cp1252", "replace")
+                            break
+            if text is not None:
+                break
+        if text is not None:
+            break
+    if text is None:
+        raise SystemExit(
+            "[mue] no %s: fetch data/mue/%s.zip (`python data/fetch.py`), or\n"
+            "  set CERTIS_DATA to a directory holding raw/ and mue/."
+            % (season, season))
     out = {}
-    with open(csvs[0], encoding="cp1252", errors="replace") as fh:
-        rows = list(csv.reader(fh))
+    rows = list(csv.reader(io.StringIO(text)))
     hdr = None
     for i, r in enumerate(rows[:30]):
         if r and "HCPCS" in r[0]:

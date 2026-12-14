@@ -133,9 +133,13 @@ it.
 Within one machine the median moves by about 0.001 between batches, so a
 difference of 0.003 in `kappa`, or 0.3 ns in `c_B`, is the smallest that reads
 as a machine effect; anything smaller is the tail doing what the tail does. The
-corpus-side cells are different: `exp/run_duel_big.py` times the prototype,
-which this archive does not ship (see the kappa note below), and the 27 CMS
-tables must be fetched before any corpus script runs.
+corpus-side cells are different: `exp/run_duel_big.py` times the prototype
+`exp/prototype/w12/run_w12.py` (with `certis.py` at the archive root and
+`w8_lib.py` in `exp/prototype/w8` -- all three ship here, and the harness needs
+no variable to find them), and the CMS tables must be fetched before any corpus
+script runs. Every loader reads `CERTIS_DATA` first, then `data/raw` and
+`data/mue`, then the archive root, so an external copy under the layout the
+manifest describes runs as-is.
 
 **What the second box returned.** `exp/cross_machine_box2.txt` is the run
 summary from an AMD Ryzen 5 8640U (Zen4, six cores, 15.27 GB, Windows 11):
@@ -181,7 +185,7 @@ bootstrap over one duel run's records gives [0.37, 0.52], but resampling within
 a run cannot see the error that dominates -- the large-band gather moving between
 53 and 83 us from process to process. Seven independent re-runs of the same
 stream in fresh processes put kappa at 0.26-0.46. `exp/run_duel_big.py` is the
-harness (it times a prototype tree this artifact does not ship; the seven runs
+harness (it times the shipped `exp/prototype/w12/run_w12.py`; the seven runs
 it recorded are in `exp/duel_big/`), and `exp/fit_kappa_runs.py` reduces them
 into `exp/kappa_runs.json` -- that reduction needs nothing but the shipped runs.
 `exp/bootstrap_kappa.py` is kept, marked superseded, as the record of the
@@ -382,6 +386,19 @@ Table 2 is one run and the record ships; no number in it is synthesised from the
   from a different run (`exp/out/zero_output.json`), and index construction from
   another (`exp/out/build_amort.json`). Neither is a source for Table 2, and neither
   is quoted as a paper number.
+* **Re-measuring the cell, not re-reading it.** `python exp/tab2_rerun.py` runs the
+  same cell on the reader's machine and writes `exp/out/tab2_rerun.json`. The counts
+  travel: 996,298 lines, 600 corrections, 42,111 flips, `missed = extra = 0`, and the
+  three policies agreeing on the flip set. The timings do not: this box runs the cell
+  at 1.4-1.8 times the record's level, and the paper reports the record's level.
+* **Why the count reads 42,111 and not the record's 42,116.** The rule topology
+  reached the prototype as a Python set, so the order in which pairs got their rule
+  index moved with the hash seed and the flip count drifted by up to 0.05% between
+  processes (42,098 to 42,130 over seeds 0, 1, 7 and the default). The shipped tree
+  now derives the pair order from the already-sorted `(x, y)` keys, the count is
+  42,111 in every process, and the paper prints that. The archive predates the fix and
+  keeps its own 42,116; `exp/tab2_main.py` pins both, and no invariant moves between
+  them. The gap is 5 flips out of 42,111, or 0.012%.
 
 ### The lossy band in a production engine (Sect. 6.2)
 

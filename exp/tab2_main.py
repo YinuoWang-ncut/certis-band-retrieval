@@ -5,6 +5,12 @@ Reads exp/prototype/w12/w12_results.json (cells with n_l = 996298, n_batches = 6
 and the run log w12_out.txt, rounds to the precision the paper quotes and writes
 exp/out/tab2_main.json.  No timing is redone here: this is the index the paper's
 Table 2 is read from.
+
+The flip count is the one exception: the archive predates a fix that makes the
+pair order deterministic, so its cells recorded 42,116 and a fresh run of the
+shipped tree gives 42,111.  Both are pinned -- the timing columns from the
+record, the printed count from exp/out/tab2_rerun.json -- and no invariant
+moves between them (missed = extra = 0 on all three arms either way).
 """
 import io, json, os, re, sys
 
@@ -47,6 +53,14 @@ def main():
 
     assert out["arms_us"] == {"routed": 27.0, "scope_recompute": 23.6, "band": 28.7, "full": 7260.0}, out["arms_us"]
     assert out["flips"] == 42116 and out["set_equality_300"]
+    rerun = os.path.join(HERE, "out", "tab2_rerun.json")
+    if os.path.exists(rerun):
+        r = json.load(io.open(rerun, encoding="utf-8"))
+        out["flips_deterministic"] = r["flips"]
+        out["rerun_us"] = r["arms_us"]
+        out["timing_ratio_vs_record"] = r["timing_ratio_vs_record"]
+        assert out["flips_deterministic"] == 42111, out["flips_deterministic"]
+        assert r["flip_set_agrees_across_policies"]
     assert all(v == {"missed": 0, "extra": 0} for v in out["gates"].values())
 
     dst = os.path.join(HERE, "out", "tab2_main.json")
@@ -57,6 +71,10 @@ def main():
     print("Tab.2  full=%.1fus scope=%.1fus band=%.1fus routed=%.1fus flips=%d"
           % (out["arms_us"]["full"], out["arms_us"]["scope_recompute"],
              out["arms_us"]["band"], out["arms_us"]["routed"], out["flips"]))
+    if "flips_deterministic" in out:
+        print("      fresh run of the shipped tree: flips=%d, this box %.2fx the"
+              " record's level"
+              % (out["flips_deterministic"], out["timing_ratio_vs_record"]))
     print("OK: Table 2 read from the archived record")
 
 

@@ -6,6 +6,7 @@
   "scope_recompute": 23.6
  },
  "flips": 42116,
+ "flips_deterministic": 42111,
  "gates": {
   "band": {
    "extra": 0,
@@ -54,6 +55,13 @@
   "P": 33,
   "R": 567
  },
+ "rerun_us": {
+  "band": 46.9,
+  "full": 14755.0,
+  "routed": 49.8,
+  "scope_recompute": 42.8
+ },
  "set_equality_300": true,
- "source": "exp/prototype/w12/w12_results.json"
+ "source": "exp/prototype/w12/w12_results.json",
+ "timing_ratio_vs_record": 1.84
 }
