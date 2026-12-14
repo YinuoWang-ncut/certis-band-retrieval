@@ -191,6 +191,20 @@ into `exp/kappa_runs.json` -- that reduction needs nothing but the shipped runs.
 `exp/bootstrap_kappa.py` is kept, marked superseded, as the record of the
 narrower interval and why it was rejected.
 
+**Which kappa is which.** The archive carries three slopes and none of them is a
+typo:
+
+* `0.4414` -- the paper's, the order-controlled tuple (`tab:tuples`, printed as
+  `0.441`): `kappa = c_R/c_B` fitted on the 997k-row cell with the arm order rotated. `0.214` is the recorded
+  protocol's fit for the same cell, quoted as a sensitivity, and `0.205` the
+  verification-only fit of Sect. 6.4.
+* `0.0696` -- `exp/cost_model.json` `derived.kappa`: an internal reduction over the
+  generated replay, printed nowhere in the paper, retained because `exp/fit_*.py`
+  consume it.
+* `0.26-0.46` -- the spread of seven fresh-process re-runs of the same 10^6-line
+  stream (`exp/kappa_runs.json`); the paper quotes this range once, in the first
+  paragraph of Sect. 6, as the reason counts are asserted and timings are recorded.
+
 **`recorded`** — timings. `cost_model.json`, `ivm.json`, `rank_probe.json` and
 `n0_impl/scale.json` are printed next to the paper's values and never asserted,
 because they are a property of the host: the paper says so in §V.
