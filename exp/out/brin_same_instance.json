@@ -1,0 +1,60 @@
+{
+ "arms": {
+  "B": {
+   "n": 600,
+   "p50_us": 178.0,
+   "p90_us": 207.0,
+   "ratio": 1.011
+  },
+  "BRIN1": {
+   "index_kb": 528.0,
+   "n": 600,
+   "p50_us": 1455.0,
+   "p90_us": 1673.0,
+   "ratio": 8.267,
+   "rows_rechecked": 286
+  },
+  "BRIN16": {
+   "index_kb": 48.0,
+   "n": 600,
+   "p50_us": 417.0,
+   "p90_us": 530.0,
+   "ratio": 2.369,
+   "rows_rechecked": 2876
+  },
+  "BRIN4": {
+   "index_kb": 144.0,
+   "n": 600,
+   "p50_us": 532.0,
+   "p90_us": 606.0,
+   "ratio": 3.023,
+   "rows_rechecked": 656
+  },
+  "BRIN64": {
+   "index_kb": 24.0,
+   "n": 600,
+   "p50_us": 838.0,
+   "p90_us": 943.0,
+   "ratio": 4.761,
+   "rows_rechecked": 11756
+  },
+  "R": {
+   "n": 600,
+   "p50_us": 176.0,
+   "p90_us": 206.0,
+   "ratio": 1.0
+  }
+ },
+ "instance": {
+  "band": "[cap, 2cap)",
+  "codes": 15067,
+  "corrections": 600,
+  "pages_per_range": [
+   1,
+   4,
+   16,
+   64
+  ],
+  "rows": 2848615
+ }
+}

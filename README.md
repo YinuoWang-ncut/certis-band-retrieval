@@ -383,6 +383,20 @@ Table 2 is one run and the record ships; no number in it is synthesised from the
   another (`exp/out/build_amort.json`). Neither is a source for Table 2, and neither
   is quoted as a paper number.
 
+### The lossy band in a production engine (Sect. 6.2)
+
+`exp/brin_same_instance.py` prices the one published band index: PostgreSQL 16.4
+BRIN, page-level min/max, i.e. band retrieval with false positives. Three tables
+hold identical rows in `(code, units)` order -- `(code)` index (path R),
+`(code, units)` b-tree (exact band), BRIN (lossy band) -- and the script refuses
+to report a BRIN cell whose plan did not read the BRIN index, because with the
+code b-tree present the planner never chooses it.
+
+It needs a local PostgreSQL 16 and two CSVs the reader supplies (claim lines and
+the published caps); neither is redistributed. `reproduce.py --no-data` does not
+call it. The numbers in the paper's sentence come from a 2,848,615-row instance
+with 600 cap corrections.
+
 ## Data
 
 27 files, all from `cms.gov`, fetched 2026-11-03/04: 16 PTP full-table shards

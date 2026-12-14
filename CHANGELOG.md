@@ -1,3 +1,15 @@
+## r17 — the lossy band gets priced, and Table 1's PostgreSQL row gets a record
+
+* `exp/brin_same_instance.py` + `exp/out/brin_same_instance.json`: on one
+  instance, an exact `(code, units)` b-tree band and PostgreSQL 16.4's BRIN at
+  four page granularities. 178 us against 176 for the scope scan; BRIN 1,455 /
+  532 / 417 / 838 us for 1 / 4 / 16 / 64 pages per range, index 528 / 144 / 48 /
+  24 KB. The script asserts that its BRIN cells actually read the BRIN index.
+* Table 1's PostgreSQL row said `btree` and had no record behind it; it now says
+  `btree and BRIN` and both designs are in the record above.
+* Sect. 6.2 states what the measurement says: at these scopes the engine's own
+  per-statement cost, the quantity `Delta p` names, is the term that decides.
+
 ## r16 — the end-to-end record gets an entry; two untraceable timings leave
 
 * `exp/tab2_main.py` + `exp/out/tab2_main.json`: Table 2 is now read from
