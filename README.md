@@ -629,7 +629,7 @@ asserted in `expected.json`.
 *The probe, and the two tuples.* Eq. (8) charges neither path: the criterion is
 stated three times — verification (probe-free), a fixed band that pays the probe,
 and a router that pays it before choosing, where it cancels from the decision. Two
-calibrations are printed in Table 4 and never mixed: recorded scan-first
+calibrations are printed in Table 5 and never mixed: recorded scan-first
 (`F_R` 14.8 us, `F_B` 19.9 us, `c_R` 11.3 ns, `c_B` 25.6 ns) giving kappa 0.441,
 Delta-p 199 rows, and floors 451 (verification) and 717 (with probe); and
 order-controlled over 23 runs (12.2 / 16.5 us, 7.3 / 34.1 ns) giving kappa 0.214,
@@ -656,7 +656,7 @@ now quoted in the text, and one table was added.
 * **LOPO, macro and pooled.** 81.0% at the median process, **82.3% pooled** over the
   13,800 out-of-sample decisions (1 - 2,438/13,800), range 77.8-88.7. `exp/lopo.py`
   now prints both and stores `lopo_agree_pooled` / `lopo_agree_macro` / `n_decisions`.
-* **Build, space and break-even (Table 6).** n = 197 -> 20.6 us; 6,969 -> 281 us;
+* **Build, space and break-even (Table 7).** n = 197 -> 20.6 us; 6,969 -> 281 us;
   44,606 -> 1.9 ms; 412,875 -> 27.5 ms; space 24 B/row throughout
   (`exp/build_amort.py`, `exp/out/build_amort.json`). The saving the count divides
   comes from the *same* run Fig. 2 plots, under one reduction: 3.4 us at 6,969 rows
@@ -696,17 +696,17 @@ the inequality, the algorithm, the table, the figure and the artifact.
 
 * **No threshold outside a tuple.** 959 is gone from the paper. It was the
   per-record median produced by the 14-run normalisation inside `exp/alt600.py`,
-  and it was being read as if it belonged to the 23-run tuple printed in Table 4.
+  and it was being read as if it belonged to the 23-run tuple printed in Table 5.
   The abstract now quotes the tuple's own floors, 594 (verification only) and
-  1,005 (probe charged); Table 4's caption says the printed floors are the
+  1,005 (probe charged); Table 5's caption says the printed floors are the
   tuple's and that per-record fits give 494--816 verification-only.
 * **The census is recounted at the tuple.** `exp/out/tuples.json` gains
   `census_600`: of the 600 corrections, 430 sit at or below 1,005 and 401 at or
   below 594; 170 and 199 are above. The 427/173 pair computed at 959 is retired.
-* **Table 5 is verification-only, and its CERTIS row was recomputed.** The
+* **Table 6 is verification-only, and its CERTIS row was recomputed.** The
   caption said the probe was included while every row was `n0 = dp/kappa`; the
   CERTIS row now reads kappa 0.214, n0 594, dp 127, and k* = -43 =
-  kappa(394-594). The probe-inclusive floor stays in Table 4 and is not used here.
+  kappa(394-594). The probe-inclusive floor stays in Table 5 and is not used here.
 * **The selector uses Eq. (9).** `s4_certis.tex` chose the band "when the band is
   cheaper by Eq. (10)"; both occurrences now cite Eq. (9), the post-probe
   comparison, since the probe is paid either way. Eq. (10) remains the pre-probe
@@ -742,7 +742,7 @@ the inequality, the algorithm, the table, the figure and the artifact.
 
 ### r6 — what the third review changed (cost tuples, one accounting for the build)
 
-* **Two tuples, printed in full (Table 4).** `exp/out/tuples.json` is new and is the
+* **Two tuples, printed in full (Table 5).** `exp/out/tuples.json` is new and is the
   only place the constants are turned into thresholds. Row 1 is the recorded
   scan-first instrument (14.8 / 19.9 us, 11.3 / 25.6 ns): kappa 0.441, Delta-p 199
   rows, floors 451 and 717. Row 2 is the order-controlled fit over 23 runs
@@ -756,7 +756,7 @@ the inequality, the algorithm, the table, the figure and the artifact.
 * **Fig. 2 and the break-even table are one run.** `exp/fig_ratio.py` now emits
   `tR_us`, `tB_us`, `saving_us` per scope and reduces with a single
   `median(tB)/median(tR)`; the ratios are 1.02, 0.91, 0.92, 1.04 and the marks moved
-  to the order-controlled tuple (n0 = 593, n* = 4,097). Table VI is built from those
+  to the order-controlled tuple (n0 = 594, n* = 4,097). Table VI is built from those
   records, so the numbers in §V and Fig. 2 can no longer point opposite ways.
 * **427 is a retrospective classification.** Table II does not run with the
   per-correction veto enabled; the text says so at the point of use, and keeps the
@@ -769,3 +769,47 @@ the inequality, the algorithm, the table, the figure and the artifact.
 * **Page limit.** Body and acknowledgements end on page 12; page 13 carries the
   references only, as PVLDB requires.
 
+### r21-r25 — where three numbers now live, and one rounding
+
+The second and third reviews asked three questions that the paper answers by
+pointing at files. Three bullets so that a reader who opens the tree finds the
+same objects the paper names, in that order.
+
+* **The IVM arm, and why the paper prints 14.4x.** `exp/ivm_h2h/` holds the
+  differential-dataflow arm: `src/main.rs` (0.21.2 on timely 0.28, one worker),
+  `mkdata.py` to regenerate the instance, `ivm_h2h.json` and `raw_run1..3.json`
+  for the recorded runs. It separates what a re-materialisation merges:
+  rebuild 1,486 ms, deliver the delta 137.2 us, certify the delta empty 153.4 us,
+  per-statement floor 9.3 us. `exp/path_r_h2h/path_r_h2h.json` is the Path R
+  measurement on that same instance: 9.5 us warm p50 against 13.7 us for the band,
+  which is the denominator of the 14.4x the paper prints, and `aggregate.py` now
+  reads that file to build the ratios rather than carrying the number: in
+  `ivm_h2h.json`, `ratios.deliver_over_pathR` is 14.44, `certify_over_pathR` 16.15
+  and `rebuild_over_pathR` 156,413. The older corpus-store figures survive beside
+  them as `deliver_over_v8_retired = 7.15` and friends, with a
+  `path_r_denominator` block naming the file the new ones divide by. The paper
+  names the 9.5 us value and this directory at the point of use.
+* **21 and 23 are two replays, not a typo.** The four-scope comparison behind
+  Fig. 1 uses three processes at 21 repetitions each: `exp/out/mp_run1.json`,
+  `mp_run2.json`, `mp_run3.json`, each with `"reps": 21`. Table 5's calibration
+  record is a separate replay of 23 processes, the fits in `exp/out/alt600.json`.
+  Table 2 is neither: it is one archived end-to-end measurement of 600
+  corrections in 60 batches, and its routed row is pre-fix and not re-timed. The
+  paper states the 21/23 distinction where the first of the two counts appears.
+* **n0 is 594, not 593.** The order-controlled tuple gives dp/kappa = 127/0.214 =
+  593.5; the paper prints 594 and the earlier bullet in this file said 593, which
+  was the truncated value. 594 is what Table 5 prints, so this file now says 594.
+  Nothing else moves: the floor's interval over the 23 fits is still 494--816
+  (median 570) verification-only and 786--1,349 (median 982) probe-charged.
+
+### r26 - the paper gained a table, so these numbers moved
+
+* **Tables renumbered.** The revision adds a task-matched arms table at 6.2 (four arms, one
+  task: path R 9.5 us, band 13.7 us, IVM deliver 137.2 us, IVM certify 153.4 us). It is now
+  Table 3, so the calibration record is Table 5, the seven fittings Table 6, and the copy cost
+  Table 7. Every reference to a paper table in this file has been renumbered to match the
+  manuscript of 2026-12-14; `tab:tuples`, `tab:fittings` and `tab:build` are unchanged as labels.
+* **What the new table is for.** It is the same record this file describes under
+  `exp/ivm_h2h` and `exp/path_r_h2h`, priced against one task rather than two denominators:
+  asked which verdicts change the band is 10.0x the cheaper arm, asked only whether any does
+  11.2x.

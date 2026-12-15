@@ -44,13 +44,20 @@
   "deliver_over_retired": 133.3,
   "rebuild_over_deliver": 10830,
   "certify_over_deliver": 1.118,
-  "deliver_over_pathR": 7.15,
-  "certify_over_pathR": 7.99,
-  "floor_over_pathR": 0.48,
-  "hand_scope_over_pathR": 0.0096,
-  "hand_deliver_over_pathR": 0.0013,
-  "hand_certify_over_pathR": 0.0005,
-  "rebuild_over_pathR": 77392,
+  "deliver_over_pathR": 14.44,
+  "certify_over_pathR": 16.15,
+  "floor_over_pathR": 0.979,
+  "hand_scope_over_pathR": 0.0194,
+  "hand_deliver_over_pathR": 0.00263,
+  "hand_certify_over_pathR": 0.000947,
+  "rebuild_over_pathR": 156413,
+  "deliver_over_v8_retired": 7.15,
+  "certify_over_v8_retired": 7.99,
+  "floor_over_v8_retired": 0.48,
+  "hand_scope_over_v8_retired": 0.0096,
+  "hand_deliver_over_v8_retired": 0.0013,
+  "hand_certify_over_v8_retired": 0.0005,
+  "rebuild_over_v8_retired": 77392,
   "certify_over_summary_031us": 495,
   "hand_certify_over_deliver": 0.36
  },
@@ -80,6 +87,12 @@
    "mean": 166.0,
    "p50": 152.3
   }
+ },
+ "path_r_denominator": {
+  "file": "path_r_h2h/path_r_h2h.json",
+  "field": "path_r/warm/p50_us",
+  "value_us": 9.5,
+  "note": "path R on this same instance at the 436-row scope; the four-arm table's 'vs path R' column divides by this. The *_over_v8_retired ratios divide by the 19.2 us corpus-point figure instead."
  },
  "source": "exp/ivm_h2h/src/main.rs (differential-dataflow 0.21.2/timely 0.28, Rust 1.99.1, one worker); exp/ivm_h2h/mkdata.py regenerates the instance from exp/ivm.py's seed"
 }

@@ -111,3 +111,34 @@ unchanged and are what the check reads.
    path that built the corpus store from the raw CMS downloads -- it is not
    needed, because the stores those three scripts build are synthetic and
    self-contained.
+
+## The restricted-IVM remark, stated so it can be falsified
+
+The paper says in two places (Sect. VI-B and the closing line of the IVM
+paragraph in Sect. VIII) that the masked band is bag-semantics IVM's counting
+algorithm restricted to a threshold delta. It is stated as an identity, not
+proved, and this note records what would break it, because a claim nobody can
+falsify is not worth printing:
+
+* **The restriction.** The engine's delta is unconditional: every group whose
+  count moved. The band's delta is `|c_new - c_old| >= delta`. Drop the
+  restriction and the two objects coincide; that is why the equality is
+  "restricted to a threshold delta" and not "equivalent to IVM".
+* **What has to hold.** For every group, the counting algorithm's per-group
+  state is the count itself, so a mask over counts computed on the read side
+  yields the same verdict set as the engine's delta filtered by the same
+  threshold. A band whose state were not the count -- a min/max sketch, a
+  Bloom filter -- would not carry the identity, and neither would a rule whose
+  verdict is not a monotone function of one group's count.
+* **Where the numbers are.** `exp/ivm_h2h/` (engine, 1,486 ms rebuild, 137.2 us
+  deliver, 153.4 us certify, 9.3 us floor) and `exp/path_r_h2h/` (path R 9.5 us,
+  band 13.7 us on the same instance) are the two files the four-arm table is
+  built from; the task-matched ratios, 10.0x and 11.2x, are arithmetic on those
+  four numbers (137.2/13.7 and 153.4/13.7), not new measurements.
+
+**How it would be falsified.** A run in which the band's masked verdict set
+differed from the engine's delta on the same corrections, at the same threshold,
+would falsify it. We have not run that comparison on the engine arm: the
+identity is stated, and the falsification is left open and cheap. It is not
+checked by any row in the table above, and it is not asserted by
+`reproduce.py`.

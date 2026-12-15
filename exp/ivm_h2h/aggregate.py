@@ -11,11 +11,13 @@ deterministic given the three files.
 Inputs   raw_run1.json raw_run2.json raw_run3.json instance.json
 Output   ivm_h2h.json
 
-The ratios at the bottom mix in three figures that are not from this harness --
-the retired DuckDB full recompute (18.282 ms), path R on this same instance
-(19.7 us) and path R at the corpus point (14.9 us).  They are named here rather
-than buried, because a reader should be able to see which side of a ratio is a
-measurement of this run and which is a constant carried over from section V.
+The ratios at the bottom divide by two different path R figures, and the file
+says which is which.  `*_over_pathR` divides by path R **on this same instance**
+(exp/path_r_h2h/path_r_h2h.json, warm p50 9.5 us at the 436-row scope), which
+is the denominator the paper's four-arm table prints.  `*_over_v8_retired`
+keeps the 19.2 us corpus-point figure the file used before that run existed;
+it is history, not a competitor, and the paper divides by neither the DuckDB
+recompute nor the retired value.
 
 The column the paper prints is `vs_duckdb`, and its denominator is the one
 carried-over figure that is itself a measurement on this instance: the DuckDB
@@ -38,6 +40,18 @@ PATH_R_CORPUS_US = 19.2         # path R at the corpus point, Table V, 394 rows
 SUMMARY_PROBE_US = 0.31         # exp/cheap.py, partition summary
 
 
+def instance_path_r_us():
+    """path R on this same instance, warm p50 -- the denominator the paper prints.
+
+    Read from exp/path_r_h2h/path_r_h2h.json rather than copied here: that file
+    is a run, and a constant copied out of a run is the error this file exists to
+    avoid.
+    """
+    p = os.path.join(os.path.dirname(HERE), "path_r_h2h", "path_r_h2h.json")
+    d = json.load(open(p, encoding="utf-8"))
+    return d["path_r"]["warm"]["p50_us"], p
+
+
 def load(i):
     return json.load(open(os.path.join(HERE, "raw_run%d.json" % i), encoding="utf-8"))
 
@@ -50,6 +64,7 @@ def main():
     R = [load(i) for i in RUNS]
     inst = json.load(open(os.path.join(HERE, "instance.json"), encoding="utf-8"))
     S = [r["summary"] for r in R]
+    PATH_R_INSTANCE_US, path_r_file = instance_path_r_us()
 
     # per-run figure -> median across runs
     pick = lambda k: med([s[k] for s in S])
@@ -123,24 +138,49 @@ def main():
             "certify_over_deliver": round(m["dd_certify_p50_us"] /
                                           m["dd_deliver_p50_us"], 3),
             "deliver_over_pathR": round(m["dd_deliver_p50_us"] /
-                                        PATH_R_CORPUS_US, 2),
+                                        PATH_R_INSTANCE_US, 2),
             "certify_over_pathR": round(m["dd_certify_p50_us"] /
-                                        PATH_R_CORPUS_US, 2),
-            "floor_over_pathR": round(m["dd_floor_p50_us"] / PATH_R_CORPUS_US, 2),
+                                        PATH_R_INSTANCE_US, 2),
+            "floor_over_pathR": round(m["dd_floor_p50_us"] / PATH_R_INSTANCE_US, 3),
             "hand_scope_over_pathR": round(m["hand_scope_recompute_ns"] /
-                                           (PATH_R_CORPUS_US * 1e3), 4),
+                                           (PATH_R_INSTANCE_US * 1e3), 4),
             "hand_deliver_over_pathR": round(m["hand_deliver_ns"] /
-                                             (PATH_R_CORPUS_US * 1e3), 4),
+                                             (PATH_R_INSTANCE_US * 1e3), 5),
             "hand_certify_over_pathR": round(m["hand_certify_ns"] /
-                                             (PATH_R_CORPUS_US * 1e3), 4),
+                                             (PATH_R_INSTANCE_US * 1e3), 6),
             "rebuild_over_pathR": round(m["dd_rebuild_ms"] * 1e3 /
-                                        PATH_R_CORPUS_US),
+                                        PATH_R_INSTANCE_US),
+            # the same six against the retired corpus-point 19.2 us, kept so a
+            # reader who remembers the old numbers can reconcile them here
+            "deliver_over_v8_retired": round(m["dd_deliver_p50_us"] /
+                                             PATH_R_CORPUS_US, 2),
+            "certify_over_v8_retired": round(m["dd_certify_p50_us"] /
+                                             PATH_R_CORPUS_US, 2),
+            "floor_over_v8_retired": round(m["dd_floor_p50_us"] /
+                                           PATH_R_CORPUS_US, 2),
+            "hand_scope_over_v8_retired": round(m["hand_scope_recompute_ns"] /
+                                                (PATH_R_CORPUS_US * 1e3), 4),
+            "hand_deliver_over_v8_retired": round(m["hand_deliver_ns"] /
+                                                  (PATH_R_CORPUS_US * 1e3), 4),
+            "hand_certify_over_v8_retired": round(m["hand_certify_ns"] /
+                                                  (PATH_R_CORPUS_US * 1e3), 4),
+            "rebuild_over_v8_retired": round(m["dd_rebuild_ms"] * 1e3 /
+                                             PATH_R_CORPUS_US),
             "certify_over_summary_031us": round(m["dd_certify_p50_us"] /
                                                 SUMMARY_PROBE_US),
             "hand_certify_over_deliver": round(m["hand_certify_ns"] /
                                                m["hand_deliver_ns"], 2),
         },
         "per_k_deliver_us": per_k,
+        # which side is which, in the file rather than in a footnote
+        "path_r_denominator": {
+            "file": os.path.relpath(path_r_file, os.path.dirname(HERE)).replace("\\", "/"),
+            "field": "path_r/warm/p50_us",
+            "value_us": PATH_R_INSTANCE_US,
+            "note": "path R on this same instance at the 436-row scope; the four-arm "
+                    "table's 'vs path R' column divides by this. The *_over_v8_retired "
+                    "ratios divide by the 19.2 us corpus-point figure instead.",
+        },
         "source": "exp/ivm_h2h/src/main.rs (differential-dataflow 0.21.2/"
                   "timely 0.28, Rust 1.99.1, one worker); exp/ivm_h2h/mkdata.py "
                   "regenerates the instance from exp/ivm.py's seed",
