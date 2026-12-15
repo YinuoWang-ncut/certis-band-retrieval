@@ -41,7 +41,7 @@
   "ratio": 952
  },
  "ratios": {
-  "deliver_over_retired": 133.3,
+  "duckdb_full_over_deliver": 133.3,
   "rebuild_over_deliver": 10830,
   "certify_over_deliver": 1.118,
   "deliver_over_pathR": 14.44,

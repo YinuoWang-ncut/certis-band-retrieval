@@ -22,6 +22,11 @@ arguments turn on them:
 * **producer** — every row names the script that prints the number, and every
   script named here is reachable from `reproduce.py`.  That property is
   machine-checked by `tools/audit.py`, not asserted here.
+* **median, not mean** — every timing the paper prints is a p50. Means are
+  recorded in the files and deliberately not printed: the band's warm tail
+  reaches 1.1 ms at n = 450 (`exp/path_r_h2h/path_r_h2h.json`), so its mean is a
+  function of the tail draw rather than of the work, and a mean quoted beside a
+  p50 would read as a second, disagreeing measurement.
 
 Section letters are the r4 draft's.  The workload paragraph is §II-B, the
 boundary arithmetic is §V-D, the reference head-to-head numbers are §V-B and

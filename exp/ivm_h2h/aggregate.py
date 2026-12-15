@@ -131,8 +131,11 @@ def main():
             "ratio": round(DUCKDB_FULL_MS * 1e3 / PATH_R_CORPUS_US),
         },
         "ratios": {
-            "deliver_over_retired": round((DUCKDB_FULL_MS * 1e3) /
-                                          m["dd_deliver_p50_us"], 1),
+            # named for its numerator: the retired DuckDB full recompute divided
+            # by one delivery. "retired" alone was ambiguous beside the
+            # *_over_v8_retired block, which divides by a different constant.
+            "duckdb_full_over_deliver": round((DUCKDB_FULL_MS * 1e3) /
+                                              m["dd_deliver_p50_us"], 1),
             "rebuild_over_deliver": round(m["dd_rebuild_ms"] * 1e3 /
                                           m["dd_deliver_p50_us"]),
             "certify_over_deliver": round(m["dd_certify_p50_us"] /
@@ -201,7 +204,7 @@ def main():
           "rebuild %.0f ms" % (m["dd_deliver_p50_us"], m["dd_certify_p50_us"],
                                m["dd_floor_p50_us"], m["dd_rebuild_ms"]))
     print("deliver/retired %.1fx, rebuild/deliver %.0fx, certify/deliver %.2f"
-          % (out["ratios"]["deliver_over_retired"],
+          % (out["ratios"]["duckdb_full_over_deliver"],
              out["ratios"]["rebuild_over_deliver"],
              out["ratios"]["certify_over_deliver"]))
     print("vs DuckDB %.0f us: rebuild %.1fx, deliver %.4fx, certify %.4fx, "
