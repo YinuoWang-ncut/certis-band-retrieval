@@ -154,6 +154,66 @@ def main():
                   (name, inst["tag"], h["mape_R"], h["mape_B"],
                    100 * ok / tot, h["regret"], tot))
 
+    t = transfer()
+    print("\nTable F -- out-of-instance transfer: tuple fitted on %s, applied to the other three\n"
+          % J["instances"][0]["tag"])
+    print("  predicted band iff k + dp < kappa n; measured band iff tB[k] < tR[n]\n")
+    print("  %-24s %8s %8s %8s %8s %8s %9s" %
+          ("", "tp", "fp", "fn", "tn", "pairs", "agree"))
+    print("  %-24s %8d %8d %8d %8d %8d %8.1f%%" %
+          ("pooled", t["tp"], t["fp"], t["fn"], t["tn"], t["pairs"], t["accuracy_pct"]))
+    for k, v in t["per_layout"].items():
+        print("  %-24s %8s %8s %8s %8s %8s %8.1f%%" % (k, "", "", "", "", "", v))
+    for k, v in t["per_instance"].items():
+        print("  %-24s %8s %8s %8s %8s %8s %8.1f%%" % (k, "", "", "", "", "", v))
+
+
+
+def transfer():
+    """Out-of-instance transfer: the tuple fitted on F, applied to H1--H3.
+
+    An unseen deployment is not only an out-of-grid cell: it is other data,
+    another group size, another selectivity.  The coefficients are the first
+    instance's own (fitted on its in-range grid and stored as `coef`); each of
+    the other three instances is scored whole, every (n, k) pair in its grid.
+    Predicted band iff k + dp < kappa * n; measured band iff tB[k] < tR[n].
+    """
+    F = J["instances"][0]
+    tot = dict(tp=0, fp=0, fn=0, tn=0)
+    per_layout, per_instance = {}, {}
+    for inst in J["instances"][1:]:
+        c = dict(tp=0, fp=0, fn=0, tn=0)
+        for name in ORDER:
+            c0 = F["backends"][name]["coef"]
+            b = inst["backends"][name]
+            tR = {int(k): v for k, v in b["tR"].items()}
+            tB = {int(k): v for k, v in b["tB"].items()}
+            for n in sorted(tR):
+                for k in sorted(tB):
+                    meas = tB[k] < tR[n]
+                    pred = (c0["dp"] + k) < c0["kappa"] * n
+                    key = ("tp" if meas else "fp") if pred else ("fn" if meas else "tn")
+                    c[key] += 1
+                    tot[key] += 1
+        per_instance[inst["tag"]] = round(100 * (c["tp"] + c["tn"]) / sum(c.values()), 1)
+    for name in ORDER:
+        c0 = F["backends"][name]["coef"]
+        c = dict(tp=0, fp=0, fn=0, tn=0)
+        for inst in J["instances"][1:]:
+            b = inst["backends"][name]
+            tR = {int(k): v for k, v in b["tR"].items()}
+            tB = {int(k): v for k, v in b["tB"].items()}
+            for n in sorted(tR):
+                for k in sorted(tB):
+                    meas = tB[k] < tR[n]
+                    pred = (c0["dp"] + k) < c0["kappa"] * n
+                    key = ("tp" if meas else "fp") if pred else ("fn" if meas else "tn")
+                    c[key] += 1
+        per_layout[name] = round(100 * (c["tp"] + c["tn"]) / sum(c.values()), 1)
+    s = sum(tot.values())
+    return dict(pairs=s, tp=tot["tp"], fp=tot["fp"], fn=tot["fn"], tn=tot["tn"],
+                accuracy_pct=round(100 * (tot["tp"] + tot["tn"]) / s, 1),
+                per_layout=per_layout, per_instance=per_instance)
 
 
 def write_summary():
@@ -174,8 +234,9 @@ def write_summary():
             dp=round(c["dp"], 2),
             kstar=round(c["kappa"] * (N_CORPUS - c["n0"]), 1),
             kstar_min=round(min(ks)), kstar_max=round(max(ks)))
+    out["transfer"] = transfer()
     fp = os.path.join(HERE, "n0_holdout_summary.json")
-    with open(fp, "w") as f:
+    with open(fp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1, sort_keys=True)
         f.write("\n")
     print("\nwrote", os.path.basename(fp))

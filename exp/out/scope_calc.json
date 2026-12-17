@@ -1,0 +1,15 @@
+{
+ "band_pays": true,
+ "budget": 642.0,
+ "cb_ns": 34.1,
+ "criterion": "k + dp < kappa * n",
+ "dp": 127.0,
+ "k": 200,
+ "kappa": 0.214,
+ "n": 3000,
+ "n0": 593.5,
+ "n0_probe": 1004.6,
+ "probe_us": 3.0,
+ "record": "order-controlled",
+ "slack": 315.0
+}

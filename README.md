@@ -1,4 +1,4 @@
-# Artifact: *When Does Band Retrieval Pay? Scope, Density, and a Measured Floor for Retroactive Rule Evaluation*
+# Artifact: *When Does Band Retrieval Pay? A Scope-Aware Benchmark for Retroactive Rule Evaluation* [Experiment, Analysis & Benchmark]
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
@@ -55,6 +55,22 @@ If you already have the tables, skip the download and point at them:
 CERTIS_DATA=/path/to/dir/with/raw/and/mue python reproduce.py
 ```
 
+## Price your own deployment
+
+The criterion is one inequality, `k + dp < kappa * n`, and it is also a script:
+
+```bash
+python exp/scope_calculator.py --n 401 --k 97            # replay's median scope -> scope recompute
+python exp/scope_calculator.py --n 44606 --k 8163        # the 44,606-row scope    -> band
+python exp/scope_calculator.py --n 2000 --k 300 --kappa 0.214 --dp 127 --json
+```
+
+It prints the arm the counts select, the slack against `kappa * n`, and the two
+floors `n0 = dp / kappa` and `n0+Q = (dp + Q/c_B) / kappa`. The default tuple
+is the order-controlled record of Table 5 (`kappa` 0.214, `dp` 127, `c_B`
+34.1 ns, `Q` 3.0 us); `--record recorded` uses the scan-first record, and
+`--kappa / --dp` take a deployment's own fit. Counts in, arm and floor out.
+
 ## What each step costs, and what you should see
 
 Wall-clock is measured on the reference box the paper's §V describes — 6 cores
@@ -64,7 +80,7 @@ thing in the table that is not pinned.
 
 | step | command | needs | reference box | you should see |
 |---|---|---|---|---|
-| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 67 scripts, every one accounted for` |
+| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 71 scripts, every one accounted for` |
 | theorem witnesses | `python tests/test_theorems.py` | nothing (stdlib) | 0.1 s | `11 / 11 passed` |
 | five stages on the shipped corpus | `python exp/synth_e2e.py` | numpy | 0.7 s | `OK: every flip reproduced, none invented` |
 | every corpus-free number | `python reproduce.py --no-data` | numpy, duckdb, matplotlib, pyarrow | 94 s | `all assertions hold`, exit 0 |
@@ -813,3 +829,23 @@ same objects the paper names, in that order.
   `exp/ivm_h2h` and `exp/path_r_h2h`, priced against one task rather than two denominators:
   asked which verdicts change the band is 10.0x the cheaper arm, asked only whether any does
   11.2x.
+
+### r30 - the criterion as a calculator, and where it predicts an unseen deployment
+
+* **Out-of-instance transfer** (`exp/n0_holdout/analyze.py`, Table F).
+  `n0_holdout.json` was always a four-instance record: F fit, H1 replicate,
+  H2 L2 group, H3 large group. The tuple fitted on F's in-range grid and
+  applied whole to the other three picks the right arm on 89.2% of 2,940
+  (n, k) cells across the six bare layouts (77.8% java c2 - 98.8% java int;
+  per instance 89.6 / 87.3 / 90.2), wrongly admitting the band 195 times and
+  refusing it 122. It is now printed and pinned in `expected.json`
+  (`transfer` in `n0_holdout_summary.json`). No new timing was taken.
+* **`exp/scope_calculator.py`** (entry, called by `reproduce.py`). The
+  decision rule as a CLI: n and k in, the selected arm, the slack and the two
+  floors out; `--record order-controlled|recorded` or `--kappa/--dp/--cb-ns`
+  for a deployment's own tuple. Its worked cell (3000, 200) is pinned in
+  `expected.json` as `exp/out/scope_calc.json`.
+* **README title and ledger count.** The heading still carried the pre-r4
+  title ("Scope, Density, and a Measured Floor for..."); it now reads
+  "A Scope-Aware Benchmark for Retroactive Rule Evaluation
+  [Experiment, Analysis & Benchmark]". `audit.py` now counts 71 scripts.

@@ -47,6 +47,7 @@ unchanged and are what the check reads.
 | IV-D | the second accounting, `kappa = 0.0696` (read 0.762 before the predicate fix; the paper prints neither) | `exp/cost_model.py` | `exp/cost_model.json` | record |
 | V-E | `Delta p` and the decision line solved for `a_d` | `exp/n0_impl/dline.py` | `exp/n0_impl/dline.json` | assert |
 | V-E, Tab. VI | the six bare layouts: `kappa` and `k*` per layout | `exp/n0_holdout/analyze.py` | `exp/n0_holdout/n0_holdout_summary.json` | assert |
+| V-E, S9 | the criterion as a calculator: (n, k) in, arm and floor out; the worked cell (3000, 200) is a band win, slack 315 | `exp/scope_calculator.py` | `exp/out/scope_calc.json` | assert |
 | V-E | six probe rows in the units of (6) | `exp/n0_robust/probe_rows.py` | `exp/n0_robust/probe_rows.json` | assert |
 | V-E | `kappa` against \|D\|: one run per size, 0.034 / 0.0333 / 0.0270 | `exp/n0_impl/scale.py` | `exp/n0_impl/scale.json` | record |
 | V-E | `kappa` over 50 fresh processes per cell: medians 0.0337, 0.0311, 0.0276; `c_R` 0.258/0.258/0.266; `c_B` 7.62/8.34/9.48 | `exp/n0_impl/scale_reps.py` | `exp/n0_impl/scale_reps.json` | record |

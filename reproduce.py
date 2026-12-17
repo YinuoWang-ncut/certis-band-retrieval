@@ -173,6 +173,13 @@ def main():
     ok &= run("policy600", [PY, os.path.join("exp", "policy600.py")], ROOT)
     ok &= run("tab2_main", [PY, os.path.join("exp", "tab2_main.py")], ROOT)
 
+    # The criterion as a calculator (Sect. V-E, one sentence in the Conclusion):
+    # your counts in, the arm and the floor out.  Deterministic, so its one
+    # worked cell is asserted below like any other count.
+    ok &= run("scope_calculator", [PY, os.path.join("exp", "scope_calculator.py"),
+                                   "--n", "3000", "--k", "200",
+                                   "--out", os.path.join("exp", "out", "scope_calc.json")], ROOT)
+
     # The build triple goes first among the timing blocks, before grid80 and
     # store_size have allocated their stores.  On a box that has just walked
     # several gigabytes the two compactions converge -- `compress` is

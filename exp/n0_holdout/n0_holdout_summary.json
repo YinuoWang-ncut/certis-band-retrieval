@@ -53,5 +53,26 @@
  "fitted_instance": "F fit",
  "k_corpus": 99,
  "k_corpus_paper": 182,
- "n_corpus": 394
+ "n_corpus": 394,
+ "transfer": {
+  "accuracy_pct": 89.2,
+  "fn": 122,
+  "fp": 195,
+  "pairs": 2940,
+  "per_instance": {
+   "H1 replicate": 89.6,
+   "H2 L2 group": 87.3,
+   "H3 large group": 90.2
+  },
+  "per_layout": {
+   "java c1": 85.1,
+   "java c2": 77.8,
+   "java int": 98.8,
+   "numpy": 91.0,
+   "pyloop": 94.7,
+   "sqlite": 88.0
+  },
+  "tn": 1384,
+  "tp": 1239
+ }
 }

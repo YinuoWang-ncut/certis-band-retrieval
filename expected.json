@@ -167,7 +167,28 @@
    "fitted_instance": "F fit",
    "k_corpus": 99,
    "k_corpus_paper": 182,
-   "n_corpus": 394
+   "n_corpus": 394,
+   "transfer": {
+    "accuracy_pct": 89.2,
+    "fn": 122,
+    "fp": 195,
+    "pairs": 2940,
+    "per_instance": {
+     "H1 replicate": 89.6,
+     "H2 L2 group": 87.3,
+     "H3 large group": 90.2
+    },
+    "per_layout": {
+     "java c1": 85.1,
+     "java c2": 77.8,
+     "java int": 98.8,
+     "numpy": 91.0,
+     "pyloop": 94.7,
+     "sqlite": 88.0
+    },
+    "tn": 1384,
+    "tp": 1239
+   }
   },
   "exp/n0_impl/dline.json": {
    "rows": [
@@ -319,6 +340,19 @@
    },
    "reps": 11,
    "tie": 0.2
+  },
+  "exp/out/scope_calc.json": {
+   "band_pays": true,
+   "budget": 642.0,
+   "cb_ns": 34.1,
+   "dp": 127.0,
+   "k": 200,
+   "kappa": 0.214,
+   "n": 3000,
+   "n0": 593.5,
+   "n0_probe": 1004.6,
+   "record": "order-controlled",
+   "slack": 315.0
   },
   "exp/out/scope_vs_D.json": {
    "dens": 0.183,

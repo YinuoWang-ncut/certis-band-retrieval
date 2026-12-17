@@ -50,6 +50,16 @@ ROWS = {
         (E, "the rank probe re-expressed in the units of eq. (6)"),
     "exp/n0_impl/dline.py":
         (E, "solves eq. (6) for the decision term on the V-E table"),
+    "exp/scope_calculator.py":
+        (E, "the criterion as a calculator: counts in, the arm and the floor out"),
+    "exp/policy600.py":
+        (E, "the three routing policies over the 600 corrections, composed from recorded arms; asserted"),
+    "exp/tab2_main.py":
+        (E, "Table 2 end-to-end: reads exp/prototype/w12 record, asserts 7260/28.7/23.6/27.0, archive 42,116 and printed 42,111"),
+    "exp/tab2_rerun.py":
+        (P, "re-measures the Table 2 cell on the reader's machine (counts host-free, timings not); writes exp/out/tab2_rerun.json"),
+    "exp/brin_same_instance.py":
+        (P, "the BRIN arm of Sect. 6.2; needs a local PostgreSQL 16 and the reader's own claim CSV"),
     "exp/synth_e2e.py":
         (E, "five stages on data/synth; every flip checked, no CMS tables"),
     "exp/scope_vs_D.py":
