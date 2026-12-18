@@ -874,3 +874,29 @@ same objects the paper names, in that order.
 * **Table 7 (copy cost) is now two sentences** in Sect. 6.5: the four (T_R, T_B)
   pairs are printed in the text and the table is gone, so the table list is
   six entries (`tools/preflight.py` patched).
+
+### r33 - the third host, and three wordings
+
+* **The third host** (`exp/third_host.py`, `exp/out/vm_rot_0..6.json`,
+  `exp/out/third_host.json`). Seven processes of `exp/veto_duel_rot.py --batches
+  60 --rep K` were run on a two-vCPU Linux cloud guest (AMD EPYC 9Y24, 4 GB,
+  Python 3.12.11, numpy 1.26.4). Refitted per process with the reference fits'
+  own `exp/alt600.two_lines`: kappa 0.226 (0.215-0.236), dp 120.9, floor 519
+  (484-589) verification only and 1,031 (974-1,050) with the 3.0 us probe. Both
+  floors lie inside the reference host's own 23 alternating fits (494-816;
+  786-1,349); kappa rises from 0.214 to 0.226. Printed as one sentence in the
+  Internal paragraph of Sect. 7; the paper claims only that the stream is
+  replayed and refitted, nothing about bit-identical records.
+* **What is and is not identical.** The 600 scopes (n) are identical to the
+  recorded run in 600/600 corrections in all seven processes; the candidate
+  count (k) is identical in 331/600 (median 98 here against 97), so the two
+  floors classify the same number of corrections above and below them (170
+  above 1,005, 401 below 594 / 430 below 1,005). `exp/third_host.py` checks
+  this and stores it under `stream` in `exp/out/third_host.json`.
+* **Three wordings** (Sect. 6.4, no new numbers): the four per-instance fits
+  are printed as the scores they are (89.2, 88.9, 95.0, 90.0%, worst 88.9);
+  the selectivity sentence says the cutoff is chosen on the fitting instance's
+  grid and what it pays (5.2%); the IVM paragraph opens by naming the two arms
+  it conflates (DuckDB re-computes the aggregate; an engine that maintains the
+  view is the separate arm). The midpoint rule now says the intervals are
+  `taken as a box`.

@@ -63,6 +63,7 @@ exp/synpuf_gate.py	provenance	the DE-SynPUF feasibility gate; it killed that bra
 exp/synth_e2e.py	entry	five stages on data/synth; every flip checked, no CMS tables
 exp/tab2_main.py	entry	Table 2 end-to-end: reads exp/prototype/w12 record, asserts 7260/28.7/23.6/27.0, archive 42,116 and printed 42,111
 exp/tab2_rerun.py	provenance	re-measures the Table 2 cell on the reader's machine (counts host-free, timings not); writes exp/out/tab2_rerun.json
+exp/third_host.py	provenance	the third host (two-vCPU Linux cloud guest); run there, records stored, refit here
 exp/units_bound.py	entry	line-level band ceiling against the day count; every certificate recomputed
 exp/utilization.py	corpus	the CY2024 aggregate behind the emptiness certificate; corpus
 exp/veto_duel_rot.py	provenance	the duel with arm order rotated inside each correction; 9 runs
