@@ -900,3 +900,25 @@ same objects the paper names, in that order.
   it conflates (DuckDB re-computes the aggregate; an engine that maintains the
   view is the separate arm). The midpoint rule now says the intervals are
   `taken as a box`.
+
+### r34 - what each count can decide, and the box against the ellipse
+
+* **Prop. 6.1 has three clauses.** With kappa < 1: (i) n alone can only veto --
+  the refusal n < dp/kappa is free, and an admission at k = n pays
+  c_B [(1-kappa) n + dp]; (ii) with n and an upper bound K >= k, the admission
+  K + dp < kappa n is free of regret, and it is the only one that is;
+  (iii) with (n, k), the rule of eq. (9) is optimal and a wrong call on a cell
+  pays c_B |k + dp - kappa n|. The proof reads the gap at k = n as
+  (1-kappa) n + dp > 0 and notes that it increases in k.
+* **The midpoint rule no longer says the intervals are "taken as a box".**
+  For a convex region E of (kappa, dp) symmetric about its centre, the centre
+  line is minimax with worst-case excess c_B h_E(g), the support function at
+  g = (-n, 1): the box of marginal ranges and the ellipse are its two cases.
+  One fit reads both numbers, and they move together: rho(kappa, dp) = 0.59
+  over the 23 order-controlled runs and 0.99 over the seven fresh processes of
+  Sect. 6. The ellipse is 0.64 of the box at n = 1,200, and past n = 8,883
+  (1,841 for the seven) the box's guarantee fails.
+* **`exp/ellipse.py`** (provenance) prints all of those from two stored refits,
+  `exp/out/alt600.json` (`fits.alt`) and `exp/kappa_runs.json`, and writes
+  `exp/out/ellipse.json`. No timing, no new measurement: the script is
+  arithmetic on pairs the paper already prints.

@@ -75,3 +75,4 @@ tools/manifest_src.py	helper	the editable source of manifest.tsv; edit ROWS here
 tools/push.py	helper	upload helper for the release archive; not part of reproduction
 tools/push_api.py	helper	the same upload over HTTP; not part of reproduction
 tools/set_url.py	helper	fills the artifact URL into README, CITATION and .zenodo.json
+exp/ellipse.py	provenance	the box of marginal ranges against the 95% ellipse: the two (kappa, dp) records, no timing
