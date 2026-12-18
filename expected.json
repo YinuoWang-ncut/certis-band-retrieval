@@ -172,6 +172,14 @@
     "accuracy_pct": 89.2,
     "fn": 122,
     "fp": 195,
+    "in_grid": {
+     "accuracy_pct": 91.0,
+     "n": 1320
+    },
+    "out_grid": {
+     "accuracy_pct": 87.8,
+     "n": 1620
+    },
     "pairs": 2940,
     "per_instance": {
      "H1 replicate": 89.6,

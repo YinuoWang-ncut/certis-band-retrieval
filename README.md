@@ -839,7 +839,9 @@ same objects the paper names, in that order.
   (n, k) cells across the six bare layouts (77.8% java c2 - 98.8% java int;
   per instance 89.6 / 87.3 / 90.2), wrongly admitting the band 195 times and
   refusing it 122. It is now printed and pinned in `expected.json`
-  (`transfer` in `n0_holdout_summary.json`). No new timing was taken.
+  (`transfer` in `n0_holdout_summary.json`). Split by F's fitted grid, the
+  1,320 cells inside score 91.0% and the 1,620 outside 87.8% (`in_grid`,
+  `out_grid`). No new timing was taken.
 * **`exp/scope_calculator.py`** (entry, called by `reproduce.py`). The
   decision rule as a CLI: n and k in, the selected arm, the slack and the two
   floors out; `--record order-controlled|recorded` or `--kappa/--dp/--cb-ns`

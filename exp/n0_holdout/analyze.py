@@ -166,6 +166,9 @@ def main():
         print("  %-24s %8s %8s %8s %8s %8s %8.1f%%" % (k, "", "", "", "", "", v))
     for k, v in t["per_instance"].items():
         print("  %-24s %8s %8s %8s %8s %8s %8.1f%%" % (k, "", "", "", "", "", v))
+    for k in ("in_grid", "out_grid"):
+        v = t[k]
+        print("  %-24s %8s %8s %8s %8s %8d %8.1f%%" % (k, "", "", "", "", v["n"], v["accuracy_pct"]))
 
 
 
@@ -210,10 +213,31 @@ def transfer():
                     key = ("tp" if meas else "fp") if pred else ("fn" if meas else "tn")
                     c[key] += 1
         per_layout[name] = round(100 * (c["tp"] + c["tn"]) / sum(c.values()), 1)
+    # Split the same cells by whether (n, k) lies inside F's fitted grid: the
+    # three instances are unseen either way, but only the inside cells are
+    # interpolation in the counts.
+    fit_n, fit_k = set(J["fit_ns"]), set(J["fit_ks"])
+    grid = {"in": [0, 0], "out": [0, 0]}
+    for inst in J["instances"][1:]:
+        for name in ORDER:
+            c0 = F["backends"][name]["coef"]
+            b = inst["backends"][name]
+            tR = {int(k): v for k, v in b["tR"].items()}
+            tB = {int(k): v for k, v in b["tB"].items()}
+            for n in sorted(tR):
+                for k in sorted(tB):
+                    hit = (tB[k] < tR[n]) == ((c0["dp"] + k) < c0["kappa"] * n)
+                    g = grid["in"] if (n in fit_n and k in fit_k) else grid["out"]
+                    g[0] += hit
+                    g[1] += 1
     s = sum(tot.values())
     return dict(pairs=s, tp=tot["tp"], fp=tot["fp"], fn=tot["fn"], tn=tot["tn"],
                 accuracy_pct=round(100 * (tot["tp"] + tot["tn"]) / s, 1),
-                per_layout=per_layout, per_instance=per_instance)
+                per_layout=per_layout, per_instance=per_instance,
+                in_grid={"n": grid["in"][1],
+                         "accuracy_pct": round(100 * grid["in"][0] / grid["in"][1], 1)},
+                out_grid={"n": grid["out"][1],
+                          "accuracy_pct": round(100 * grid["out"][0] / grid["out"][1], 1)})
 
 
 def write_summary():
