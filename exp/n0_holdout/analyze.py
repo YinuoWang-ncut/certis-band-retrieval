@@ -170,6 +170,92 @@ def main():
         v = t[k]
         print("  %-24s %8s %8s %8s %8s %8d %8.1f%%" % (k, "", "", "", "", v["n"], v["accuracy_pct"]))
 
+    print("\nTable G -- symmetric four-fold, the price of a misrouted cell, and a selectivity cutoff\n")
+    print("  %-26s %8s %8s %8s %10s %10s" %
+          ("rule (fit supplied by)", "pairs", "agree", "regret", "excess ms", "recompute"))
+    for k, v in four_fold().items():
+        print("  %-26s %8d %7.1f%% %7.2f%% %10.1f %10.1f" %
+              (k, v["pairs"], v["accuracy_pct"], v["regret_pct"], v["excess_ms"], v["recompute_ms"]))
+    F = J["instances"][0]
+    cs = []
+    for hold in J["instances"][1:]:
+        cs += all_cells(F, hold)
+    r = score(cs, lambda c: c["pred"])
+    print("  %-26s %8d %7.1f%% %7.2f%% %10.1f %10.1f" %
+          ("F -> H1..H3, criterion", r["pairs"], r["accuracy_pct"], r["regret_pct"],
+           r["excess_ms"], r["recompute_ms"]))
+    sel = selectivity()
+    print("  %-26s %8d %7.1f%% %7.2f%% %10.1f %10.1f  (s=%.2f on %d fit cells)" %
+          ("same cells, k/n < s", sel["pairs"], sel["accuracy_pct"], sel["regret_pct"],
+           sel["excess_ms"], sel["recompute_ms"], sel["s"], sel["fit_cells"]))
+
+
+
+def all_cells(fit_inst, hold_inst):
+    """Every (n, k) cell of hold_inst, scored by the tuple fitted on fit_inst."""
+    out = []
+    for name in ORDER:
+        c0 = fit_inst["backends"][name]["coef"]
+        b = hold_inst["backends"][name]
+        tR = {int(k): v for k, v in b["tR"].items()}
+        tB = {int(k): v for k, v in b["tB"].items()}
+        for n in sorted(tR):
+            for k in sorted(tB):
+                out.append(dict(lay=name, n=n, k=k, tR=tR[n], tB=tB[k],
+                                meas=tB[k] < tR[n],
+                                pred=(c0["dp"] + k) < c0["kappa"] * n))
+    return out
+
+
+def score(cs, rule):
+    """Agreement with the stopwatch and what the wrong cells pay (Prop. 6.1)."""
+    ok = sum(1 for c in cs if c["meas"] == rule(c))
+    ex = sum(abs(c["tB"] - c["tR"]) for c in cs if c["meas"] != rule(c))
+    den = sum(c["tR"] for c in cs)
+    return dict(pairs=len(cs), accuracy_pct=round(100.0 * ok / len(cs), 1),
+                regret_pct=round(100.0 * ex / den, 2),
+                excess_ms=round(ex / 1e6, 1), recompute_ms=round(den / 1e6, 1))
+
+
+def four_fold():
+    """Each instance in turn supplies the fit; the other three are scored whole."""
+    out = {}
+    for i, fit in enumerate(J["instances"]):
+        cs = []
+        for j, hold in enumerate(J["instances"]):
+            if j != i:
+                cs += all_cells(fit, hold)
+        out[fit["tag"]] = score(cs, lambda c: c["pred"])
+    return out
+
+
+def selectivity():
+    """One-parameter baseline: band iff k/n < s, s chosen on F's own fit grid.
+
+    The criterion is a line in (n, k) with two fitted numbers; this asks how
+    much of its agreement a single ratio threshold would carry on the same
+    held-out cells.
+    """
+    F = J["instances"][0]
+    fn, fk = set(J["fit_ns"]), set(J["fit_ks"])
+    fitc = [c for c in all_cells(F, F) if c["n"] in fn and c["k"] in fk]
+    order = sorted(fitc, key=lambda c: c["k"] / c["n"])
+    N = len(order)
+    tw = sum(1 for c in order if c["meas"])
+    wp, best = 0, (0.0, 0.0)
+    for m in range(N + 1):
+        if m > 0 and order[m - 1]["meas"]:
+            wp += 1
+        a = (wp + (N - tw) - (m - wp)) / N
+        if a > best[0]:
+            best = (a, order[m - 1]["k"] / order[m - 1]["n"] if m > 0 else 0.0)
+    s = best[1]
+    cs = []
+    for hold in J["instances"][1:]:
+        cs += all_cells(F, hold)
+    out = dict(s=round(s, 4), fit_cells=N)
+    out.update(score(cs, lambda c: c["k"] / c["n"] < s))
+    return out
 
 
 def transfer():
@@ -259,6 +345,12 @@ def write_summary():
             kstar=round(c["kappa"] * (N_CORPUS - c["n0"]), 1),
             kstar_min=round(min(ks)), kstar_max=round(max(ks)))
     out["transfer"] = transfer()
+    out["four_fold"] = four_fold()
+    _cs = []
+    for _h in J["instances"][1:]:
+        _cs += all_cells(inst, _h)
+    out["heldout_regret"] = score(_cs, lambda c: c["pred"])
+    out["selectivity"] = selectivity()
     fp = os.path.join(HERE, "n0_holdout_summary.json")
     with open(fp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1, sort_keys=True)

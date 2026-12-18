@@ -851,3 +851,26 @@ same objects the paper names, in that order.
   title ("Scope, Density, and a Measured Floor for..."); it now reads
   "A Scope-Aware Benchmark for Retroactive Rule Evaluation
   [Experiment, Analysis & Benchmark]". `audit.py` now counts 71 scripts.
+
+### r32 - the line read as an optimum, and what a wrong cell pays
+
+* **Proposition 6.1** (Sect. 6.4, `\label{prop:line}`). Under the two-term model the
+  rule `k + dp < kappa n` attains `min{T_R, T_B}` at every (n, k), and a rule that
+  disagrees with it on a cell pays exactly `c_B |k + dp - kappa n|` there; the proof
+  is the substitution `T_B - T_R = c_B (k + dp - kappa n)` of eq. (9). The note after
+  it: with only intervals for `kappa` and `dp` known, the midpoint line is the
+  minimax rule, worst-case excess `c_B[(kappa_hi - kappa_lo) n + dp_hi - dp_lo]/2`.
+  No measurement, no new code.
+* **The price of the wrong cells** (`exp/n0_holdout/analyze.py`, Table G). On the
+  2,940 held-out cells the 317 the tuple misroutes pay 22.8 ms of 617.0 ms of scope
+  recompute, 3.70%. Pinned as `heldout_regret` in `n0_holdout_summary.json`.
+* **Symmetric four-fold** (same table). Each instance in turn supplies the fit and
+  the other three are scored whole: F 89.2%, H1 88.9%, H2 95.0% (3,240 cells),
+  H3 90.0% -- worst 88.9%, regret 3.70 / 3.52 / 3.94 / 1.17%. Pinned as `four_fold`.
+* **A single selectivity cutoff** (same table). `k/n < s`, with `s = 0.25` chosen
+  best on F's own 480-cell fit grid, scores 88.0% on the same 2,940 cells and pays
+  5.21% (32.1 ms): the criterion's two fitted numbers are what carries the transfer.
+  Pinned as `selectivity`.
+* **Table 7 (copy cost) is now two sentences** in Sect. 6.5: the four (T_R, T_B)
+  pairs are printed in the text and the table is gone, so the table list is
+  six entries (`tools/preflight.py` patched).

@@ -165,9 +165,55 @@
     }
    },
    "fitted_instance": "F fit",
+   "four_fold": {
+    "F fit": {
+     "accuracy_pct": 89.2,
+     "excess_ms": 22.8,
+     "pairs": 2940,
+     "recompute_ms": 617.0,
+     "regret_pct": 3.7
+    },
+    "H1 replicate": {
+     "accuracy_pct": 88.9,
+     "excess_ms": 20.7,
+     "pairs": 2940,
+     "recompute_ms": 586.6,
+     "regret_pct": 3.52
+    },
+    "H2 L2 group": {
+     "accuracy_pct": 95.0,
+     "excess_ms": 32.0,
+     "pairs": 3240,
+     "recompute_ms": 813.0,
+     "regret_pct": 3.94
+    },
+    "H3 large group": {
+     "accuracy_pct": 90.0,
+     "excess_ms": 7.4,
+     "pairs": 2940,
+     "recompute_ms": 629.2,
+     "regret_pct": 1.17
+    }
+   },
+   "heldout_regret": {
+    "accuracy_pct": 89.2,
+    "excess_ms": 22.8,
+    "pairs": 2940,
+    "recompute_ms": 617.0,
+    "regret_pct": 3.7
+   },
    "k_corpus": 99,
    "k_corpus_paper": 182,
    "n_corpus": 394,
+   "selectivity": {
+    "accuracy_pct": 88.0,
+    "excess_ms": 32.1,
+    "fit_cells": 480,
+    "pairs": 2940,
+    "recompute_ms": 617.0,
+    "regret_pct": 5.21,
+    "s": 0.25
+   },
    "transfer": {
     "accuracy_pct": 89.2,
     "fn": 122,
