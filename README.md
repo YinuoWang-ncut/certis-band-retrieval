@@ -922,3 +922,26 @@ same objects the paper names, in that order.
   `exp/out/alt600.json` (`fits.alt`) and `exp/kappa_runs.json`, and writes
   `exp/out/ellipse.json`. No timing, no new measurement: the script is
   arithmetic on pairs the paper already prints.
+
+### r35 - the decision map, drawn where no fit has seen
+
+* **Fig. 1 is new, and it is now the first thing on page 2.** Six panels, one per
+  bare layout of Table 6, 3 x 2 across one column: x is log10 n, y is k, and a
+  dot is coloured by the arm the stopwatch measured faster (blue band, orange
+  scope recompute) on the 2,940 held-out (n, k) cells of Sect. 6.4 -- 490 per
+  layout, the three unseen instances of `exp/n0_holdout/n0_holdout.json`
+  offset by 0.05 decades so their grids do not overprint. The dashed line is
+  dp + k = kappa n with the tuple fitted on instance 0; the grey band is
+  n < n0 where dp is positive (numpy and sqlite only). Counts: 2,623 right
+  (89.2%), 317 wrong, regret 22.8 of 617.0 ms (3.7%); per layout 77.8-98.8%.
+  The old figures move up: the ratio figure is Fig. 2 and the grid figure Fig. 3.
+* **`exp/fig_decision.py`** (provenance) reads only `exp/n0_holdout/n0_holdout.json`,
+  draws the panels, writes `exp/out/decision_map.json` and
+  `exp/out/figs/fig_decision.{pdf,png}` (copied to the manuscript when
+  CERTIS_PAPER is set). No timing is done here; nothing in it is invoked by
+  `reproduce.py`.
+* **Text hardening.** The body no longer names intermediate files (a dozen
+  `.py` / `.json` paths came out of Sects. 2-6; `reproduce.py` and
+  `exp/scope_calculator.py` stay). Several paragraphs were tightened by a few
+  words so the new figure does not push the acknowledgements off p12: the
+  paper is still 12 pages of body and p13 is references only.
