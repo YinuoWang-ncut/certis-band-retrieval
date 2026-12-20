@@ -945,3 +945,46 @@ same objects the paper names, in that order.
   `exp/scope_calculator.py` stay). Several paragraphs were tightened by a few
   words so the new figure does not push the acknowledgements off p12: the
   paper is still 12 pages of body and p13 is references only.
+
+### r36 - the three-step recipe, and six sentence-level fixes
+
+* **The recipe the paper now points to (Section 9: "the README gives the
+  three-step recipe").** Three steps from your own machine to an arm:
+
+  1. **Fit the tuple where you run.** Time both paths at two or more scope
+     sizes and fit T_R = F_R + (a_sigma + a_d) n and T_B = F_B + (a_p + a_d) k
+     from one record and one accounting. Then kappa = c_R / c_B with
+     c_R = a_sigma + a_d and c_B = a_p + a_d, and dp = (F_B - F_R) / c_B; the
+     floors follow: n0 = dp / kappa (verification only) and
+     n0+Q = (dp + Q / c_B) / kappa once a probe of Q is charged. Do not borrow a
+     tuple from another machine or another record: the six bare layouts of
+     Table 6 move kappa over 57x (0.030 to 1.723).
+  2. **If you have a region instead of a point, take the centre line.** For a
+     convex region E of (kappa, dp) symmetric about its centre, the centre line
+     is minimax, with worst-case excess c_B h_E(g), the support function at
+     g = (-n, 1); the box of marginal ranges and the 95% ellipse are its two
+     cases. The box is the wrong shape: one fit reads both numbers and they move
+     together (rho = 0.59 over the 23 order-controlled runs, 0.99 over the seven
+     fresh processes), the ellipse is 0.64 of the box at n = 1,200, and past
+     n = 8,883 the box's guarantee fails. Prop. 6.1: with n alone the only free
+     call is the veto n < dp / kappa; with n and an upper bound K >= k, admit
+     iff K + dp < kappa n; with (n, k), take the band iff k + dp < kappa n.
+  3. **Ask the calculator.** `python exp/scope_calculator.py --n N --k K
+     --kappa KAPPA --dp DP` returns the arm, the slack and the floors (drop
+     --kappa / --dp to use the paper's order-controlled tuple). Both n and k are
+     counts a catalog already holds; nothing is timed.
+
+  Every number in step 2 is the paper's (Sect. 6.4); nothing in the recipe is a
+  constant of this machine.
+* **Six sentence-level fixes from the round-10 review (m1-m6).** "three limits"
+  no longer appears twice in Sect. 7; the repeated "kappa a ratio of two
+  times..." clause is gone from Sect. 1.3 (the definition now stands once, in
+  1.2); the abstract drops four of its numbers (median 570, 786-1,349, 27,
+  2,940) and is 216 words; the Fig. 1 caption reads "Pooled right on 89.2%";
+  Sect. 7 says "Sect. 6.4 adds transfer to unseen instances on that instrument"
+  (the "it" with no antecedent is gone); the Table 4 caption defines new / gone
+  ("codes entering and leaving the MUE file in that release") and opens with
+  "Family A (MUE) as published; PTP deltas are in the text."
+* **Page budget after the fixes.** Still 13 pages. The body (conclusion and
+  acknowledgements) ends on p12; the reference list now begins in the last
+  lines of p12 and runs onto p13, which carries nothing but references.
