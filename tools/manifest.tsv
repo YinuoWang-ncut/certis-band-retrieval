@@ -18,8 +18,11 @@ exp/cost_model.py	provenance	one accounting for both paths; superseded in the pa
 exp/cross_machine.py	provenance	the second box; needs a second machine, so stored not re-run
 exp/degree.py	corpus	degree of the real edit set; needs data/mue and data/cms
 exp/delta.py	corpus	the published delta and the four things it does not determine
+exp/e2e_breakeven.py	entry	end-to-end break-even: R / fixed B / probe-first / veto-first and four stage clocks on 28 cells, one value edit rekeyed on both layouts
 exp/e2e_repro.py	provenance	whether the end-to-end pipeline is runnable today; a one-off probe
+exp/ellipse.py	provenance	the box of marginal ranges against the 95% ellipse: the two (kappa, dp) records, no timing
 exp/empty_cases.py	corpus	one line per certified-empty move; the slack a reader can recount
+exp/fig_decision.py	provenance	the decision map (Fig. 1): 2,940 held-out (n, k) cells, measured winner against k + dp < kappa n, counts only
 exp/fig_grid.py	provenance	the two panels of Fig. 1, from the stored records
 exp/fig_ratio.py	entry	Fig. 2: the ratio against scope, with paired bootstrap intervals
 exp/fit_kappa_runs.py	provenance	turns the seven duel runs into the recorded kappa interval
@@ -69,11 +72,11 @@ exp/utilization.py	corpus	the CY2024 aggregate behind the emptiness certificate;
 exp/veto_duel_rot.py	provenance	the duel with arm order rotated inside each correction; 9 runs
 exp/zero_output.py	entry	empty band against a nonempty fully masked band, one store
 tests/test_cap_endpoint.py	entry	cap endpoints: units at C and C+1, both paths, plus the theta=C counterfactual
+tests/test_cross_batch.py	entry	cross-batch support state: X1a/X1b two batches in a row, X2 in-batch cancel, X3 endpoints, X4 effective range
 tests/test_theorems.py	entry	eleven theorem witnesses; run first, and a failure stops the run
+tools/acceptance_map.py	helper	regenerates docs/acceptance-map.md: paper item -> input (sha256) -> command -> output
 tools/audit.py	helper	this ledger: three-way consistency, exits non-zero on a regression
 tools/manifest_src.py	helper	the editable source of manifest.tsv; edit ROWS here and re-run it
 tools/push.py	helper	upload helper for the release archive; not part of reproduction
 tools/push_api.py	helper	the same upload over HTTP; not part of reproduction
 tools/set_url.py	helper	fills the artifact URL into README, CITATION and .zenodo.json
-exp/ellipse.py	provenance	the box of marginal ranges against the 95% ellipse: the two (kappa, dp) records, no timing
-exp/fig_decision.py	provenance	the decision map (Fig. 1): 2,940 held-out (n, k) cells, measured winner against k + dp < kappa n, counts only

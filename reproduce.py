@@ -133,6 +133,13 @@ def main():
     print("=" * 72)
     ok &= run("test_theorems", [PY, os.path.join("tests", "test_theorems.py")], ROOT)
     ok &= run("cap_endpoint", [PY, os.path.join("tests", "test_cap_endpoint.py")], ROOT)
+    # Two batches in a row: batch 1 moves a support count without moving the
+    # verdict, batch 2 removes the last support and must flip.  A store that
+    # writes back only its Boolean verdict passes every single-batch test and
+    # misses those flips; X1b is that counterfactual.  X2-X4 add the in-batch
+    # cancel, the cap endpoints on this axis, and the rule version's effective
+    # range.  Five witnesses, no timing, no corpus.
+    ok &= run("cross_batch", [PY, os.path.join("tests", "test_cross_batch.py")], ROOT)
     ok &= run("boundary", [PY, os.path.join("exp", "boundary.py")], ROOT)
 
     print("\n" + "=" * 72)
@@ -309,6 +316,19 @@ def main():
     ok &= run("zero_output", [PY, os.path.join("exp", "zero_output.py")], ROOT)
     # Build, space and the count at which the copy repays itself.
     ok &= run("build_amort", [PY, os.path.join("exp", "build_amort.py")], ROOT)
+
+    # Sect. V-F, end to end and at break-even: four arms (scope recompute R,
+    # fixed band B with the probe inside the clock, probe-first and veto-first
+    # routing) and four stage clocks (probe, verification+emit for each path,
+    # support write-back) on 28 cells -- the four published scopes x
+    # empty / masked / flip / mixed x two band densities, one store of
+    # 3,253,957 rows -- plus one value edit priced on both layouts.  The
+    # paper's record is three processes of 60 repetitions
+    # (exp/out/e2e_breakeven.json); this smoke run is one process of 4, it
+    # re-times, and --out keeps it in _repro_e2e*.json.
+    ok &= run("e2e_breakeven", [PY, os.path.join("exp", "e2e_breakeven.py"), "all",
+                                "--processes", "1", "--reps", "4", "--stage-reps", "3",
+                                "--out", os.path.join("exp", "out", "_repro_e2e.json")], ROOT)
 
     # ----------------------------------------------------------------------
     path = os.path.join(ROOT, "expected.json")

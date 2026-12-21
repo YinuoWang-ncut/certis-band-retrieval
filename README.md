@@ -49,6 +49,12 @@ claim in `docs/claim-to-code.md`, and no script the manuscript names is missing,
 withdrawn or unreachable. It exits non-zero on the first disagreement. Under a
 second for the pair; CI runs both on Python 3.10, 3.12 and 3.13.
 
+`docs/acceptance-map.md` is the one-page sheet for a reader who wants to check
+the paper against the tree before running anything: for each main table and
+figure, the inputs it reads with their SHA-256, the command, the output file,
+and whether the check asserts or records. Regenerate it with
+`python tools/acceptance_map.py`.
+
 If you already have the tables, skip the download and point at them:
 
 ```bash
@@ -80,7 +86,7 @@ thing in the table that is not pinned.
 
 | step | command | needs | reference box | you should see |
 |---|---|---|---|---|
-| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 71 scripts, every one accounted for` |
+| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 77 scripts, every one accounted for` |
 | theorem witnesses | `python tests/test_theorems.py` | nothing (stdlib) | 0.1 s | `11 / 11 passed` |
 | five stages on the shipped corpus | `python exp/synth_e2e.py` | numpy | 0.7 s | `OK: every flip reproduced, none invented` |
 | every corpus-free number | `python reproduce.py --no-data` | numpy, duckdb, matplotlib, pyarrow | 94 s | `all assertions hold`, exit 0 |
@@ -988,3 +994,46 @@ same objects the paper names, in that order.
 * **Page budget after the fixes.** Still 13 pages. The body (conclusion and
   acknowledgements) ends on p12; the reference list now begins in the last
   lines of p12 and runs onto p13, which carries nothing but references.
+
+### r39 - the end-to-end break-even (Table 7), cross-batch state, and the acceptance map
+
+* **`exp/e2e_breakeven.py`** (entry, record). One harness, one clock, the whole
+  obligation: probe, verify, mask, emit, support write-back. 28 cells = the four
+  published scopes (401 / 6,969 / 44,606 / 412,875 rows) x empty / masked /
+  flip / mixed x two band densities (0.042, 0.401), one store of 3,253,957 rows
+  built in-process (seed 31337), resident sorted index. Four arms: R (scope
+  recompute, unprobed), fixed B (probe inside its clock), probe-first and
+  veto-first routing. Before timing, every cell asserts that all four arms emit
+  the same net delta (retractions included) and leave the same support array as
+  full recomputation. `python exp/e2e_breakeven.py all --processes 3 --reps 60
+  --stage-reps 40` on the second host (two vCPUs, 3 GB, Python 3.12.11,
+  numpy 1.26.4) produced the shipped `exp/out/e2e_breakeven.json` (aggregate)
+  and `exp/out/e2e_breakeven_p{1,2,3}.json` (one per process; order seeds 1-3,
+  arm order reshuffled inside every repetition, state restored from a snapshot
+  outside the clock, reference probe 1,855-2,050 us, drift 0.95-1.09, zero
+  contaminated cells). `exp/out/_vm_full_log.txt` is that run's console log; the
+  per-process file names in its header are the temporary outputs that were then
+  aggregated into the three `_p*.json` records.
+* **What Table 7 says.** Empty band 2.7-2.9 us at every scope (R: 4.2, 5.6,
+  10.3, 63.4). At 401 rows B loses every non-empty cell (T_B/T_R 1.12-1.23).
+  At 6,969 rows 0.93-0.95 sparse against 1.17-1.27 dense; at 44,606 0.70-0.89
+  against 1.05-1.26; at 412,875 B wins all six non-empty cells, 0.51-0.60
+  sparse and 0.80-0.92 dense. Re-keying one value edit: 4.0 us on path R
+  against 18.1 ms on the flat sorted array; one code's index 9.7 ms for
+  412,875 rows; the store index 1.42 s and 104.1 MB (32 B per row). The
+  order-controlled tuple (kappa 0.214, dp 127) refuses the three dense 412,875
+  cells and the offline oracle bounds the router's regret at 9-26%.
+* **`tests/test_cross_batch.py`** (assert, 5 witnesses). X1a support 2->1
+  leaves the verdict and the second batch flips; X1b without the write-back the
+  flips are missed; X2 10->20->10 inside one batch nets to nothing while the
+  two steps do not; X3 unit == new cap does not flip, new+1 and the old cap do,
+  old+1 does not; X4 a claim dated before the new version's effective date is
+  not re-judged. Pinned in `expected.json` as `exp/out/cross_batch.json`
+  (passed 5, total 5) and re-run by `reproduce.py --no-data`.
+* **`docs/acceptance-map.md`** (`tools/acceptance_map.py`, regenerate after any
+  re-run): table-by-table and figure-by-figure, the inputs with SHA-256, the
+  command, the output, and whether the check asserts or records.
+* **Paper changes.** Sect. VI-F (Table 7) is new; the band-over-scope figure
+  (fig_ratio) is removed from the body, so the density grid is Fig. 2. The
+  routed row of Table 2 stays the archived selector. Body ends on p12; p13 is
+  references only.

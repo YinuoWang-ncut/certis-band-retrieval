@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""One sheet for a third-party acceptance check.
+
+The review asked for what a `reproduce.py` cannot give by itself: for each main
+table and figure of the paper, the input it reads (with the SHA-256 of the file
+as it sits in this tree), the command that produces it, and the output file.
+That is this document.  It is generated, not typed, so the checksums cannot
+drift from the files they name: regenerate after any re-run with
+
+    python tools/acceptance_map.py
+
+Grades are the paper's own (Sect. II-A): *measured on the task*, *measured off
+the task* (bare layout / bare kernel), *ledger*, or *corpus* (needs a file that
+is downloaded and checked, not redistributed).
+
+A file listed as an input but produced by this tree (e.g. a stored record) is
+the version that the paper's numbers were read from; where a script re-times
+rather than reads, the row says so.
+"""
+import hashlib
+import io
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+OUT = os.path.join(ROOT, "docs", "acceptance-map.md")
+
+# --------------------------------------------------------------------------
+# (item, grade, inputs, commands, outputs, check, note)
+# inputs / outputs: repo-relative paths  OR  "external: <what and where>"
+ROWS = [
+    ("Table 1 - the system ledger (Sect. II-C)",
+     "ledger: no cell is a prediction",
+     ["exp/ivm_h2h/ivm_h2h.json", "exp/path_r_h2h/path_r_h2h.json",
+      "exp/out/sql_same_instance.json", "exp/out/brin_same_instance.json",
+      "exp/out/masked_pipeline.json"],
+     ["python exp/sql_same_instance.py", "python exp/brin_same_instance.py"],
+     ["exp/out/sql_same_instance.json", "exp/out/brin_same_instance.json"],
+     "record (records printed, not asserted)",
+     "The ledger names systems and instances.  The measured rows behind it live in the five records listed; PostgreSQL and DuckDB rows need those engines."),
+
+    ("Table 2 - end to end, the 600-correction replay (Sect. VI-A)",
+     "measured on the task; the routed row is that archive's selector, not eq. (9)",
+     ["exp/prototype/w12/w12_results.json", "exp/out/tab2_rerun.json",
+      "exp/out/tab2_main.json"],
+     ["python exp/tab2_main.py",
+      "python exp/e2e_repro.py      # re-runs the shipped tree: 42,111 flips, this host's clock"],
+     ["exp/out/tab2_main.json", "exp/out/tab2_rerun.json"],
+     "assert: exp/out/tab2_main.json, exp/out/tab2_rerun.json",
+     "p50 columns (23.6 / 28.7 / 27.0 / 7,260 us) are the archive's, box 1, 996,298 lines; the flip count printed is the re-run's (42,111; the archive recorded 42,116)."),
+
+    ("Table 3 - one instance, four arms (Sect. VI-B)",
+     "measured on the task",
+     ["exp/ivm_h2h/raw_run1.json", "exp/ivm_h2h/raw_run2.json",
+      "exp/ivm_h2h/raw_run3.json", "exp/ivm_h2h/ivm_h2h.json",
+      "exp/path_r_h2h/path_r_h2h.json"],
+     ["cd exp/ivm_h2h && cargo run --release   # 150 corrections x 3 runs, differential dataflow, one worker",
+      "python exp/ivm_h2h/aggregate.py",
+      "cd exp/path_r_h2h && python path_r_h2h.py   # the Rust harness, same instance"],
+     ["exp/ivm_h2h/ivm_h2h.json", "exp/path_r_h2h/path_r_h2h.json"],
+     "record (needs a Rust toolchain for the re-run; the stored records are shipped)",
+     "Path R 9.5 us, band 13.7 us, IVM 137.2 us (deliver) and 153.4 us (certify) on the 436-row scope."),
+
+    ("Table 4 - real correction streams, two families (Sect. VI-C)",
+     "corpus: 27 CMS releases, not redistributed (CPT content)",
+     ["external: the 27 files listed in data/manifest.json, each with url, bytes and sha256 (CMS.gov; ~250 MB)",
+      "data/manifest.json",
+      "exp/degree.json", "exp/delta.json", "exp/cheap.json",
+      "exp/regime_bc.json", "exp/realband.json"],
+     ["python data/fetch.py         # downloads and verifies every sha256 in data/manifest.json",
+      "python exp/degree.py", "python exp/delta.py", "python exp/cheap.py",
+      "python exp/regime_bc.py", "python exp/realband.py"],
+     ["exp/degree.json", "exp/delta.json", "exp/cheap.json", "exp/regime_bc.json", "exp/realband.json"],
+     "assert for degree / delta / cheap / regime_bc; daggers (corpus) for realband",
+     "`data/manifest.json` is the version pin: file, url, bytes, sha256 of each release. Literature counts on the fetched files re-derive under `python reproduce.py`."),
+
+    ("Table 5 - the two calibration tuples (Sect. VI-G)",
+     "measured on the task; two protocols, never mixed",
+     ["exp/out/alt600.json", "exp/out/tuples.json", "exp/kappa_runs.json"],
+     ["python exp/alt600.py        # reduces the 30 stored per-process run records; re-times nothing",
+      "python exp/fit_kappa_runs.py"],
+     ["exp/out/alt600.json", "exp/out/tuples.json", "exp/kappa_runs.json"],
+     "assert: exp/out/alt600.json, exp/out/tuples.json",
+     "Recorded scan-first: 14.8 / 19.9 us, 11.3 / 25.6 ns -> kappa 0.441, dp 199. Order-controlled: 12.17 / 16.52 us, 7.31 / 34.11 ns -> kappa 0.214, dp 127."),
+
+    ("Table 6 - six bare layouts and CERTIS (Sect. VI-C)",
+     "measured off the task: bare layouts, verification only",
+     ["exp/n0_holdout/n0_holdout.json", "exp/n0_holdout/n0_holdout_summary.json",
+      "exp/out/tuples.json"],
+     ["python exp/n0_holdout/analyze.py     # reduces the stored run; no timing",
+      "python exp/n0_holdout/n0_holdout.py  # re-times all six layouts, needs a JDK, ~90 s"],
+     ["exp/n0_holdout/n0_holdout_summary.json"],
+     "assert: exp/n0_holdout/n0_holdout_summary.json",
+     "kappa spans 0.030 to 1.723 across the six layouts; the CERTIS row is Table 5's order-controlled tuple (0.214)."),
+
+    ("Fig. 1 - the decision map on held-out instances (Sect. I)",
+     "measured off the task; counts only, no timing",
+     ["exp/n0_holdout/n0_holdout.json", "exp/out/decision_map.json",
+      "exp/out/figs/fig_decision.pdf"],
+     ["python exp/fig_decision.py"],
+     ["exp/out/decision_map.json", "exp/out/figs/fig_decision.pdf", "exp/out/figs/fig_decision.png"],
+     "derived: counts of tB(k) < tR(n) against k + dp < kappa n in the stored run",
+     "2,940 (n, k) cells; 2,623 right (89.2%), 317 wrong; the wrong cells add 22.8 ms, 3.7% of the summed scope-recompute time (617.0 ms)."),
+
+    ("Fig. 2 - the density grid and the store-size confound (Sect. VI-G)",
+     "measured on the task, left; the confound, right",
+     ["exp/out/same_store.json", "exp/out/store_size.json",
+      "exp/out/figs/fig_grid.pdf"],
+     ["python exp/same_store.py --reps 11     # 70 cells in one store of 6,356,470 rows",
+      "python exp/store_size.py                 # one cell, store 0.4M -> 6.6M lines",
+      "python exp/fig_grid.py"],
+     ["exp/out/same_store.json", "exp/out/store_size.json", "exp/out/figs/fig_grid.pdf"],
+     "record (re-times)",
+     "The band stops paying at density 0.02 / 0.14 / 0.09 for n = 2e4 / 1.5e5 / 4.1e5 rows, inside one store."),
+
+    ("Sect. VI-E - the empty-band certificate on published aggregates",
+     "corpus: CY2024 physician-and-other-practitioners utilisation release, ~10 GB, not redistributed",
+     ["external: CMS CY2024 PUF utilisation aggregate (9.78e6 rows), the release pinned as r9 in the paper",
+      "exp/utilization.json", "exp/empty_cases.csv", "exp/out/units_bound.json"],
+     ["python exp/utilization.py    # needs the 10 GB release pointed at by the environment",
+      "python exp/empty_cases.py",
+      "python exp/units_bound.py    # corpus-free: reads the stored realband.json aggregates"],
+     ["exp/utilization.json", "exp/empty_cases.csv", "exp/out/units_bound.json"],
+     "record (utilization), assert (units_bound)",
+     "13 of 98 upward moves certified empty on every observed group (codes 21085, G0465, 0562T); 10 of 426 ceiling tests pass, 416 inconclusive, 0 refused."),
+
+    ("Sect. VI-F (r39) - end-to-end break-even (new)",
+     "measured on the task; re-times; one seeded store, nothing external",
+     ["exp/e2e_breakeven.py", "exp/masked_pipeline.py", "certis.py",
+      "exp/out/e2e_breakeven.json", "exp/out/e2e_breakeven_p1.json",
+      "exp/out/e2e_breakeven_p2.json", "exp/out/e2e_breakeven_p3.json"],
+     ["python exp/e2e_breakeven.py all --processes 3 --reps 60 --stage-reps 40",
+      "python tests/test_cross_batch.py"],
+     ["exp/out/e2e_breakeven.json", "exp/out/cross_batch.json"],
+     "record (timings); assert (exp/out/cross_batch.json: passed 5, total 5)",
+     "28 cells = 4 scopes x empty / masked / flip / mixed x sparse / dense, in one store of 3,253,957 rows built in-process (seed 31337); 4 arms + 4 stage clocks; one value edit rekeyed on both layouts; one-code index build. Bytes per cell, the ratio and its paired-bootstrap CI, the oracle regret, and closure (T_R vs R_ve + MAINT, T_B vs Q + B_ve + MAINT) are in the JSON."),
+]
+
+
+def sig(rel):
+    """SHA-256 and size of a shipped file, or None when it is not in the tree."""
+    p = os.path.join(ROOT, rel)
+    if not os.path.isfile(p):
+        return None
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest(), os.path.getsize(p)
+
+
+def cell(rel):
+    if rel.startswith("external:"):
+        return rel
+    s = sig(rel)
+    if s is None:
+        return "MISSING  %s" % rel
+    return "`%s`  sha256 `%s`  %s B" % (rel, s[0], format(s[1], ","))
+
+
+def main():
+    lines = []
+    lines.append("# Acceptance map: paper item -> input -> command -> output")
+    lines.append("")
+    lines.append("Generated by `python tools/acceptance_map.py` from this tree; regenerate after any")
+    lines.append("re-run.  Every checksum is the SHA-256 of the file as it sits in the release, so a")
+    lines.append("reader can compare it with `sha256sum` without running anything.  Grades follow the")
+    lines.append("paper's Sect. II-A (measured on the task / off the task / ledger / corpus).")
+    lines.append("")
+    lines.append("The whole tree in one command: `make verify` (= `python tools/audit.py` +")
+    lines.append("`python reproduce.py --no-data`).  A file that is listed as an input and produced by")
+    lines.append("this tree is the stored version the paper's numbers were read from.")
+    lines.append("")
+    missing = 0
+    for item, grade, ins, cmds, outs, check, note in ROWS:
+        lines.append("## " + item)
+        lines.append("")
+        lines.append("**Grade.** " + grade)
+        lines.append("")
+        lines.append("**Input**")
+        lines.append("")
+        for x in ins:
+            lines.append("- " + cell(x))
+            if x.startswith("external:") or sig(x) is None:
+                missing += int(not x.startswith("external:"))
+        lines.append("")
+        lines.append("**Command**")
+        lines.append("")
+        lines.append("```")
+        for c in cmds:
+            lines.append(c)
+        lines.append("```")
+        lines.append("")
+        lines.append("**Output**")
+        lines.append("")
+        for x in outs:
+            lines.append("- " + cell(x))
+            missing += int(sig(x) is None)
+        lines.append("")
+        lines.append("**Check.** " + check)
+        lines.append("")
+        lines.append(note)
+        lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("Files named above and not present in this tree: %d." % missing)
+    lines.append("")
+    with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines))
+    print("wrote %s: %d items, %d missing files" %
+          (os.path.relpath(OUT, ROOT).replace(os.sep, "/"), len(ROWS), missing))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

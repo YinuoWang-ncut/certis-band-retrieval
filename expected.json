@@ -306,6 +306,10 @@
    "instrument": "bare kernel on the pipeline's store; no mask, no probe",
    "store_lines": 1393941
   },
+  "exp/out/cross_batch.json": {
+   "passed": 5,
+   "total": 5
+  },
   "exp/out/grid80.json": {
    "cells": 80,
    "delta_complete": true,

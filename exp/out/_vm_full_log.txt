@@ -1,0 +1,181 @@
+
+### process 1/3: /opt/python3.12/bin/python3 /home/user/Doubao/chats/38458946957859842/pvl_work/exp/e2e_breakeven.py run --out exp/out/_w3_p1.json --reps 60 --stage-reps 40 --order-seed 1 --seed 31337
+store 3253957 rows (6.5 MB of units), 28 cells, index 1.42s 104.1 MB, buf 3.8 MB, build 2.1s, ref 1870 us
+s401/empty             n    401 k      0 fl      0 | R      4.3 B      2.7 PF      7.0 VF      4.6 | B/R  0.623 | Q   2.3 Rve     4.3 Bve     0.3 mt    0.1 | scan
+s401/masked/sparse     n    401 k     17 fl      0 | R     12.1 B     14.7 PF     15.0 VF     12.4 | B/R  1.219 | Q   2.5 Rve     8.0 Bve     8.0 mt    4.3 | scan
+s401/masked/dense      n    401 k    161 fl      0 | R     13.7 B     16.2 PF     16.7 VF     14.1 | B/R  1.184 | Q   2.5 Rve     9.0 Bve     8.7 mt    5.1 | scan
+s401/flip/sparse       n    401 k     17 fl     12 | R     18.1 B     20.6 PF     20.9 VF     18.4 | B/R  1.134 | Q   2.5 Rve    13.9 Bve    13.8 mt    4.4 | scan
+s401/flip/dense        n    401 k    161 fl    123 | R     20.7 B     23.2 PF     23.7 VF     21.1 | B/R  1.121 | Q   2.5 Rve    15.7 Bve    15.5 mt    5.3 | scan
+s401/mixed/sparse      n    401 k     17 fl      5 | R     17.9 B     20.5 PF     20.9 VF     18.3 | B/R  1.146 | Q   2.6 Rve    13.9 Bve    13.7 mt    4.4 | scan
+s401/mixed/dense       n    401 k    161 fl     63 | R     20.3 B     22.6 PF     23.3 VF     20.7 | B/R  1.116 | Q   2.6 Rve    15.3 Bve    15.1 mt    5.3 | scan
+q1/empty               n   6969 k      0 fl      0 | R      5.7 B      2.7 PF      3.0 VF      3.1 | B/R  0.473 | Q   2.4 Rve     5.6 Bve     0.3 mt    0.1 | band
+q1/masked/sparse       n   6969 k    293 fl      0 | R     18.9 B     17.5 PF     18.0 VF     18.1 | B/R  0.926 | Q   2.5 Rve    13.2 Bve     9.5 mt    6.0 | band
+q1/masked/dense        n   6969 k   2795 fl      0 | R     49.2 B     56.9 PF     55.1 VF     54.0 | B/R  1.156 | Q   4.1 Rve    32.3 Bve    32.1 mt   22.0 | scan
+q1/flip/sparse         n   6969 k    293 fl    244 | R     27.7 B     26.3 PF     26.8 VF     26.6 | B/R  0.951 | Q   2.6 Rve    21.3 Bve    17.7 mt    6.1 | band
+q1/flip/dense          n   6969 k   2795 fl   2274 | R     77.0 B     94.8 PF     84.1 VF     83.2 | B/R  1.230 | Q   4.1 Rve    61.2 Bve    67.1 mt   22.5 | scan
+q1/mixed/sparse        n   6969 k    293 fl    117 | R     27.2 B     24.8 PF     25.3 VF     25.4 | B/R  0.914 | Q   2.6 Rve    21.1 Bve    16.3 mt    6.2 | band
+q1/mixed/dense         n   6969 k   2795 fl   1146 | R     68.7 B     85.7 PF     74.5 VF     73.9 | B/R  1.248 | Q   3.8 Rve    52.7 Bve    56.3 mt   22.4 | scan
+med/empty              n  44606 k      0 fl      0 | R     10.5 B      2.7 PF      3.0 VF      3.1 | B/R  0.256 | Q   2.4 Rve    10.3 Bve     0.3 mt    0.1 | band
+med/masked/sparse      n  44606 k   1873 fl      0 | R     51.3 B     37.6 PF     39.6 VF     38.9 | B/R  0.732 | Q   3.4 Rve    34.8 Bve    21.8 mt   15.9 | band
+med/masked/dense       n  44606 k  17887 fl      0 | R    266.2 B    330.8 PF    270.7 VF    269.3 | B/R  1.243 | Q   5.3 Rve   142.9 Bve   176.8 mt  138.8 | scan
+med/flip/sparse        n  44606 k   1873 fl   1531 | R     74.3 B     67.0 PF     69.9 VF     68.8 | B/R  0.902 | Q   3.7 Rve    55.8 Bve    50.0 mt   16.7 | band
+med/flip/dense         n  44606 k  17887 fl  14658 | R    456.4 B    509.7 PF    466.8 VF    467.5 | B/R  1.117 | Q   6.1 Rve   307.3 Bve   341.3 mt  145.6 | scan
+med/mixed/sparse       n  44606 k   1873 fl    763 | R     66.0 B     59.2 PF     59.7 VF     60.5 | B/R  0.897 | Q   3.6 Rve    48.5 Bve    42.5 mt   16.3 | band
+med/mixed/dense        n  44606 k  17887 fl   7297 | R    437.2 B    452.9 PF    446.1 VF    438.7 | B/R  1.036 | Q   5.9 Rve   289.1 Bve   254.0 mt  149.3 | scan
+q3/empty               n 412875 k      0 fl      0 | R     63.5 B      2.8 PF      3.1 VF      3.2 | B/R  0.044 | Q   3.2 Rve    63.8 Bve     0.4 mt    0.2 | band
+q3/masked/sparse       n 412875 k  17341 fl      0 | R    590.7 B    304.4 PF    300.7 VF    303.7 | B/R  0.515 | Q   5.2 Rve   433.9 Bve   172.3 mt  140.8 | band
+q3/masked/dense        n 412875 k 165563 fl      0 | R   2386.7 B   1900.5 PF   2396.0 VF   2391.9 | B/R  0.796 | Q   7.6 Rve  1463.3 Bve   874.3 mt  934.9 | scan
+q3/flip/sparse         n 412875 k  17341 fl  14234 | R    773.3 B    452.9 PF    457.6 VF    458.7 | B/R  0.586 | Q   5.9 Rve   611.6 Bve   329.6 mt  141.8 | band
+q3/flip/dense          n 412875 k 165563 fl 135551 | R   3346.4 B   2876.3 PF   3369.2 VF   3361.7 | B/R  0.860 | Q  13.6 Rve  2449.7 Bve  1931.1 mt  949.2 | scan
+q3/mixed/sparse        n 412875 k  17341 fl   7061 | R    751.6 B    390.8 PF    391.5 VF    389.3 | B/R  0.520 | Q   5.9 Rve   593.3 Bve   252.6 mt  145.0 | band
+q3/mixed/dense         n 412875 k 165563 fl  67932 | R   3227.3 B   2976.1 PF   3240.8 VF   3233.8 | B/R  0.922 | Q  11.6 Rve  2308.5 Bve  1667.0 mt 1090.2 | scan
+rekey: R side 3.98 us, B side 17935.0 us per value edit (ok True)
+wrote exp/out/_w3_p1.json
+
+### process 2/3: /opt/python3.12/bin/python3 /home/user/Doubao/chats/38458946957859842/pvl_work/exp/e2e_breakeven.py run --out exp/out/_w3_p2.json --reps 60 --stage-reps 40 --order-seed 2 --seed 31337
+store 3253957 rows (6.5 MB of units), 28 cells, index 1.39s 104.1 MB, buf 3.8 MB, build 2.1s, ref 1855 us
+s401/empty             n    401 k      0 fl      0 | R      4.2 B      2.7 PF      6.9 VF      4.6 | B/R  0.641 | Q   2.4 Rve     4.3 Bve     0.3 mt    0.2 | scan
+s401/masked/sparse     n    401 k     17 fl      0 | R     12.1 B     14.7 PF     15.0 VF     12.4 | B/R  1.215 | Q   2.6 Rve     8.0 Bve     7.9 mt    4.4 | scan
+s401/masked/dense      n    401 k    161 fl      0 | R     13.8 B     16.3 PF     16.7 VF     14.2 | B/R  1.183 | Q   2.6 Rve     8.8 Bve     8.7 mt    5.3 | scan
+s401/flip/sparse       n    401 k     17 fl     12 | R     18.0 B     20.8 PF     21.0 VF     18.4 | B/R  1.153 | Q   2.6 Rve    14.1 Bve    14.0 mt    4.5 | scan
+s401/flip/dense        n    401 k    161 fl    123 | R     20.7 B     23.1 PF     23.7 VF     21.1 | B/R  1.120 | Q   2.6 Rve    15.7 Bve    15.4 mt    5.3 | scan
+s401/mixed/sparse      n    401 k     17 fl      5 | R     18.0 B     20.7 PF     21.0 VF     18.4 | B/R  1.152 | Q   2.6 Rve    14.0 Bve    13.9 mt    4.5 | scan
+s401/mixed/dense       n    401 k    161 fl     63 | R     20.5 B     22.9 PF     23.4 VF     20.9 | B/R  1.118 | Q   2.7 Rve    15.4 Bve    15.3 mt    5.4 | scan
+q1/empty               n   6969 k      0 fl      0 | R      5.6 B      2.7 PF      3.1 VF      3.2 | B/R  0.481 | Q   2.4 Rve     5.6 Bve     0.3 mt    0.1 | band
+q1/masked/sparse       n   6969 k    293 fl      0 | R     18.8 B     17.5 PF     17.9 VF     18.0 | B/R  0.932 | Q   2.6 Rve    13.1 Bve     9.5 mt    6.0 | band
+q1/masked/dense        n   6969 k   2795 fl      0 | R     48.4 B     57.4 PF     52.3 VF     52.2 | B/R  1.187 | Q   3.5 Rve    29.2 Bve    30.8 mt   20.7 | scan
+q1/flip/sparse         n   6969 k    293 fl    244 | R     26.7 B     25.3 PF     26.0 VF     26.0 | B/R  0.947 | Q   2.6 Rve    20.8 Bve    17.2 mt    6.1 | band
+q1/flip/dense          n   6969 k   2795 fl   2274 | R     72.6 B     93.1 PF     77.0 VF     77.5 | B/R  1.281 | Q   3.7 Rve    53.8 Bve    66.6 mt   21.3 | scan
+q1/mixed/sparse        n   6969 k    293 fl    117 | R     26.1 B     24.6 PF     24.9 VF     25.1 | B/R  0.944 | Q   2.7 Rve    20.1 Bve    16.4 mt    6.2 | band
+q1/mixed/dense         n   6969 k   2795 fl   1146 | R     65.6 B     82.8 PF     69.4 VF     69.0 | B/R  1.263 | Q   3.6 Rve    47.7 Bve    55.6 mt   21.6 | scan
+med/empty              n  44606 k      0 fl      0 | R     10.3 B      2.7 PF      3.1 VF      3.1 | B/R  0.264 | Q   2.5 Rve    10.3 Bve     0.3 mt    0.2 | band
+med/masked/sparse      n  44606 k   1873 fl      0 | R     54.5 B     37.2 PF     37.7 VF     38.5 | B/R  0.683 | Q   3.3 Rve    34.6 Bve    22.1 mt   15.7 | band
+med/masked/dense       n  44606 k  17887 fl      0 | R    242.5 B    309.2 PF    247.0 VF    250.5 | B/R  1.275 | Q   5.1 Rve   136.7 Bve   179.1 mt  134.7 | scan
+med/flip/sparse        n  44606 k   1873 fl   1531 | R     76.1 B     67.4 PF     68.3 VF     69.4 | B/R  0.886 | Q   3.5 Rve    54.5 Bve    50.4 mt   16.4 | band
+med/flip/dense         n  44606 k  17887 fl  14658 | R    430.0 B    474.4 PF    442.1 VF    439.8 | B/R  1.103 | Q   6.1 Rve   301.0 Bve   330.9 mt  147.3 | scan
+med/mixed/sparse       n  44606 k   1873 fl    763 | R     72.6 B     59.5 PF     60.6 VF     60.5 | B/R  0.820 | Q   3.6 Rve    51.9 Bve    41.7 mt   16.8 | band
+med/mixed/dense        n  44606 k  17887 fl   7297 | R    421.5 B    451.5 PF    433.1 VF    429.9 | B/R  1.071 | Q   6.4 Rve   289.1 Bve   266.8 mt  149.2 | scan
+q3/empty               n 412875 k      0 fl      0 | R     62.0 B      2.9 PF      3.2 VF      3.3 | B/R  0.047 | Q   3.3 Rve    62.2 Bve     0.4 mt    0.2 | band
+q3/masked/sparse       n 412875 k  17341 fl      0 | R    585.9 B    299.5 PF    297.8 VF    302.5 | B/R  0.511 | Q   4.9 Rve   437.3 Bve   172.3 mt  142.2 | band
+q3/masked/dense        n 412875 k 165563 fl      0 | R   2386.0 B   1929.1 PF   2396.2 VF   2389.6 | B/R  0.809 | Q   7.4 Rve  1454.0 Bve   834.4 mt  939.3 | scan
+q3/flip/sparse         n 412875 k  17341 fl  14234 | R    742.1 B    442.4 PF    436.3 VF    436.2 | B/R  0.596 | Q   5.8 Rve   580.6 Bve   305.5 mt  142.7 | band
+q3/flip/dense          n 412875 k 165563 fl 135551 | R   3348.7 B   2892.1 PF   3361.5 VF   3354.4 | B/R  0.864 | Q  12.4 Rve  2424.9 Bve  1876.1 mt  944.3 | scan
+q3/mixed/sparse        n 412875 k  17341 fl   7061 | R    712.1 B    381.8 PF    371.6 VF    375.8 | B/R  0.536 | Q   5.4 Rve   543.7 Bve   246.9 mt  145.5 | band
+q3/mixed/dense         n 412875 k 165563 fl  67932 | R   3217.0 B   2979.3 PF   3231.7 VF   3227.6 | B/R  0.926 | Q  11.3 Rve  2304.9 Bve  1709.6 mt 1091.8 | scan
+rekey: R side 3.46 us, B side 18117.5 us per value edit (ok True)
+wrote exp/out/_w3_p2.json
+
+### process 3/3: /opt/python3.12/bin/python3 /home/user/Doubao/chats/38458946957859842/pvl_work/exp/e2e_breakeven.py run --out exp/out/_w3_p3.json --reps 60 --stage-reps 40 --order-seed 3 --seed 31337
+store 3253957 rows (6.5 MB of units), 28 cells, index 1.31s 104.1 MB, buf 3.8 MB, build 2.0s, ref 2050 us
+s401/empty             n    401 k      0 fl      0 | R      4.2 B      2.8 PF      6.9 VF      4.5 | B/R  0.664 | Q   2.5 Rve     4.3 Bve     0.4 mt    0.2 | scan
+s401/masked/sparse     n    401 k     17 fl      0 | R     11.9 B     14.7 PF     15.0 VF     12.2 | B/R  1.235 | Q   2.7 Rve     8.0 Bve     7.9 mt    4.3 | scan
+s401/masked/dense      n    401 k    161 fl      0 | R     13.8 B     16.4 PF     16.7 VF     14.1 | B/R  1.195 | Q   2.8 Rve     8.8 Bve     8.6 mt    5.3 | scan
+s401/flip/sparse       n    401 k     17 fl     12 | R     18.3 B     21.2 PF     21.5 VF     18.6 | B/R  1.161 | Q   2.8 Rve    13.9 Bve    13.8 mt    4.5 | scan
+s401/flip/dense        n    401 k    161 fl    123 | R     20.7 B     23.6 PF     24.0 VF     21.3 | B/R  1.140 | Q   2.9 Rve    15.8 Bve    15.7 mt    5.4 | scan
+s401/mixed/sparse      n    401 k     17 fl      5 | R     18.0 B     21.0 PF     21.1 VF     18.4 | B/R  1.165 | Q   2.8 Rve    13.8 Bve    13.8 mt    4.5 | scan
+s401/mixed/dense       n    401 k    161 fl     63 | R     20.5 B     23.1 PF     23.6 VF     20.9 | B/R  1.130 | Q   2.8 Rve    15.3 Bve    15.2 mt    5.4 | scan
+q1/empty               n   6969 k      0 fl      0 | R      5.6 B      2.9 PF      3.2 VF      3.3 | B/R  0.513 | Q   2.6 Rve     5.5 Bve     0.3 mt    0.2 | band
+q1/masked/sparse       n   6969 k    293 fl      0 | R     18.9 B     17.7 PF     18.2 VF     18.3 | B/R  0.939 | Q   2.8 Rve    12.9 Bve     9.4 mt    6.1 | band
+q1/masked/dense        n   6969 k   2795 fl      0 | R     48.3 B     59.5 PF     52.2 VF     52.8 | B/R  1.233 | Q   3.9 Rve    29.3 Bve    32.1 mt   21.5 | scan
+q1/flip/sparse         n   6969 k    293 fl    244 | R     27.9 B     25.8 PF     26.2 VF     26.4 | B/R  0.923 | Q   2.8 Rve    21.0 Bve    17.3 mt    6.2 | band
+q1/flip/dense          n   6969 k   2795 fl   2274 | R     72.4 B     90.9 PF     76.2 VF     76.6 | B/R  1.255 | Q   4.2 Rve    55.3 Bve    65.2 mt   21.3 | scan
+q1/mixed/sparse        n   6969 k    293 fl    117 | R     26.1 B     24.6 PF     25.0 VF     25.1 | B/R  0.940 | Q   2.8 Rve    20.0 Bve    16.3 mt    6.2 | band
+q1/mixed/dense         n   6969 k   2795 fl   1146 | R     68.5 B     85.8 PF     71.6 VF     73.4 | B/R  1.252 | Q   4.2 Rve    51.0 Bve    55.2 mt   22.9 | scan
+med/empty              n  44606 k      0 fl      0 | R     10.2 B      2.8 PF      3.1 VF      3.2 | B/R  0.279 | Q   2.6 Rve    10.2 Bve     0.3 mt    0.1 | band
+med/masked/sparse      n  44606 k   1873 fl      0 | R     58.7 B     38.0 PF     39.8 VF     38.1 | B/R  0.648 | Q   3.3 Rve    35.0 Bve    20.8 mt   15.3 | band
+med/masked/dense       n  44606 k  17887 fl      0 | R    257.5 B    319.5 PF    264.0 VF    265.8 | B/R  1.241 | Q   5.8 Rve   148.6 Bve   176.0 mt  138.3 | scan
+med/flip/sparse        n  44606 k   1873 fl   1531 | R     77.8 B     65.6 PF     67.5 VF     66.8 | B/R  0.843 | Q   4.1 Rve    58.5 Bve    49.4 mt   16.1 | band
+med/flip/dense         n  44606 k  17887 fl  14658 | R    457.0 B    515.9 PF    465.6 VF    464.1 | B/R  1.129 | Q   7.0 Rve   318.7 Bve   334.6 mt  148.8 | scan
+med/mixed/sparse       n  44606 k   1873 fl    763 | R     73.9 B     59.0 PF     58.6 VF     59.0 | B/R  0.798 | Q   3.9 Rve    52.8 Bve    41.6 mt   16.5 | band
+med/mixed/dense        n  44606 k  17887 fl   7297 | R    427.4 B    444.4 PF    442.4 VF    442.7 | B/R  1.040 | Q   6.5 Rve   295.8 Bve   248.3 mt  151.1 | scan
+q3/empty               n 412875 k      0 fl      0 | R     63.4 B      2.9 PF      3.2 VF      3.3 | B/R  0.046 | Q   3.3 Rve    64.0 Bve     0.4 mt    0.2 | band
+q3/masked/sparse       n 412875 k  17341 fl      0 | R    589.8 B    305.6 PF    311.5 VF    316.7 | B/R  0.518 | Q   5.7 Rve   442.7 Bve   179.5 mt  143.8 | band
+q3/masked/dense        n 412875 k 165563 fl      0 | R   2398.9 B   1919.9 PF   2406.6 VF   2410.3 | B/R  0.800 | Q   8.6 Rve  1461.3 Bve   865.5 mt  940.9 | scan
+q3/flip/sparse         n 412875 k  17341 fl  14234 | R    756.1 B    458.0 PF    462.3 VF    451.4 | B/R  0.606 | Q   7.0 Rve   597.2 Bve   328.3 mt  142.1 | band
+q3/flip/dense          n 412875 k 165563 fl 135551 | R   3448.1 B   2947.8 PF   3505.3 VF   3460.6 | B/R  0.855 | Q  15.1 Rve  2585.7 Bve  2032.6 mt 1002.1 | scan
+q3/mixed/sparse        n 412875 k  17341 fl   7061 | R    742.7 B    395.6 PF    397.4 VF    400.7 | B/R  0.533 | Q   6.7 Rve   582.6 Bve   254.9 mt  151.7 | band
+q3/mixed/dense         n 412875 k 165563 fl  67932 | R   3256.9 B   3008.6 PF   3261.4 VF   3258.1 | B/R  0.924 | Q  14.4 Rve  2373.6 Bve  1775.8 mt 1122.9 | scan
+rekey: R side 4.08 us, B side 18557.0 us per value edit (ok True)
+wrote exp/out/_w3_p3.json
+processes 3, 28 cells, tuple {"kappa": 0.21433178912801265, "dp": 127.39693895502255, "q_rows": 87.96106256963584, "n_pre": 1005, "cap": [4, 2], "aux": 3, "s_star": 0, "delta_sig": 1, "record": "order-controlled"}
+cell                        n      k    fl |    R p50    B p50   PF p50   VF p50 |    B/R B/R 95% CI      |   R/orc  PF/orc   phi*%
+s401/empty                401      0     0 |      4.2      2.7      6.9      4.6 |  0.640  0.635-0.646  |  +76.1% +187.9%   0.01
+s401/masked/sparse        401     17     0 |     12.1     14.7     15.0     12.4 |  1.227  1.220-1.234  |   +0.4%  +27.3%  -0.02
+s401/masked/dense         401    161     0 |     13.8     16.3     16.7     14.1 |  1.186  1.181-1.191  |   +2.6%  +24.0%  -0.01
+s401/flip/sparse          401     17    12 |     18.1     20.8     21.0     18.4 |  1.154  1.143-1.162  |   +5.0%  +17.9%  -0.01
+s401/flip/dense           401    161   123 |     20.7     23.2     23.7     21.1 |  1.120  1.117-1.126  |   +7.4%  +18.7%  -0.01
+s401/mixed/sparse         401     17     5 |     18.0     20.7     21.0     18.4 |  1.152  1.145-1.159  |   +2.7%  +24.8%  -0.02
+s401/mixed/dense          401    161    63 |     20.5     22.9     23.4     20.9 |  1.122  1.118-1.128  |   +2.3%  +16.8%  -0.02
+q1/empty                 6969      0     0 |      5.6      2.7      3.1      3.2 |  0.482  0.478-0.487  | +109.9%  +23.4%   0.02
+q1/masked/sparse         6969    293     0 |     18.9     17.5     18.0     18.1 |  0.928  0.925-0.932  |  +10.9%   +6.4%   0.01
+q1/masked/dense          6969   2795     0 |     48.4     57.4     52.3     52.8 |  1.172  1.155-1.185  |   +1.6%  +13.0%  -0.05
+q1/flip/sparse           6969    293   244 |     27.7     25.8     26.2     26.4 |  0.945  0.937-0.952  |  +12.1%   +4.8%   0.01
+q1/flip/dense            6969   2795  2274 |     72.6     93.1     77.0     77.5 |  1.271  1.259-1.286  |   +1.0%  +10.3%  -0.11
+q1/mixed/sparse          6969    293   117 |     26.1     24.6     25.0     25.1 |  0.937  0.930-0.941  |  +12.8%   +5.1%   0.01
+q1/mixed/dense           6969   2795  1146 |     68.5     85.7     71.6     73.4 |  1.257  1.242-1.271  |   +1.3%   +7.7%  -0.09
+med/empty               44606      0     0 |     10.3      2.7      3.1      3.1 |  0.264  0.263-0.266  | +302.7%  +12.1%   0.05
+med/masked/sparse       44606   1873     0 |     54.5     37.6     39.6     38.5 |  0.695  0.687-0.707  |  +50.8%   +3.8%   0.10
+med/masked/dense        44606  17887     0 |    257.5    319.5    264.0    265.8 |  1.263  1.242-1.285  |   +0.1%   +2.5%  -0.35
+med/flip/sparse         44606   1873  1531 |     76.1     67.0     68.3     68.8 |  0.889  0.871-0.904  |  +16.9%   +5.5%   0.05
+med/flip/dense          44606  17887 14658 |    456.4    509.7    465.6    464.1 |  1.118  1.103-1.131  |   +0.1%   +2.7%  -0.31
+med/mixed/sparse        44606   1873   763 |     72.6     59.2     59.7     60.5 |  0.844  0.802-0.869  |  +26.8%   +6.6%   0.08
+med/mixed/dense         44606  17887  7297 |    427.4    451.5    442.4    438.7 |  1.052  1.033-1.068  |   +1.6%   +4.1%  -0.15
+q3/empty               412875      0     0 |     63.4      2.9      3.2      3.3 |  0.045  0.044-0.046  | +1802.2%   +4.5%   0.34
+q3/masked/sparse       412875  17341     0 |    589.8    304.4    300.7    303.7 |  0.514  0.509-0.519  |  +93.0%   -0.1%   1.57
+q3/masked/dense        412875 165563     0 |   2386.7   1919.9   2396.2   2391.9 |  0.800  0.797-0.805  |  +25.7%  +26.1%   2.64
+q3/flip/sparse         412875  17341 14234 |    756.1    452.9    457.6    451.4 |  0.598  0.590-0.603  |  +68.1%   +0.4%   1.67
+q3/flip/dense          412875 165563 135551 |   3348.7   2892.1   3369.2   3361.7 |  0.861  0.859-0.864  |  +16.2%  +16.8%   2.59
+q3/mixed/sparse        412875  17341  7061 |    742.7    390.8    391.5    389.3 |  0.525  0.517-0.534  |  +88.8%   -0.2%   1.97
+q3/mixed/dense         412875 165563 67932 |   3227.3   2979.3   3240.8   3233.8 |  0.923  0.919-0.927  |   +8.5%   +8.8%   1.51
+
+components (p50 us, medians across processes)
+cell                          R        B        Q     R_ve     B_ve    MAINT |  Rclos  Bclos |  drift
+s401/empty                  4.2      2.7      2.4      4.3      0.3      0.2 |   0.95   0.93 |   1.00
+s401/masked/sparse         12.1     14.7      2.6      8.0      7.9      4.3 |   0.97   0.98 |   1.01
+s401/masked/dense          13.8     16.3      2.6      8.8      8.7      5.3 |   0.98   0.99 |   0.99
+s401/flip/sparse           18.1     20.8      2.6     13.9     13.8      4.5 |   0.99   1.00 |   1.00
+s401/flip/dense            20.7     23.2      2.6     15.7     15.5      5.3 |   0.98   0.99 |   1.01
+s401/mixed/sparse          18.0     20.7      2.6     13.9     13.8      4.5 |   0.97   0.99 |   1.00
+s401/mixed/dense           20.5     22.9      2.7     15.3     15.2      5.4 |   0.98   0.98 |   1.00
+q1/empty                    5.6      2.7      2.4      5.6      0.3      0.1 |   0.98   0.93 |   1.00
+q1/masked/sparse           18.9     17.5      2.6     13.1      9.5      6.0 |   0.98   0.97 |   1.00
+q1/masked/dense            48.4     57.4      3.9     29.3     32.1     21.5 |   0.95   1.03 |   1.02
+q1/flip/sparse             27.7     25.8      2.6     21.0     17.3      6.1 |   1.01   0.98 |   1.03
+q1/flip/dense              72.6     93.1      4.1     55.3     66.6     21.3 |   0.95   1.01 |   1.03
+q1/mixed/sparse            26.1     24.6      2.7     20.1     16.3      6.2 |   0.99   0.98 |   1.01
+q1/mixed/dense             68.5     85.7      3.8     51.0     55.6     22.4 |   0.93   1.04 |   1.03
+med/empty                  10.3      2.7      2.5     10.3      0.3      0.1 |   0.99   0.91 |   0.98
+med/masked/sparse          54.5     37.6      3.3     34.8     21.8     15.7 |   1.08   0.91 |   1.02
+med/masked/dense          257.5    319.5      5.3    142.9    176.8    138.3 |   0.90   1.00 |   1.06
+med/flip/sparse            76.1     67.0      3.7     55.8     50.0     16.4 |   1.04   0.95 |   1.00
+med/flip/dense            456.4    509.7      6.1    307.3    334.6    147.3 |   0.98   1.03 |   1.03
+med/mixed/sparse           72.6     59.2      3.6     51.9     41.7     16.5 |   1.06   0.95 |   0.97
+med/mixed/dense           427.4    451.5      6.4    289.1    254.0    149.3 |   0.96   1.10 |   1.03
+q3/empty                   63.4      2.9      3.3     63.8      0.4      0.2 |   0.99   0.74 |   0.98
+q3/masked/sparse          589.8    304.4      5.2    437.3    172.3    142.2 |   1.01   0.94 |   1.04
+q3/masked/dense          2386.7   1919.9      7.6   1461.3    865.5    939.3 |   1.00   1.06 |   1.04
+q3/flip/sparse            756.1    452.9      5.9    597.2    328.3    142.1 |   1.03   0.96 |   1.00
+q3/flip/dense            3348.7   2892.1     13.6   2449.7   1931.1    949.2 |   0.98   0.99 |   1.05
+q3/mixed/sparse           742.7    390.8      5.9    582.6    252.6    145.5 |   1.02   0.96 |   1.03
+q3/mixed/dense           3227.3   2979.3     11.6   2308.5   1709.6   1091.8 |   0.95   1.06 |   1.00
+
+rekey per value edit: R side 3.98 us, B side 18117.5 us  (medians across processes; ok=True)
+index build for one code of 412875 rows: 9669.1 us
+break-even corrections per code (build / saving) and value-edit share:
+  s401/empty             saving      2.2 us  m*   4485.0 corrections  phi*   0.01%
+  q1/empty               saving      3.1 us  m*   3075.4 corrections  phi*   0.02%
+  q1/masked/sparse       saving      1.6 us  m*   5886.4 corrections  phi*   0.01%
+  q1/flip/sparse         saving      1.1 us  m*   8964.8 corrections  phi*   0.01%
+  q1/mixed/sparse        saving      2.0 us  m*   4936.7 corrections  phi*   0.01%
+  med/empty              saving      8.3 us  m*   1167.2 corrections  phi*   0.05%
+  med/masked/sparse      saving     18.8 us  m*    515.5 corrections  phi*   0.10%
+  med/flip/sparse        saving     10.0 us  m*    971.4 corrections  phi*   0.05%
+  med/mixed/sparse       saving     14.1 us  m*    686.2 corrections  phi*   0.08%
+  q3/empty               saving     62.4 us  m*    154.9 corrections  phi*   0.34%
+  q3/masked/sparse       saving    284.8 us  m*     34.0 corrections  phi*   1.57%
+  q3/masked/dense        saving    478.9 us  m*     20.2 corrections  phi*   2.64%
+  q3/flip/sparse         saving    302.4 us  m*     32.0 corrections  phi*   1.67%
+  q3/flip/dense          saving    470.1 us  m*     20.6 corrections  phi*   2.59%
+  q3/mixed/sparse        saving    357.2 us  m*     27.1 corrections  phi*   1.97%
+  q3/mixed/dense         saving    274.5 us  m*     35.2 corrections  phi*   1.51%
+wrote exp/out/_w3.json

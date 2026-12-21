@@ -1,0 +1,26 @@
+{
+ "cases": [
+  {
+   "name": "X1a batch 1 moves support 2->1 with the verdict unchanged; batch 2 flips",
+   "ok": true
+  },
+  {
+   "name": "X1b stale sigma (no write-back) misses the batch-2 flips",
+   "ok": true
+  },
+  {
+   "name": "X2 10 -> 20 -> 10 in one batch: net delta empty, step deltas not",
+   "ok": true
+  },
+  {
+   "name": "X3 endpoints: unit == new cap no flip; new+1 and old cap flip; old+1 not",
+   "ok": true
+  },
+  {
+   "name": "X4 a claim dated before the new version's eff is not re-judged",
+   "ok": true
+  }
+ ],
+ "passed": 5,
+ "total": 5
+}

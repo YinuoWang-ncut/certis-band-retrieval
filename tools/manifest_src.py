@@ -22,6 +22,10 @@ ROWS = {
         (E, "eleven theorem witnesses; run first, and a failure stops the run"),
     "tests/test_cap_endpoint.py":
         (E, "cap endpoints: units at C and C+1, both paths, plus the theta=C counterfactual"),
+    "tests/test_cross_batch.py":
+        (E, "cross-batch support state: X1a/X1b two batches in a row, X2 in-batch cancel, X3 endpoints, X4 effective range"),
+    "exp/e2e_breakeven.py":
+        (E, "end-to-end break-even: R / fixed B / probe-first / veto-first and four stage clocks on 28 cells, one value edit rekeyed on both layouts"),
     "exp/boundary.py":
         (E, "kappa and n_0 for the two accounts; asserted against boundary.json"),
     "exp/alt600.py":
@@ -132,6 +136,12 @@ ROWS = {
         (P, "the duel with arm order rotated inside each correction; 9 runs"),
     "exp/synpuf_gate.py":
         (P, "the DE-SynPUF feasibility gate; it killed that branch, and it is why"),
+    "exp/third_host.py":
+        (P, "the third host (two-vCPU Linux cloud guest); run there, records stored, refit here"),
+    "exp/ellipse.py":
+        (P, "the box of marginal ranges against the 95% ellipse: the two (kappa, dp) records, no timing"),
+    "exp/fig_decision.py":
+        (P, "the decision map (Fig. 1): 2,940 held-out (n, k) cells, measured winner against k + dp < kappa n, counts only"),
     # ---- superseded, kept for the record ---------------------------------
     "exp/bootstrap_kappa.py":
         (L, "superseded as the paper's error bar; the paired interval replaced it"),
@@ -164,6 +174,8 @@ ROWS = {
         (H, "upload helper for the release archive; not part of reproduction"),
     "tools/push_api.py":
         (H, "the same upload over HTTP; not part of reproduction"),
+    "tools/acceptance_map.py":
+        (H, "regenerates docs/acceptance-map.md: paper item -> input (sha256) -> command -> output"),
 }
 
 disk = audit.disk_scripts()

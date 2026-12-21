@@ -1,3 +1,28 @@
+## v1.0-pvldb20-r39 — 2026-12-22 (the end-to-end break-even, and cross-batch state)
+
+Twelfth review: the paper could not yet say when a band probe pays once the
+whole obligation is paid for. One new experiment answers it; nothing else is
+re-timed.
+
+* `exp/e2e_breakeven.py` + `exp/out/e2e_breakeven.json` (+ `_p1..3.json`):
+  28 cells (4 scopes x empty/masked/flip/mixed x 2 densities), one store of
+  3,253,957 rows, one clock. Four arms: R (scope recompute, unprobed), fixed B
+  (probe inside its clock), probe-first, veto-first; four stage clocks; every
+  cell asserts that all arms emit the same net delta and leave the same support
+  array. 60 reps x 3 processes, order reshuffled per repetition, zero
+  contaminated cells. Empty band 2.7-2.9 us at every scope; 401 rows B loses
+  every non-empty cell (1.12-1.23x); 6,969 rows 0.93-0.95 sparse against
+  1.17-1.27 dense; 44,606 rows 0.70-0.89 against 1.05-1.26; 412,875 rows
+  0.51-0.60 sparse and 0.80-0.92 dense. One value edit 4.0 us (R) against
+  18.1 ms (flat sorted array); one code's index 9.7 ms; store index 1.42 s,
+  104.1 MB.
+* `tests/test_cross_batch.py` + `exp/out/cross_batch.json`: five witnesses of
+  cross-batch support state, asserted by `reproduce.py --no-data` (5 / 5).
+* `docs/acceptance-map.md` (`tools/acceptance_map.py`, helper): per table and
+  figure, input SHA-256, command, output, assert-or-record.
+* Body: Sect. VI-F and Table 7 are new; the band-over-scope figure is removed
+  from the body (the density grid is Fig. 2). Body ends p12, p13 is references.
+
 ## r18 -- the reproduction gate the package opened by itself
 
 * `exp/run_duel_big.py` no longer needs `CERTIS_PROTO`: it finds the shipped
