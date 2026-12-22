@@ -1006,8 +1006,10 @@ same objects the paper names, in that order.
   veto-first routing. Before timing, every cell asserts that all four arms emit
   the same net delta (retractions included) and leave the same support array as
   full recomputation. `python exp/e2e_breakeven.py all --processes 3 --reps 60
-  --stage-reps 40` on the second host (two vCPUs, 3 GB, Python 3.12.11,
-  numpy 1.26.4) produced the shipped `exp/out/e2e_breakeven.json` (aggregate)
+  --stage-reps 40` on the second host (two vCPUs, AMD EPYC 9Y24, 4 GB,
+  Python 3.12.11, numpy 1.26.4 -- the same cloud guest as the r33 third
+  host: /proc/meminfo MemTotal 4.0 GB, about 3.3 GB available, which is
+  where r39's "3 GB" came from) produced the shipped `exp/out/e2e_breakeven.json` (aggregate)
   and `exp/out/e2e_breakeven_p{1,2,3}.json` (one per process; order seeds 1-3,
   arm order reshuffled inside every repetition, state restored from a snapshot
   outside the clock, reference probe 1,855-2,050 us, drift 0.95-1.09, zero
@@ -1037,3 +1039,30 @@ same objects the paper names, in that order.
   (fig_ratio) is removed from the body, so the density grid is Fig. 2. The
   routed row of Table 2 stays the archived selector. Body ends on p12; p13 is
   references only.
+
+### r40 - hosts and wording only (round 13: no new experiment)
+
+* **One cloud guest, not two.** The Table 7 host and the r33 third host are the
+  same machine: a two-vCPU Linux guest, AMD EPYC 9Y24, MemTotal 4.0 GB
+  (`free` reports about 3.3 GB available; r39's "3 GB" was that free figure),
+  Python 3.12.11, numpy 1.26.4. README, CHANGELOG and the paper now name it
+  identically. No file under `exp/out/` changed: every number is the r39 run.
+* **Paper wording fixes only** (thirteenth review asked for no new experiment):
+  Sect. 7 Internal paragraph rewritten as a host ledger (reference machine for
+  Tables 1-6; second host for Table 7, its re-key and index figures and the
+  seven-process rule replay; mobile Zen4 for one row group of Sect. 6.2);
+  Sect. 2.4 names the second host; the abstract now carries the break-even
+  outcome (0.51-0.92 at 412,875 rows; loses every non-empty cell at 401 rows;
+  empty band 2.7-2.9 us everywhere); Sect. 6.6 "nowhere at 401 rows" becomes
+  "loses every non-empty band at 401 rows (it wins there only when the band is
+  empty)"; paired intervals "+/-5%" with the widest cell (med/mixed/sparse,
+  -5.0% to +2.9%); the write-back share is scoped to the masked cells (19% at
+  the lowest across all non-empty cells); the Table 7 note gives the host and
+  the ratio definition (paired median over 180 (rep, process) pairs); kappa is
+  printed as 0.2143 where kappa n = 88,480 is derived; p99 is reported (33.0
+  vs 18.1 us at 401 rows masked/sparse; 355.5 vs 662.4 and 2,002 vs 2,438 at
+  412,875 rows; p99 reverses the p50 sign in 2 of 28 cells); the conservative
+  tuple on this host is stated with its price (9-26% over the offline oracle).
+* **Page budget kept**: body and acknowledgements end on p12; p13 is references
+  only. The cuts that made room were wording only; every table, figure and
+  headline number stays.

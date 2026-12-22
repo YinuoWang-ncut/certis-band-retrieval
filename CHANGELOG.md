@@ -1,3 +1,20 @@
+## v1.0-pvldb20-r40 - 2026-12-22 (hosts and wording only)
+
+Thirteenth review (Borderline -> Weak Accept, no new experiment asked). Six
+wording and accounting fixes in the paper; the package records them so the
+README and the submission text agree.
+
+* **Host ledger.** Table 7's host and the r33 third host are one machine: two
+  vCPUs, AMD EPYC 9Y24, 4 GB (MemTotal 4129432 kB), Python 3.12.11,
+  numpy 1.26.4. r39's "3 GB" was the available figure. Paper: Sect. 7 Internal
+  rewritten; Sect. 2.4 names the second host; the Table 7 note carries the host.
+* **Paper.** Abstract carries the break-even outcome; "nowhere at 401 rows" ->
+  "loses every non-empty band at 401 rows"; paired intervals +/-5% with the
+  widest cell; write-back share scoped to the masked cells; ratio definition in
+  the Table 7 note (paired median over 180 (rep, process) pairs); kappa 0.2143
+  where kappa n = 88,480 is derived; p99 reported; conservative tuple priced.
+* **Data.** No file under `exp/out/` changed; all numbers are the r39 run.
+
 ## v1.0-pvldb20-r39 — 2026-12-22 (the end-to-end break-even, and cross-batch state)
 
 Twelfth review: the paper could not yet say when a band probe pays once the
