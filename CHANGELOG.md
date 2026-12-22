@@ -1,3 +1,34 @@
+## v1.0-pvldb20-r42 - 2026-12-22 (text only: title, abstract, accounting)
+
+Fifteenth review (Experiment, Analysis & Benchmark; no score). Title and
+abstract replaced with the review's wording; no new experiment was run and
+no file under `exp/out/` changed. Every number restated below was re-read
+from the archived JSON before it was written.
+
+* **Title**: "When Does Band Retrieval Beat Scope Recompute? Benchmarking
+  Exact Verdict Maintenance under Retroactive Rule Changes" (README,
+  `.zenodo.json`, `CITATION.cff` synced).
+* **Table 2 / Sect. 6.1**: 600 corrections = 60 batches x 10 distinct rules
+  at pi_c = 1%; 316 cap / 251 pair / 33 relative edits on all three arms
+  (replaces 56/36/8, 63/31/7, 61/32/7, which had no archived source); 42,116
+  archived flips against 42,111 deterministic rerun (seed 20261128); the
+  300/300 equality is a separate both-path duel (seed 31337); the archived
+  selector row is the old routing rule, a historical control, not Eq. (9).
+* **Sect. 5 / 6.4 / 6.6**: four path names fixed (R, B, PF, VF); 24
+  cross-store cells reported as 18 agree / 4 false admit / 2 false refuse
+  (150.6 us); 82.3% is within-trace leave-one-process-out; 1.16x / 1.05x
+  are composed totals from archived arms; Table 7 is one correction from
+  probe to write-back at a resident index.
+* **Sect. 4.4 / Prop. 6.1**: 0 <= k <= n; no distribution-free lower bound;
+  three regions (Delta p >= kappa n vetoes by n; n + Delta p < kappa n
+  admits by n; otherwise k or a bound), inside the fitted model only.
+* **Sect. 6.2 / 6.3 / 6.5**: PostgreSQL arm is a candidate-count obligation
+  (176 vs 178 us), forced BRIN a diagnostic; no "engines dominated" ranking;
+  evidence classes named separately; 57 adjacent against 116
+  baseline-relative; 13/98 labelled a certificate count.
+* **Sect. 4**: support-state example sigma 2 -> 1 (no output) then 1 -> 0.
+* 13 pages; body and acknowledgements end on p12, references alone on p13.
+
 ## v1.0-pvldb20-r41 - 2026-12-22 (wording only)
 
 Fourteenth review (Accept, no new experiment). Four one-line wording fixes; no

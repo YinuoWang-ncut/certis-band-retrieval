@@ -1,4 +1,4 @@
-# Artifact: *When Does Band Retrieval Pay? A Scope-Aware Benchmark for Retroactive Rule Evaluation* [Experiment, Analysis & Benchmark]
+# Artifact: *When Does Band Retrieval Beat Scope Recompute? Benchmarking Exact Verdict Maintenance under Retroactive Rule Changes* [Experiment, Analysis & Benchmark]
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
@@ -1089,3 +1089,41 @@ same objects the paper names, in that order.
 * No file under `exp/out/` changed; every number is the r39 run. Page budget:
   body and acknowledgements end on p12, p13 is references only.
 
+### r42 - round-15 review: title, abstract, accounting, and text (2026-12-22)
+
+Fifteenth review (EA&B positioning: a "protocol plus reversal" paper, not a
+faster engine). No new experiment was run; no file under `exp/out/` changed.
+
+* **Title and abstract** replaced with the review's wording; the abstract no
+  longer quotes Table 2 latencies. The title is updated in this file,
+  `.zenodo.json` and `CITATION.cff`.
+* **Table 2 / Sect. 6.1 reconciliation.** 600 corrections = 60 batches of 10
+  distinct rules at pi_c = 1% (round(0.01*10^3) = 10); the three arms time the
+  same 600 events (316 cap / 251 pair / 33 relative, corrected from
+  56/36/8, 63/31/7, 61/32/7 which had no archived source); flips 42,116
+  archived against 42,111 in the deterministic rerun (seed 20261128, same on
+  all three paths); the 300/300 set-equality comes from a separate both-path
+  duel (seed 31337, 30 batches). The "archived selector" row is the old
+  routing rule, a historical control, not Eq. (9).
+* **Sect. 5 / 6.4 / 6.6.** Four path names fixed (always scope recompute R,
+  always band B, probe-first PF, veto-first VF); the 24 cross-store cells
+  reported in full (18 agree / 4 false admit / 2 false refuse, 150.6 us);
+  82.3% labelled leave-one-process-out within-trace accuracy; 1.16x / 1.05x
+  labelled composed totals from archived arms; Table 7 labelled "one
+  correction from probe to write-back at a resident index".
+* **Sect. 4.4 and Proposition 6.1.** 0 <= k <= n stated explicitly; no
+  distribution-free lower bound claimed; the proposition split into three
+  regions (Delta p >= kappa n: n alone vetoes; n + Delta p < kappa n: n
+  alone admits; otherwise k or an upper bound is needed), inside the fitted
+  cost model only.
+* **Sect. 6.2, 6.3, 6.5.** Same-engine PostgreSQL arm restricted to a
+  candidate-count obligation (176 vs 178 us; forced BRIN labelled a
+  diagnostic); "the engines are dominated" removed; the three evidence
+  classes named separately (observed rule-release changes, replayed
+  streams, aggregate certificates); 57 adjacent-release movements against
+  116 baseline-relative moves; the 13/98 emptiness certificates labelled a
+  certificate count, not a production zero-output rate.
+* **Sect. 4.** Support-state example sigma 2 -> 1 (no output) then 1 -> 0
+  (retraction due).
+* **Page budget kept**: 13 pages, body and acknowledgements end on p12,
+  references alone on p13.

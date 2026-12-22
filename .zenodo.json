@@ -1,5 +1,5 @@
 {
-  "title": "certis: artifact for When Does Band Retrieval Pay? Scope, Density, and a Measured Floor for Retroactive Rule Evaluation",
+  "title": "certis: artifact for When Does Band Retrieval Beat Scope Recompute? Benchmarking Exact Verdict Maintenance under Retroactive Rule Changes",
   "description": "<p>Scripts, stored runs and an assertion file behind every number in the paper. <code>reproduce.py</code> re-derives the host-free values and compares them against <code>expected.json</code>, exiting non-zero on any mismatch; timings are printed and not asserted. The corpus-dependent steps download 27 published CMS release files and verify each by SHA-256.</p><p>The CMS tables themselves are not redistributed: the PTP and MUE quarterly files carry CPT content that is American Medical Association property.</p>",
   "upload_type": "software",
   "license": "MIT",
