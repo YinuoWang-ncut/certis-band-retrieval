@@ -1066,3 +1066,26 @@ same objects the paper names, in that order.
 * **Page budget kept**: body and acknowledgements end on p12; p13 is references
   only. The cuts that made room were wording only; every table, figure and
   headline number stays.
+
+### r41 - four one-line wording fixes (round 14: Accept, no new experiment)
+
+* **Sect. 7 Internal.** The second host's own processes are separated from the
+  replay of Sect. 6.4: seven further processes of that replay on the second
+  host give kappa 0.226 and floors 519 and 1,031 rows, inside the reference's
+  23-fit spans; the 600 scopes are the same, the candidate count k differs for
+  part of them because the platform's cap values differ. The drift quoted is
+  the Table 7 harness (0.95-1.09, reference probe 1,855-2,050 us); the older
+  "+/-13% loop" sentence is removed, since no record in this package supports
+  it (clean-cell drift: mp_run 0.93-1.08, masked_pipeline 0.96-1.06, e2e 0.95-1.09).
+* **Sect. 6.4.** One closing sentence: on the second host of Sect. 7, seven
+  processes of the same 600 scopes likewise fit inside the reference's
+  23-process spans (kappa 0.226; floors 519 and 1,031 rows).
+* **Abstract.** The index is a precondition, not a charged term ("charged --
+  probe, verification, write-back -- and the index is resident"), and the two
+  middle scopes are named ("splits by shape in between: it wins the sparse
+  cells and loses the dense ones at 6,969 and 44,606 rows"). 201 words.
+* **Sect. 6.6.** The p99 sentence now adds that the other eleven non-empty
+  cells at 6,969 and 44,606 rows keep the p50 sign at p99.
+* No file under `exp/out/` changed; every number is the r39 run. Page budget:
+  body and acknowledgements end on p12, p13 is references only.
+

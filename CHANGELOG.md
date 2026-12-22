@@ -1,3 +1,22 @@
+## v1.0-pvldb20-r41 - 2026-12-22 (wording only)
+
+Fourteenth review (Accept, no new experiment). Four one-line wording fixes; no
+data or code change; every number is the r39 run.
+
+* **Sect. 7 Internal.** Seven further processes of Sect. 6.4's replay on the
+  second host give kappa 0.226 and floors 519 / 1,031 rows, inside the
+  reference's 23-fit spans; the 600 scopes are the same, k differs for part of
+  them because the platform's cap values differ. Drift quoted for the Table 7
+  harness (0.95-1.09, reference probe 1,855-2,050 us); the "+/-13% loop"
+  sentence is removed (not supported by any archived drift record).
+* **Sect. 6.4.** Closing sentence naming the second host's seven processes
+  inside the reference's 23-process spans.
+* **Abstract.** Index is a precondition, not a charged term; the 6,969 and
+  44,606 row split stated (sparse wins, dense loses); 201 words.
+* **Sect. 6.6.** p99 sign statement completed (other eleven non-empty cells at
+  6,969 and 44,606 rows keep the p50 sign).
+* `exp/out/` unchanged.
+
 ## v1.0-pvldb20-r40 - 2026-12-22 (hosts and wording only)
 
 Thirteenth review (Borderline -> Weak Accept, no new experiment asked). Six
