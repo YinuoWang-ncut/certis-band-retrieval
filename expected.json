@@ -306,6 +306,44 @@
    "instrument": "bare kernel on the pipeline's store; no mask, no probe",
    "store_lines": 1393941
   },
+  "exp/out/closed_loop.json": {
+   "n_proc": 3,
+   "n_steps": 144,
+   "rekey": {
+    "check_ok": true,
+    "code": "q3/mixed",
+    "n_edits": 9
+   },
+   "rounds": 12,
+   "store": {
+    "index_bytes": 44625696,
+    "n_l": 1394553,
+    "unit_key_bytes": 16734636
+   },
+   "tiers": [
+    {
+     "edits": 0,
+     "name": "zero",
+     "phi": 0.0
+    },
+    {
+     "edits": 2,
+     "name": "low",
+     "phi": 0.013888888888888888
+    },
+    {
+     "edits": 16,
+     "name": "high",
+     "phi": 0.1111111111111111
+    }
+   ],
+   "tuple": {
+    "dp": 127.39693895502255,
+    "kappa": 0.21433178912801265,
+    "q_rows": 87.96106256963584,
+    "record": "order-controlled"
+   }
+  },
   "exp/out/cross_batch.json": {
    "passed": 5,
    "total": 5
@@ -350,6 +388,49 @@
      "false_admit": 14,
      "false_refuse": 0
     }
+   }
+  },
+  "exp/out/heldout_cms.json": {
+   "baseline_calibration": {
+    "agree_median": 0.8683333333333333,
+    "agree_pooled": 0.8601851851851852,
+    "false_admit_median": 54.0,
+    "false_refuse_median": 33.0,
+    "n_decisions": 5400,
+    "n_runs": 9
+   },
+   "heldout": {
+    "agree_median": 0.845,
+    "agree_pooled": 0.8422222222222222,
+    "false_admit_median": 57.0,
+    "false_refuse_median": 36.0,
+    "n_decisions": 1800,
+    "n_runs": 3
+   },
+   "heldout_workload": {
+    "batches": 60,
+    "n_codes": 17672,
+    "n_corr": 600,
+    "n_l": 2848086,
+    "n_mue": 15060,
+    "n_pairs": 2325598,
+    "pi_c": 0.01,
+    "raw_ptp_rows": 2633389
+   },
+   "refit_calibration": {
+    "dp": 128.43613051541786,
+    "kappa": 0.1977948360243385
+   },
+   "refit_heldout": {
+    "dp": 126.37538800105564,
+    "kappa": 0.16160865887639186
+   },
+   "tuple_frozen": {
+    "dp": 127.39693895502255,
+    "kappa": 0.21433178912801265,
+    "probe_us": 3.0,
+    "q_rows": 87.96106256963584,
+    "record": "order-controlled"
    }
   },
   "exp/out/lopo.json": {

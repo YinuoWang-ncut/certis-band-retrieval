@@ -1,3 +1,42 @@
+## v1.0-pvldb20-r43 - 2026-12-22 (two new experiments: the closed loop, the held-out CMS quarter)
+
+Fifteenth review, both required experiments (Experiment, Analysis & Benchmark;
+no score). New producers `exp/closed_loop.py` and `exp/heldout_cms.py`; new
+records under `exp/out/`; `reproduce.py` gained one smoke step each (closed
+loop: one process x one rep, no corpus; held-out: one replay under the corpus
+branch) and `expected.json` asserts the deterministic fields of both records.
+
+* **Closed loop** (`exp/closed_loop.py`, `exp/out/closed_loop.json`,
+  `closed_loop_p1..3.json`, `closed_loop_percode.json`). One store of
+  1,394,553 rows, 12 codes (4 scopes x 3 shapes), one correction sequence of
+  144 corrections in 12 rounds, value edits at 0 / 2 / 16 per trace
+  (0 / 1.4% / 11.1%), re-key = delete + insert on the flat sorted index.
+  Four arms R, B, PF, VF; 3 processes x 12 reps; a full oracle recompute
+  every batch (1,728 checks per process, 0 mismatches). Trace totals (ms):
+  zero R 200.2 / B 222.5 (1.11x) / PF 206.8 (1.03x) / VF 198.6 (0.99x);
+  low R 196.6 / B 230.8 (1.17x) / PF 218.4 (1.11x) / VF 208.3 (1.06x);
+  high R 191.4 / B 384.7 (2.01x) / PF 355.8 (1.86x) / VF 352.5 (1.84x).
+  p50 288-470 us, p99 6.1-17.3 ms. Index 44.6 MB (32 B per row; keys
+  16.7 MB), store build 0.83 s; re-key 9.5 ms against 2.4 us on R;
+  q3/flip index build 16.4 ms for a 329 us saving at m* = 50; band wins
+  2 of 12 codes (q3/flip -17%, med/flip -1.3%); per-code oracle saves 2.0%;
+  phi* = (200.2 - 198.6) / 9.5 = 0.17 edits per trace = 0.12%.
+* **Held-out CMS quarter** (`exp/heldout_cms.py`, `exp/out/heldout_cms.json`,
+  `heldout_rot_0..2.json`). The frozen order-controlled tuple (kappa 0.21433,
+  dp 127.397, probe 3.0 us = 88 rows) scored on the 2026 Q3 practitioner PTP
+  (four shards: 2,325,598 pairs, 17,672 codes, 2,633,389 raw rows) plus the
+  2026 Q1 MUE season (15,060), n_l 2,848,086, fresh instance and stream
+  seeds, 600 corrections x 3 replays. Against calibration: agreement
+  86.8% -> 84.5% (pooled 86.0% -> 84.2%), false admit/refuse 54/33 -> 57/36,
+  composed fixed 11,969 -> 12,277 us, PF 1.164x -> 1.155x, VF 1.053x ->
+  1.046x, extra 3.31% -> 4.20%; refit kappa 0.198 -> 0.162, dp 128.4 ->
+  126.4, c_R 7.29 -> 6.27 ns, c_B 36.8 -> 38.8 ns; stopwatch band 9.0% ->
+  12.7%. Same CMS programme (generated claims), not a second public workload.
+* **Text** (Sect. 6.4, 6.6, 7, 9, 1): the held-out paragraph and the
+  closed-loop paragraph added; the closed-loop table is folded into text, so
+  there is no Table 8; title, abstract and Table 2 numbers are unchanged.
+* 13 pages; body and acknowledgements end on p12, references alone on p13.
+
 ## v1.0-pvldb20-r42 - 2026-12-22 (text only: title, abstract, accounting)
 
 Fifteenth review (Experiment, Analysis & Benchmark; no score). Title and

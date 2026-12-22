@@ -83,6 +83,10 @@ ROWS = {
         (C, "the CY2024 aggregate behind the emptiness certificate; corpus"),
     "exp/empty_cases.py":
         (C, "one line per certified-empty move; the slack a reader can recount"),
+    "exp/closed_loop.py":
+        (E, "Sect. VI-F closed loop: one correction sequence of 144 corrections in 12 rounds over 12 codes in one store, four arms, value edits at 0 / 2 / 16 per trace, re-key on the flat sorted index"),
+    "exp/heldout_cms.py":
+        (C, "Sect. VI-F held-out quarter: the frozen order-controlled tuple on 2026 Q3 practitioner PTP plus the 2026 Q1 MUE season; needs those five CMS files under CERTIS_DATA"),
     # ---- run once, output stored, numbers pinned by expected.json ---------
     "exp/bigscope.py":
         (P, "bare paths at five scope sizes; its stored run is what V-D quotes"),

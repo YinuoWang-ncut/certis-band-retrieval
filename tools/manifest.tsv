@@ -13,6 +13,7 @@ exp/build_amort.py	entry	build time, space per row and the amortisation count
 exp/build_triple.py	entry	bare kernels on that same store, under both compactions and gathers
 exp/certificate_reach.py	provenance	how far the emptiness certificate reaches, and the S/B correlation
 exp/cheap.py	corpus	the two cheaper certification structures, and the 13 of 98
+exp/closed_loop.py	entry	Sect. VI-F closed loop: one correction sequence of 144 corrections in 12 rounds over 12 codes in one store, four arms, value edits at 0 / 2 / 16 per trace, re-key on the flat sorted index
 exp/corpus_point.py	provenance	n = 394 and k = 182 computed rather than asserted, from the corpus
 exp/cost_model.py	provenance	one accounting for both paths; superseded in the paper by eq. (11)
 exp/cross_machine.py	provenance	the second box; needs a second machine, so stored not re-run
@@ -31,6 +32,7 @@ exp/grid80.py	entry	the 80-cell calibration grid; its stored run is asserted
 exp/grid_calibration.py	legacy	the first 80-cell grid, whose stores grew with the scope; superseded
 exp/grid_fixedD.py	provenance	the 70-cell grid at fixed |D|; supersedes the calibration confound
 exp/grid_regret.py	entry	the 24-cell and 70-cell grids scored apart, with regret per cell
+exp/heldout_cms.py	corpus	Sect. VI-F held-out quarter: the frozen order-controlled tuple on 2026 Q3 practitioner PTP plus the 2026 Q1 MUE season; needs those five CMS files under CERTIS_DATA
 exp/ivm.py	provenance	the IVM baseline; needs differential dataflow, so stored
 exp/ivm_h2h/aggregate.py	provenance	folds three harness runs into the table the paper prints
 exp/ivm_h2h/mkdata.py	provenance	dumps the instance for the Rust harness; a build step, not a run

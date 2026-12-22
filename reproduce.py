@@ -160,6 +160,16 @@ def main():
                            "utilization.py", "empty_cases.py"):
                 ok &= run(script, [PY, os.path.join("exp", script)], ROOT)
 
+            # Sect. VI-F, the held-out CMS quarter: the frozen order-controlled
+            # tuple scored on a rule version and season it never saw (four
+            # 2026 Q3 practitioner PTP shards and the 2026 Q1 MUE file, in
+            # data/manifest.json).  The paper's record is three replays
+            # (exp/out/heldout_rot_0..2.json, reduced in exp/out/heldout_cms.json);
+            # this is one replay, and --out keeps the curated files intact.
+            ok &= run("heldout_cms", [PY, os.path.join("exp", "heldout_cms.py"), "run",
+                                      "--rep", "99",
+                                      "--out", os.path.join("exp", "out", "_repro_heldout_rot.json")], ROOT)
+
     # Table VII and the decision line of Sect. V-E, from numbers already stored:
     # n0_holdout/analyze.py reduces the corrected bare-layout measurement to the
     # summary Table VII prints, probe_rows.py re-expresses the rank probe in the
@@ -329,6 +339,16 @@ def main():
     ok &= run("e2e_breakeven", [PY, os.path.join("exp", "e2e_breakeven.py"), "all",
                                 "--processes", "1", "--reps", "4", "--stage-reps", "3",
                                 "--out", os.path.join("exp", "out", "_repro_e2e.json")], ROOT)
+
+    # Sect. VI-F, the closed loop: one correction sequence (144 corrections,
+    # 12 rounds, 12 codes, one store of 1,394,553 rows) under value edits at
+    # 0 / 2 / 16 per trace, four arms (R, B, PF, VF), with a re-key on the
+    # flat sorted index for each edit.  The paper's record is three processes
+    # of 12 repetitions (exp/out/closed_loop.json); this smoke run is one
+    # process of 1, it re-times, and --out keeps it in _repro_cl*.json.
+    ok &= run("closed_loop", [PY, os.path.join("exp", "closed_loop.py"), "all",
+                              "--processes", "1", "--reps", "1", "--stage-reps", "1",
+                              "--out", os.path.join("exp", "out", "_repro_cl.json")], ROOT)
 
     # ----------------------------------------------------------------------
     path = os.path.join(ROOT, "expected.json")
