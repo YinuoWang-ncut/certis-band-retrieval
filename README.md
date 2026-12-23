@@ -1196,3 +1196,27 @@ field; no timing re-run.
   pairs with host and row count; `exp/closed_loop.py` docstring corrected
   to 144 corrections and 1.4% / 11.1%.
 * 13 pages; body and acknowledgements end on p12, references alone on p13.
+
+### r45 - round-17 review: held-out counts, spread definition, over-admission (2026-12-23)
+
+Seventeenth review (EA&B; 86.5, accept with conditions: F1-F3
+fixable-major, m1-m3 minor; no new experiment; text only).
+
+* **F1.** Sect. 6.4 gives the median-replay error counts with their
+  denominator: 57 false admissions and 36 false refusals per 600 decisions
+  (93 of 600 wrong -> 84.5%), and 46/33 on the fitted quarter (79 of 600
+  wrong -> 86.8%). The earlier "54/33" were marginal medians (54 and 33
+  from different replays) and did not sum to the stated rate.
+* **F2.** Sect. 6.6 replaces "a 20-23% spread of the process totals" with
+  R's three process totals around their median: 227.4 / 200.2 / 181.6 ms,
+  a 22.8% spread. The other arms' zero-edit spreads are 21.9 / 14.6 /
+  20.2%.
+* **F3.** Sect. 6.4 replaces "the frozen tuple errs conservative" with the
+  archived direction: the frozen tuple chooses the band 94 times per 600
+  in every replay (15.7%) against 73-81 actual stopwatch wins, with 57
+  false admissions to 36 false refusals; 7.29 / 36.8 ns are labelled as the
+  calibration refit.
+* **m1-m3.** Table 2 caption drops the unsourced "cross-process sd
+  0.002-0.004"; Sect. 2.2 gives |D| from 2.9e5 (not 10^6) to 1.7e7; the
+  abstract says median scope-recomputation latency.
+* 13 pages; body and acknowledgements end on p12, references alone on p13.

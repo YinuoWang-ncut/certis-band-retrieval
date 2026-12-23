@@ -1,3 +1,38 @@
+## v1.0-pvldb20-r45 - 2026-12-23 (text only: round-17 numerical precision)
+
+Seventeenth review (EA&B; 86.5, accept with conditions: 0 fatal, 3
+fixable-major F1-F3, 3 minor m1-m3; no new experiment). All changes are
+wording in the manuscript; no code, record or timing changed.
+
+* **F1 held-out error counts.** Sect. 6.4 now says "57 false admissions
+  and 36 false refusals in the median replay (per 600 decisions; 46/33 on
+  the fitted quarter)". The old "(54/33)" were the medians of the two
+  marginal count lists (54 admissions, 33 refusals); they do not come from
+  one replay: 54+33 = 87 of 600 implies 85.5%, not the stated 86.8%. The
+  median-agreement replay has 46/33 (79 of 600 wrong, 86.8%), and the text
+  now gives that pair. Held-out replays: 55/35, 57/44, 57/36.
+* **F2 process spread.** Sect. 6.6 writes "against a 23% spread of R's
+  three process totals around their median (227.4, 200.2 and 181.6 ms)"
+  instead of "a 20-23% spread of the process totals". R totals across the
+  three processes: (max-min)/median = (227.35-181.63)/200.17 = 22.8%; the
+  20% end was (max-min)/max; at zero edits B/PF/VF spreads are 21.9 / 14.6
+  / 20.2% around the median.
+* **F3 "conservative" direction.** The frozen tuple selects the band 94
+  times per 600 in every replay (15.7%), against 73-81 actual stopwatch
+  wins (12.7% pooled) and 57 false admissions to 36 false refusals. Sect.
+  6.4 now reports the over-admission instead of "the frozen tuple errs
+  conservative", and labels 7.29 / 36.8 as the calibration refit (the
+  frozen tuple is kappa 0.214 and c_B 34.1 in Table 5).
+* **m1 Table 2 caption.** Removed "cross-process sd 0.002-0.004": no unit,
+  no definition, no field in `tab2_main.json` / `w12_results.json`.
+* **m2 Sect. 2.2.** "|D| from 10^6 to 1.7e7" contradicted the Table 2
+  instance at 0.29e6; now "from 2.9e5 to 1.7e7".
+* **m3 Abstract.** "0.51-0.92 times the scope-recomputation latency" is
+  now "median ... latency", matching the p50 table and the two p99 sign
+  reversals of Sect. 6.6.
+* **Text.** 13 pages; body and acknowledgements end on p12, references
+  alone on p13. No table number, record or claim row changed.
+
 ## v1.0-pvldb20-r44 - 2026-12-23 (text and one stored record field: F1-F3, m1-m4)
 
 Sixteenth review (EA&B; 85.8, accept with conditions: 3 fixable-major, 4
