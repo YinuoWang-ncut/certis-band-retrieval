@@ -1,3 +1,46 @@
+## v1.0-pvldb20-r44 - 2026-12-23 (text and one stored record field: F1-F3, m1-m4)
+
+Sixteenth review (EA&B; 85.8, accept with conditions: 3 fixable-major, 4
+minor; no new experiment). All changes are wording plus one stored record;
+no timing was re-run.
+
+* **F1 rule count.** The rule count was written as `10^3` (Table 2 caption,
+  Sect. 6.1, Sect. 2.2) and extracts from the PDF as "103 rules"; it is now
+  written `1,000` in all three, matching `w12_results.json` `n_rules = 1000`
+  at `pi_c = 0.01` (10 distinct rules per batch of 1,000 = 1%, 60 batches,
+  600 corrections).
+* **F2 closed loop.** The break-even edit rate (0.17 edits per 144
+  corrections, 0.12%), derived from a 0.8% gap that the same paragraph
+  calls inside process noise, is deleted from Sect. 6.6, and the
+  conclusion's "once value edits exceed 0.1% of corrections" is replaced.
+  The paragraph now states the measured tiers: only VF is below R at zero,
+  by 0.8% at the median process (0.2-2.7% in the three processes, against a
+  20-23% spread of the process totals); no routed path wins at zero edits,
+  and two edits per trace (1.4%) put every routed path 6-17% above R. The
+  conclusion: "at zero value edits no routed path beats plain scope
+  recomputation, and at 1.4% value edits every routed path is 6-17% above
+  it". The earlier clause "value edits held below the break-even of the
+  closed-loop trace" is now "value edits rare enough that re-keying does
+  not erase the band's gain".
+* **F3 protocol names.** The held-out paragraph now says that 86.8% (86.0%
+  pooled) is the same frozen tuple scored on the quarter it was fitted on,
+  that the leave-one-process-out of the previous paragraph refits per
+  process (81.0%, 82.3%), and that three replays of 600 decisions involve
+  no refitting. Sect. 7 reads "86.8% in-sample on its own quarter to
+  84.5%"; Sect. 1 carries the same qualifier.
+* **m1 record.** `exp/tab2_main.py` reads and pins `n_rules = 1000` and
+  `edits_by_kind = {cap: 316, pair: 251, rel: 33}` (from `lat_by_kind` n on
+  all three arms, identical) into `exp/out/tab2_main.json`; `expected.json`
+  asserts both.
+* **m2/m3.** "inside the 6% spread between processes" is gone. Sect. 6.6
+  labels both re-key / store pairs: 4.0 us vs 18.1 ms, store 1.4 s /
+  104 MB = second host, 412,875 rows / 3,253,957 rows; 9.5 ms vs 2.4 us,
+  store 0.83 s / 44.6 MB = reference host, 1,394,553 rows.
+* **m4.** `exp/closed_loop.py` docstring: 96 -> 144 corrections, 2.1% /
+  16.7% -> 1.4% / 11.1%.
+* **Text.** Title, abstract and Table 2 numbers unchanged. 13 pages; body
+  and acknowledgements end on p12; references alone on p13.
+
 ## v1.0-pvldb20-r43 - 2026-12-22 (two new experiments: the closed loop, the held-out CMS quarter)
 
 Fifteenth review, both required experiments (Experiment, Analysis & Benchmark;

@@ -21,8 +21,8 @@ emitted net delta is compared with an oracle that recomputes the disjunction
 from scratch for the whole code; mid-trace and at the end the whole support
 array is compared with the oracle formula.  Any mismatch aborts.
 
-Value-edit tiers: 0, 2 and 16 edits per 96-correction trace (0%, 2.1%,
-16.7% of corrections).  An edit toggles one line between units 4 and 5,
+Value-edit tiers: 0, 2 and 16 edits per 144-correction trace (0%, 1.4%,
+11.1% of corrections).  An edit toggles one line between units 4 and 5,
 which changes the line's support count but never its verdict on either cap
 (4 and 5 are both condemned while AUX condemns), so edits stress index and
 state maintenance, not emission.
@@ -66,7 +66,7 @@ SCOPES = [("s401", 401), ("q1", 6969), ("med", 44606), ("q3", 412875)]
 SHAPES = [("flip", 0.042), ("mixed", 0.401), ("masked", 0.401)]
 D_POOL = 0.01                     # per-code edit pool at unit 4 (added to flip)
 ROUNDS = 12
-TIERS = [("zero", 0), ("low", 2), ("high", 16)]   # edits per trace (96 corr.)
+TIERS = [("zero", 0), ("low", 2), ("high", 16)]   # edits per trace (144 corr.)
 ARMS = ["R", "B", "PF", "VF"]
 STAGES = ["Q", "R_ve", "B_ve", "MAINT"]
 

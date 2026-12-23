@@ -1166,3 +1166,33 @@ in `expected.json`.
   paragraph (its table is folded into text, so there is no Table 8); Sect. 7
   and Sect. 9 updated. Title, abstract and Table 2 numbers are unchanged.
   13 pages; body and acknowledgements end on p12, references alone on p13.
+
+### r44 - round-16 review: rule count, closed-loop tiers, protocol names (2026-12-23)
+
+Sixteenth review (EA&B; 85.8, accept with conditions: F1-F3 fixable-major,
+m1-m4 minor; no new experiment). Text-level fixes and one stored record
+field; no timing re-run.
+
+* **F1.** `10^3` (Table 2 caption, Sect. 6.1, Sect. 2.2; extracts from the
+  PDF as "103 rules") is now `1,000` in all three, matching
+  `w12_results.json` (`n_rules = 1000`, `pi_c = 0.01`, 10 rules per batch).
+* **F2.** Sect. 6.6 drops the break-even edit rate (0.17 edits per 144
+  corrections, 0.12%) and the "6% spread between processes" clause; it now
+  reports the measured tiers: only VF below R at zero by 0.8% at the median
+  process (0.2-2.7% across the three processes, against a 20-23% spread of
+  the process totals), no routed path winning at zero edits, and every
+  routed path 6-17% above R at two edits per trace (1.4%). The conclusion
+  replaces "once value edits exceed 0.1% of corrections" with the same
+  measured-tier sentence.
+* **F3.** The held-out paragraph names the protocol: 86.8% (86.0% pooled)
+  is the same frozen tuple scored on the quarter it was fitted on; the
+  leave-one-process-out refits per process (81.0%, 82.3%); three replays of
+  600 decisions, no refitting in the comparison. Sect. 7 and Sect. 1 carry
+  the in-sample qualifier.
+* **m1.** `exp/tab2_main.py` and `exp/out/tab2_main.json` gain `n_rules`
+  (1000) and `edits_by_kind` (cap 316, pair 251, rel 33); `expected.json`
+  asserts both.
+* **m2/m3/m4.** "6% spread" removed; Sect. 6.6 labels both re-key/store
+  pairs with host and row count; `exp/closed_loop.py` docstring corrected
+  to 144 corrections and 1.4% / 11.1%.
+* 13 pages; body and acknowledgements end on p12, references alone on p13.

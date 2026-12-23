@@ -5,6 +5,11 @@
   "routed": 27.0,
   "scope_recompute": 23.6
  },
+ "edits_by_kind": {
+  "cap": 316,
+  "pair": 251,
+  "rel": 33
+ },
  "flips": 42116,
  "flips_deterministic": 42111,
  "gates": {
@@ -45,6 +50,7 @@
    "ptp_pairs": 2329847
   }
  },
+ "n_rules": 1000,
  "p99_us": {
   "band": 106.4,
   "routed": 81.9,

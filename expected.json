@@ -529,12 +529,18 @@
     "routed": 27.0,
     "scope_recompute": 23.6
    },
+   "edits_by_kind": {
+    "cap": 316,
+    "pair": 251,
+    "rel": 33
+   },
    "flips": 42116,
    "instance": {
     "n_batches": 60,
     "n_corr": 600,
     "n_l": 996298
    },
+   "n_rules": 1000,
    "set_equality_300": true
   },
   "exp/out/units_bound.json": {

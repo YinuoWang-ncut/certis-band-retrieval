@@ -43,6 +43,13 @@ def main():
         if c["policy"] == "CERTIS":
             out["flips"] = c["flips_total"]
             out["paths"] = c["paths"]
+        # Per-kind counts of the 600 timed events (cap / pair / rel), read from
+        # the archived lat_by_kind n fields; identical on all three arms.
+        kinds = c.get("lat_by_kind", {})
+        counts = {k: kinds[k]["n"] for k in ("cap", "pair", "rel") if k in kinds}
+        if counts:
+            out.setdefault("edits_by_kind", counts)
+            assert counts == out["edits_by_kind"], (c["policy"], counts, out["edits_by_kind"])
 
     log = io.open(os.path.join(REC, "w12_out.txt"), encoding="utf-8", errors="replace").read()
     m = re.search(r"lines=\s*996,298.*?FULL=\s*([\d.]+)ms", log, re.S)
@@ -53,6 +60,9 @@ def main():
 
     assert out["arms_us"] == {"routed": 27.0, "scope_recompute": 23.6, "band": 28.7, "full": 7260.0}, out["arms_us"]
     assert out["flips"] == 42116 and out["set_equality_300"]
+    out["n_rules"] = cells[0]["n_rules"]
+    assert out["n_rules"] == 1000, out["n_rules"]
+    assert out["edits_by_kind"] == {"cap": 316, "pair": 251, "rel": 33}, out["edits_by_kind"]
     rerun = os.path.join(HERE, "out", "tab2_rerun.json")
     if os.path.exists(rerun):
         r = json.load(io.open(rerun, encoding="utf-8"))
