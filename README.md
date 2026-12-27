@@ -86,7 +86,7 @@ thing in the table that is not pinned.
 
 | step | command | needs | reference box | you should see |
 |---|---|---|---|---|
-| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 77 scripts, every one accounted for` |
+| ledger | `python tools/audit.py` | nothing (stdlib) | 0.1 s | `audit clean -- 82 scripts, every one accounted for` |
 | theorem witnesses | `python tests/test_theorems.py` | nothing (stdlib) | 0.1 s | `11 / 11 passed` |
 | five stages on the shipped corpus | `python exp/synth_e2e.py` | numpy | 0.7 s | `OK: every flip reproduced, none invented` |
 | every corpus-free number | `python reproduce.py --no-data` | numpy, duckdb, matplotlib, pyarrow | 94 s | `all assertions hold`, exit 0 |
@@ -727,7 +727,7 @@ the inequality, the algorithm, the table, the figure and the artifact.
 * **The census is recounted at the tuple.** `exp/out/tuples.json` gains
   `census_600`: of the 600 corrections, 430 sit at or below 1,005 and 401 at or
   below 594; 170 and 199 are above. The 427/173 pair computed at 959 is retired.
-* **Table 6 is verification-only, and its CERTIS row was recomputed.** The
+* **Table 7 is verification-only, and its CERTIS row was recomputed.** The
   caption said the probe was included while every row was `n0 = dp/kappa`; the
   CERTIS row now reads kappa 0.214, n0 594, dp 127, and k* = -43 =
   kappa(394-594). The probe-inclusive floor stays in Table 5 and is not used here.
@@ -762,7 +762,7 @@ the inequality, the algorithm, the table, the figure and the artifact.
   above-floor 2 / 9), and `reproduce.py --no-data` passes on the packaged
   tree.
 * **Page limit** holds: body and acknowledgements end on p12, references alone on
-  p13; the abstract is 250 words.
+  p13; the abstract is 167 words.
 
 ### r6 — what the third review changed (cost tuples, one accounting for the build)
 
@@ -830,8 +830,7 @@ same objects the paper names, in that order.
 
 * **Tables renumbered.** The revision adds a task-matched arms table at 6.2 (four arms, one
   task: path R 9.5 us, band 13.7 us, IVM deliver 137.2 us, IVM certify 153.4 us). It is now
-  Table 3, so the calibration record is Table 5, the seven fittings Table 6, and the copy cost
-  Table 7. Every reference to a paper table in this file has been renumbered to match the
+  Table 3, so the calibration record is Table 5, Table 6 is the transfer matrix, the seven fittings are Table 7, and the controlled replay is Table 8. Every reference to a paper table in this file has been renumbered to match the
   manuscript of 2026-12-14; `tab:tuples`, `tab:fittings` and `tab:build` are unchanged as labels.
 * **What the new table is for.** It is the same record this file describes under
   `exp/ivm_h2h` and `exp/path_r_h2h`, priced against one task rather than two denominators:
@@ -879,7 +878,7 @@ same objects the paper names, in that order.
   best on F's own 480-cell fit grid, scores 88.0% on the same 2,940 cells and pays
   5.21% (32.1 ms): the criterion's two fitted numbers are what carries the transfer.
   Pinned as `selectivity`.
-* **Table 7 (copy cost) is now two sentences** in Sect. 6.5: the four (T_R, T_B)
+* **Table 8 (controlled replay) is now two sentences** in Sect. 6.5: the four (T_R, T_B)
   pairs are printed in the text and the table is gone, so the table list is
   six entries (`tools/preflight.py` patched).
 
@@ -934,7 +933,7 @@ same objects the paper names, in that order.
 ### r35 - the decision map, drawn where no fit has seen
 
 * **Fig. 1 is new, and it is now the first thing on page 2.** Six panels, one per
-  bare layout of Table 6, 3 x 2 across one column: x is log10 n, y is k, and a
+  bare layout of Table 7, 3 x 2 across one column: x is log10 n, y is k, and a
   dot is coloured by the arm the stopwatch measured faster (blue band, orange
   scope recompute) on the 2,940 held-out (n, k) cells of Sect. 6.4 -- 490 per
   layout, the three unseen instances of `exp/n0_holdout/n0_holdout.json`
@@ -966,7 +965,7 @@ same objects the paper names, in that order.
      floors follow: n0 = dp / kappa (verification only) and
      n0+Q = (dp + Q / c_B) / kappa once a probe of Q is charged. Do not borrow a
      tuple from another machine or another record: the six bare layouts of
-     Table 6 move kappa over 57x (0.030 to 1.723).
+     Table 7 move kappa over 57x (0.030 to 1.723).
   2. **If you have a region instead of a point, take the centre line.** For a
      convex region E of (kappa, dp) symmetric about its centre, the centre line
      is minimax, with worst-case excess c_B h_E(g), the support function at
@@ -1220,3 +1219,54 @@ fixable-major, m1-m3 minor; no new experiment; text only).
   0.002-0.004"; Sect. 2.2 gives |D| from 2.9e5 (not 10^6) to 1.7e7; the
   abstract says median scope-recomputation latency.
 * 13 pages; body and acknowledgements end on p12, references alone on p13.
+
+### r47 - B1 engine obligation, B2 certificate coverage (2026-12-27)
+
+* **B1 Table 9.** SQLite 3.53.1 runs the whole obligation (audit INSERT,
+  verdict UPDATE and COMMIT inside the clock) over a 3,253,957-row store,
+  12 cells, 3 processes x 30 paired reps: checks pass 12/12, band faster
+  12/12, B/R 0.20-0.80 at p50, p99 max 0.982; at 401 rows band wins
+  (0.51-0.80) where the NumPy controlled replay loses (1.12-1.23).
+* **B2 coverage.** The empty-band certificate is extended to all 29
+  ever-moving codes (18 carried, 11 not: 9 absent, 2 national-only) and the
+  held-out 2026 Q1 MUE season (16 increases: 2 empty, 4 undecided, 4 inside,
+  6 unobserved; zero non-empty band certified empty).
+* **A-section fixes.** k/n provenance (600-correction stream, n=401, k=97,
+  ratio of medians 0.24), duplicate scope sentence removed, three 2024
+  SIGMOD Companion references added, README and claim-to-code table numbers
+  corrected, transfer wording aligned.
+* **Artifact.** New exp/sqlite_obligation.py and
+  exp/certificate_coverage.py; manifest and claim-to-code updated; audit
+  clean (82 scripts). Abstract unchanged. 13 pages; body ends p13 and
+  references complete on p13.
+
+### r46 - round-18 cold review: controlled replay named, transfer matrix, obligations (2026-12-27)
+
+Eighteenth review (cold read, 81.0/100, 30% acceptance; F1-F5,
+m1-m7, T1/T2). Text and one derived table; no new timing.
+
+* **T1-1/T1-2.** Sect. 6.6 names the controlled replay (one correction
+  from probe to write-back, resident index, 60 reps x 3 processes, second
+  host, store 3,253,957 rows; the 412,875-row cells are those quoted in the
+  abstract). Sect. 6.1 labels the verification-only 1.04 as a different
+  accounting and gives per-run medians 1.01/0.91/0.92/0.99 with paired
+  bootstrap intervals.
+* **T1-3/T1-4.** Density is defined as k/n throughout; the ratio figures
+  are labelled as medians of per-run ratios vs ratios of per-process
+  medians in docs/claim-to-code.md.
+* **T1-5.** Sect. 1.2 and 6.4 place the criterion beside a constant
+  k/n < 0.25 cutoff: 89.22% vs 87.99%, regret 3.70% vs 5.21%, b=286,
+  c=250, exact McNemar p=0.1305; same accuracy class.
+* **T2-1a.** Table 6 gives the 6x6 cross-implementation transfer matrix
+  (diagonal mean 89.2, off-diagonal 79.3, range 54.5-95.3).
+* **T2-1b/1c, T2-2b.** Obligation exits and policy outcomes on the 600
+  corrections are reported together; robustness across the second host,
+  width pairs, held-out quarter and leave-one-process-out is summarized.
+* **m1-m7.** Runtime/JIT moves kappa (not "representation"); cell tags use
+  scope rows; five 2025-2026 PVLDB references added; one denominator fixed;
+  break-even stated at this scope; a_sigma/a_p/kappa defined; calibration
+  and held-out quarters named.
+* **Artifact.** New exp/r46_analyses.py and exp/out/r46_analyses.json;
+  manifest and claim-to-code updated; audit clean (80 scripts).
+* **Page.** The grid figure is removed from the body for space; body and
+  acknowledgements end on p12, p13 is references only.

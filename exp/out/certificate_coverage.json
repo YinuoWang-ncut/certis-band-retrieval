@@ -1,0 +1,501 @@
+{
+ "source": {
+  "utilization": "utilization.json",
+  "mue_base": "mue_2025q1_pra",
+  "mue_heldout": "mue_2026q1_pra",
+  "ptp_heldout": [
+   "q2026q3_ccipra_f1.zip",
+   "q2026q3_ccipra_f2.zip",
+   "q2026q3_ccipra_f3.zip",
+   "q2026q3_ccipra_f4.zip"
+  ]
+ },
+ "coverage": {
+  "move_codes": 29,
+  "carried_codes": 18,
+  "unobserved_codes": 11,
+  "increase_codes": 25,
+  "carried_increase_codes": 16,
+  "unobserved_increase_codes": 9,
+  "certified_codes": 3,
+  "certified_codes_list": [
+   "0562T",
+   "21085",
+   "G0465"
+  ],
+  "observed_groups": 34569
+ },
+ "increases": {
+  "total": 98,
+  "certified_empty": 13,
+  "undecided": 27,
+  "inside_on_the_mean": 23,
+  "unobserved": 35,
+  "certified_share": 0.1327,
+  "certified_share_among_carried": 0.2063
+ },
+ "missing": {
+  "count": 11,
+  "provider_service_absent": 11,
+  "national_totals_present": 2,
+  "codes": [
+   {
+    "code": "0211U",
+    "increases": 0,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "0313U",
+    "increases": 0,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "0560T",
+    "increases": 3,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "77387",
+    "increases": 2,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "90381",
+    "increases": 5,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "G0146",
+    "increases": 5,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "J0911",
+    "increases": 5,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "J1628",
+    "increases": 5,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "present",
+    "national_S": "4800",
+    "national_B": "24"
+   },
+   {
+    "code": "J1931",
+    "increases": 4,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   },
+   {
+    "code": "J2267",
+    "increases": 5,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "present",
+    "national_S": "17702",
+    "national_B": "61"
+   },
+   {
+    "code": "J2326",
+    "increases": 1,
+    "provider_service": "absent (no S or B rows)",
+    "geography_national": "absent",
+    "national_S": null,
+    "national_B": null
+   }
+  ]
+ },
+ "per_code": [
+  {
+   "code": "0211U",
+   "carried": false,
+   "groups": null,
+   "increases": 0,
+   "decreases": 5,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "0313U",
+   "carried": false,
+   "groups": null,
+   "increases": 0,
+   "decreases": 5,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "0560T",
+   "carried": false,
+   "groups": null,
+   "increases": 3,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 3
+  },
+  {
+   "code": "0562T",
+   "carried": true,
+   "groups": 3,
+   "increases": 3,
+   "decreases": 0,
+   "certified_empty": 3,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "0640T",
+   "carried": true,
+   "groups": 61,
+   "increases": 0,
+   "decreases": 5,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "21085",
+   "carried": true,
+   "groups": 38,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 5,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "64772",
+   "carried": true,
+   "groups": 91,
+   "increases": 4,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 4,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "77387",
+   "carried": false,
+   "groups": null,
+   "increases": 2,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 2
+  },
+  {
+   "code": "88346",
+   "carried": true,
+   "groups": 710,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 5,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "90381",
+   "carried": false,
+   "groups": null,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 5
+  },
+  {
+   "code": "96127",
+   "carried": true,
+   "groups": 9200,
+   "increases": 1,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 1,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "G0022",
+   "carried": true,
+   "groups": 14,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 5,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "G0024",
+   "carried": true,
+   "groups": 14,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 5,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "G0146",
+   "carried": false,
+   "groups": null,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 5
+  },
+  {
+   "code": "G0447",
+   "carried": true,
+   "groups": 3529,
+   "increases": 0,
+   "decreases": 3,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "G0465",
+   "carried": true,
+   "groups": 1,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 5,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J0585",
+   "carried": true,
+   "groups": 3723,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 5,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J0589",
+   "carried": true,
+   "groups": 7,
+   "increases": 3,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 3,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J0911",
+   "carried": false,
+   "groups": null,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 5
+  },
+  {
+   "code": "J1010",
+   "carried": true,
+   "groups": 16352,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 5,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J1628",
+   "carried": false,
+   "groups": null,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 5
+  },
+  {
+   "code": "J1931",
+   "carried": false,
+   "groups": null,
+   "increases": 4,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 4
+  },
+  {
+   "code": "J2267",
+   "carried": false,
+   "groups": null,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 5
+  },
+  {
+   "code": "J2326",
+   "carried": false,
+   "groups": null,
+   "increases": 1,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 1
+  },
+  {
+   "code": "J3300",
+   "carried": true,
+   "groups": 122,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 0,
+   "inside_on_the_mean": 5,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J7322",
+   "carried": true,
+   "groups": 671,
+   "increases": 3,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 3,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J9119",
+   "carried": true,
+   "groups": 16,
+   "increases": 3,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 3,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J9358",
+   "carried": true,
+   "groups": 6,
+   "increases": 5,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 5,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  },
+  {
+   "code": "J9380",
+   "carried": true,
+   "groups": 11,
+   "increases": 1,
+   "decreases": 0,
+   "certified_empty": 0,
+   "undecided": 1,
+   "inside_on_the_mean": 0,
+   "forced_overtake": 0,
+   "unobserved": 0
+  }
+ ],
+ "heldout_quarter": {
+  "season": "2026q1",
+  "baseline": "2025q1",
+  "increases": 16,
+  "codes": 16,
+  "certified_empty": 2,
+  "undecided": 4,
+  "inside_on_the_mean": 4,
+  "unobserved": 6,
+  "nonempty_certified_empty": 0,
+  "certified_share": 0.125,
+  "ptp_pairs": 2325598,
+  "ptp_raw_rows": 2633389,
+  "ptp_codes": 13308,
+  "mue_codes": 15060,
+  "rule_universe_codes": 17672,
+  "heldout_increases_in_ptp": 4,
+  "heldout_increases_in_universe": 16
+ }
+}

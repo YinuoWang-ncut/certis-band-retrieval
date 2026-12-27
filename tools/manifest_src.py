@@ -85,8 +85,12 @@ ROWS = {
         (C, "one line per certified-empty move; the slack a reader can recount"),
     "exp/closed_loop.py":
         (E, "Sect. VI-F closed loop: one correction sequence of 144 corrections in 12 rounds over 12 codes in one store, four arms, value edits at 0 / 2 / 16 per trace, re-key on the flat sorted index"),
+    "exp/sqlite_obligation.py":
+        (P, "Table 9: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store"),
     "exp/heldout_cms.py":
         (C, "Sect. VI-F held-out quarter: the frozen order-controlled tuple on 2026 Q3 practitioner PTP plus the 2026 Q1 MUE season; needs those five CMS files under CERTIS_DATA"),
+    "exp/certificate_coverage.py":
+        (C, "Sect. VI-E certificate coverage over all 29 ever-moving codes and the held-out 2026 Q1 MUE season; needs the CY2024/CY2026 MUE, 2026 Q3 PTP and geo files under CERTIS_DATA"),
     # ---- run once, output stored, numbers pinned by expected.json ---------
     "exp/bigscope.py":
         (P, "bare paths at five scope sizes; its stored run is what V-D quotes"),
@@ -144,6 +148,8 @@ ROWS = {
         (P, "the third host (two-vCPU Linux cloud guest); run there, records stored, refit here"),
     "exp/ellipse.py":
         (P, "the box of marginal ranges against the 95% ellipse: the two (kappa, dp) records, no timing"),
+    "exp/r46_analyses.py":
+        (P, "r46 derived summaries: cross-implementation transfer matrix, McNemar comparison, obligation exits, robustness"),
     "exp/fig_decision.py":
         (P, "the decision map (Fig. 1): 2,940 held-out (n, k) cells, measured winner against k + dp < kappa n, counts only"),
     # ---- superseded, kept for the record ---------------------------------

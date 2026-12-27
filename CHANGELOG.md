@@ -1,3 +1,39 @@
+## v1.0-pvldb20-r48 - 2026-12-27 (round-20 text fixes; abstract frozen)
+
+* Closed-loop zero-edit wording corrected in Sect. 6.6 and Sect. 9: VF ties R
+  (paired median ratio 0.999, 95% CI 0.975-1.017), PF below R in process 1
+  only; per-tier median process and zero-edit R totals stated.
+* Held-out/transfer wording scoped to held-out cells and quarters of the
+  same generator; McNemar p=0.13 marked descriptive.
+* SQLite derived-query numbers added to Sect. 6.2; Drools row removed from
+  Table 1; Table 2 three-store caption, Table 5 rounding note, p99 contrast
+  added to Sect. 6.6.
+* Related work and threats trimmed; body and acknowledgments end p12,
+  references p13; abstract unchanged from r46.
+
+## v1.0-pvldb20-r47 - 2026-12-27 (B1 engine obligation, B2 certificate coverage; round-19 revisions)
+
+* Added SQLite 3.53.1 whole-obligation experiment (Table 9): 12 cells,
+  3 processes x 30 paired reps, B/R 0.20-0.80 at p50, band faster 12/12.
+* Extended the empty-band certificate to all 29 ever-moving codes and a
+  held-out 2026 Q1 MUE season (Section 6.5): 18 carried, 16 of 25
+  increasing codes carried, 16 held-out moves, zero non-empty mislabels.
+* A-section fixes: k/n = 0.303 provenance, removed duplicate scope sentence,
+  three 2024 SIGMOD Companion references, README/claim table numbering,
+  transfer range wording; abstract frozen.
+* Added exp/sqlite_obligation.py, exp/certificate_coverage.py; manifest,
+  docs/claim-to-code.md and reproduce.py updated; body and refs end p13.
+
+## v1.0-pvldb20-r46 - 2026-12-27 (text, one derived table; round-18 cold review)
+
+* Named the controlled replay in Sect. 6.6 and separated the
+  verification-only accounting in Sect. 6.1.
+* Added per-run medians/bootstrap intervals, k/n density definition,
+  constant-cutoff comparison (McNemar p=0.1305), 6x6 transfer matrix,
+  obligation exits and robustness summaries.
+* Added exp/r46_analyses.py, exp/out/r46_analyses.json; manifest and
+  docs/claim-to-code.md updated; audit clean.
+* Removed the grid figure from the body for space; body and ack end p12.
 ## v1.0-pvldb20-r45 - 2026-12-23 (text only: round-17 numerical precision)
 
 Seventeenth review (EA&B; 86.5, accept with conditions: 0 fatal, 3
