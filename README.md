@@ -381,6 +381,25 @@ their slacks) and `exp/utilization.json` carry SHA-256 in `manifest.sha256`, so
 a reader can check our arithmetic without the 3.25 GB file, and re-derive the
 counts with it.
 
+A second public programme uses the DME Supplier Services MUE tables and the
+CY2024 Medicare DME, Devices & Supplies by Supplier and Service release. The
+twelve quarterly MUE ZIPs (2024 Q1--2026 Q4) are on the CMS MUE archive page
+`https://www.cms.gov/medicare/coding-billing/national-correct-coding-initiative-ncci-edits/medicare-ncci-medically-unlikely-edit-mue-archive`
+and are saved as `data/dme/dme_<quarter>.zip`. The utilisation file is
+`https://data.cms.gov/sites/default/files/2026-07/`
+`9213e585-a53b-4728-bd47-5713c80ab2ba/mup_dme_ry26_p05_v10_dy24_suphpr.csv`
+(188,599,281 bytes), saved as
+`data/dme/mup_dme_ry26_p05_v10_dy24_suphpr.csv`; the script also accepts
+per-code JSON rows in `data/dme/api_cache/<CODE>.json` with the same five
+columns (`Suplr_NPI`, `HCPCS_Cd`, `Suplr_Rentl_Ind`, `Tot_Suplr_Clms`,
+`Tot_Suplr_Srvcs`). It reads `Tot_Suplr_Srvcs` as $S$ and `Tot_Suplr_Clms` as
+$K$, sums the rental rows within each (NPI, HCPCS) supplier group, and applies
+the same certificate with $K$ replacing $B$: every claim has at least one line,
+so $S-K+1<l$ certifies the band empty. The fourteen carried event codes read
+20,271 supplier rows; zero MUE values mark no active cap, and the 15
+zero-to-positive introductions are counted separately from the 32 edits
+between positive caps.
+
 ## Two places where the artifact disagrees with a careless reading
 
 **`rank_probe.py` reports a ratio, not a latency.** Running the probe through
@@ -608,6 +627,17 @@ consecutive transitions of the six public Practitioner MUE releases (2025 Q1 to
 21085, G0465 and 0562T), 8 are undecided, 5 place a group mean inside the band,
 37 are unobserved, and 16 are carried (3 of 16 certified). No non-empty band is
 certified empty.
+
+*Second public programme: DME.* `exp/fm1_dme_programme.py` repeats the check on
+the DME Supplier Services MUE tables, a different provider type and rule file:
+twelve quarterly releases (2024 Q1 to 2026 Q4) contain 32 upward edits between
+positive caps on 32 codes (15 zero-to-positive introductions excluded). Linking
+the CY2024 DME by Supplier and Service release gives 20,271 supplier--code rows
+over 14 carried codes, with the certificate using claim count $K$ as the
+line-count floor: 1 certified empty (A7021: 35 services in 35 claims,
+$S-K+1=1<2$), 9 undecided, 4 inside on the mean, 0 forced overtake and 18
+unobserved. No carried code with a group mean inside the band is certified
+empty.
 
 The empty-band statement is scoped accordingly: inside the single-threshold
 theorem an empty candidate band implies an empty flip set, while validity

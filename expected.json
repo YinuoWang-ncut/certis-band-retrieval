@@ -348,6 +348,26 @@
    "passed": 5,
    "total": 5
   },
+  "exp/out/fm1_dme_programme.json": {
+   "overall": {
+    "carried_codes": 14,
+    "certified_codes": [
+     "A7021"
+    ],
+    "certified_empty": 1,
+    "codes": 32,
+    "forced_overtake": 0,
+    "increases": 32,
+    "inside_on_the_mean": 4,
+    "undecided": 9,
+    "unobserved": 18,
+    "upward_edits_all": 47,
+    "zero_to_positive_excluded": 15
+   },
+   "source": {
+    "utilization_rows_read": 20271
+   }
+  },
   "exp/out/grid80.json": {
    "cells": 80,
    "delta_complete": true,

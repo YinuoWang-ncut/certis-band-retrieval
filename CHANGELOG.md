@@ -1,3 +1,21 @@
+## v1.0-pvldb20-r50 - 2026-12-27 (FM-1: second public rule programme, DME Supplier Services MUE; abstract frozen)
+
+* Added a genuinely separate public rule programme to Sect. 6.5: twelve
+  quarterly DME Supplier Services MUE releases (2024 Q1 to 2026 Q4) and the
+  CY2024 DME by Supplier and Service release, a different provider type and
+  rule file from the Practitioner MUE analysis.
+* DME MUE releases contain 32 upward edits between positive caps on 32 codes
+  (15 zero-to-positive introductions excluded; zero marks no active cap).
+  Linking 20,271 supplier-code rows over 14 carried codes with the same
+  aggregate certificate using claims K as the line-count floor (each claim has
+  at least one line) gives 1 certified empty (A7021: 35 services in 35 claims,
+  S-K+1=1<2), 9 undecided, 4 inside on the mean, 0 forced overtake and 18
+  unobserved; no carried code with a group mean inside the band is certified
+  empty.
+* Added exp/fm1_dme_programme.py and exp/out/fm1_dme_programme.json; manifest,
+  claim-to-code.md, README, expected.json and reproduce.py updated. Abstract
+  unchanged from r46; body and acknowledgments end p12, references p13.
+
 ## v1.0-pvldb20-r49 - 2026-12-27 (FM-1: expanded held-out MUE transitions; abstract frozen)
 
 * Expanded the Sect. 6.5 held-out certificate sample from one 2026 Q1
