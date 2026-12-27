@@ -12,6 +12,7 @@ exp/brin_same_instance.py	provenance	the BRIN arm of Sect. 6.2; needs a local Po
 exp/build_amort.py	entry	build time, space per row and the amortisation count
 exp/build_triple.py	entry	bare kernels on that same store, under both compactions and gathers
 exp/certificate_coverage.py	corpus	Sect. VI-E certificate coverage over all 29 ever-moving codes and the held-out 2026 Q1 MUE season; needs the CY2024/CY2026 MUE, 2026 Q3 PTP and geo files under CERTIS_DATA
+exp/fm1_heldout_seasons.py	corpus	FM-1 expansion of the Sect. VI-E held-out certificate sample to five consecutive quarterly MUE transitions (2025 Q1 to 2026 Q4; 53 upward edits on 53 codes); needs the six MUE releases and CY2024 provider-service CSV under CERTIS_DATA
 exp/certificate_reach.py	provenance	how far the emptiness certificate reaches, and the S/B correlation
 exp/cheap.py	corpus	the two cheaper certification structures, and the 13 of 98
 exp/closed_loop.py	entry	Sect. VI-F closed loop: one correction sequence of 144 corrections in 12 rounds over 12 codes in one store, four arms, value edits at 0 / 2 / 16 per trace, re-key on the flat sorted index

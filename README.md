@@ -601,6 +601,14 @@ columns without our code. It needs the CMS provider-service release and the six
 MUE packs; without them it stops with the download pointer, as `exp/utilization.py`
 does.
 
+*Expanded held-out transitions.* `exp/fm1_heldout_seasons.py` extends the held-out
+certificate check from one season (2026 Q1 vs 2025 Q1, 16 increases) to all five
+consecutive transitions of the six public Practitioner MUE releases (2025 Q1 to
+2026 Q4). The 53 upward edits fall on 53 distinct codes: 3 certify empty (again
+21085, G0465 and 0562T), 8 are undecided, 5 place a group mean inside the band,
+37 are unobserved, and 16 are carried (3 of 16 certified). No non-empty band is
+certified empty.
+
 The empty-band statement is scoped accordingly: inside the single-threshold
 theorem an empty candidate band implies an empty flip set, while validity
 intervals, override interaction and the other corrections are outside that scope

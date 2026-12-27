@@ -1,3 +1,16 @@
+## v1.0-pvldb20-r49 - 2026-12-27 (FM-1: expanded held-out MUE transitions; abstract frozen)
+
+* Expanded the Sect. 6.5 held-out certificate sample from one 2026 Q1
+  baseline-relative season (16 increases) to all five consecutive quarterly
+  transitions of the six public Practitioner MUE releases (2025 Q1 to 2026
+  Q4): 53 upward edits on 53 distinct codes.
+* Results: 3 certified empty (again 21085, G0465, 0562T), 8 undecided,
+  5 inside on the mean, 37 unobserved; 16 of 53 carried, 3 certified among
+  carried; zero non-empty false empties.
+* Added exp/fm1_heldout_seasons.py and exp/out/fm1_heldout_seasons.json;
+  manifest, claim-to-code.md and reproduce.py updated. Abstract unchanged
+  from r46; body and acknowledgments end p12, references p13.
+
 ## v1.0-pvldb20-r48 - 2026-12-27 (round-20 text fixes; abstract frozen)
 
 * Closed-loop zero-edit wording corrected in Sect. 6.6 and Sect. 9: VF ties R

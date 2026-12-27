@@ -170,6 +170,7 @@ def main():
                                       "--rep", "99",
                                       "--out", os.path.join("exp", "out", "_repro_heldout_rot.json")], ROOT)
             ok &= run("certificate_coverage", [PY, os.path.join("exp", "certificate_coverage.py")], ROOT)
+            ok &= run("fm1_heldout_seasons", [PY, os.path.join("exp", "fm1_heldout_seasons.py")], ROOT)
 
     # Table VII and the decision line of Sect. V-E, from numbers already stored:
     # n0_holdout/analyze.py reduces the corrected bare-layout measurement to the
