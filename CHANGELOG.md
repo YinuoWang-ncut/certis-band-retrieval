@@ -1,3 +1,22 @@
+## v1.0-pvldb20-r51 - 2026-12-28 (round-21 page red-line fix and S3/S4 wording; abstract frozen)
+
+* Text-only revision: no data, script, table value or number changes.
+  Corrects the r50 page-budget claim; r50 remained 13 pages with the last
+  sentence of the conclusion and acknowledgments on p13.
+* Page red line fixed: body and acknowledgments now end on p12 (bottom
+  y=708.6) and p13 begins with REFERENCES at y=85.4; abstract unchanged
+  from r46.
+* Sect. 6.5 completed the DME certificate wording: K is Tot_Suplr_Clms
+  summed over rental rows of an (NPI, code) group; 32 positive-to-positive
+  upward edits (15 zero-to-positive excluded); boundary sentence for the
+  single group mean inside the band (A7021, mu=1<2).
+* Sect. 1.2, 1.3 and 6.6 scope the thirteen certificates to the
+  Practitioner programme and report one DME move (A7021); Sect. 7 states
+  that the certificate covers two public programmes while timings and the
+  (n,k) grid are one programme's generated claims.
+* Condensed Sect. 6.5, 6.6 and Related Work; removed the unreplicated
+  "within 0.1 us of parity" clause.
+
 ## v1.0-pvldb20-r50 - 2026-12-27 (FM-1: second public rule programme, DME Supplier Services MUE; abstract frozen)
 
 * Added a genuinely separate public rule programme to Sect. 6.5: twelve
