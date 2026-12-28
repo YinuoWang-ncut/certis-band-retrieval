@@ -1,3 +1,10 @@
+## v1.0-pvldb20-r55 - 2026-12-28 (second generator: relative-score rule family; abstract frozen)
+
+* Added a second generator, relative-score claims (float score, rule s > lambda, no cap; moved 0.80 -> 0.40, standing 0.60; densities 0.060/0.300), to test whether the break-even result is specific to the cap/unit generator. New `exp/second_generator.py`: same 4 scopes x 3 shapes x 2 densities plus 4 empty cells, 3 processes x 60 paired reps, state reset outside the clock, checks all pass. Table 9 bottom block: band wins 5/24 non-empty cells (44,606 sparse 0.90-0.96; 412,875 masked/mixed sparse 0.97), loses 412,875 dense (2.63-3.18x) and all 401-row cells (1.25-1.40x); fitted boundary moves with per-element costs (kappa 0.214 -> 0.031).
+* New `exp/second_generator_criterion.py`: fit verification-only R(n) and candidate-gather B(k) on one instance, freeze kappa=0.031 and dp=251, score 10 n x 12 k = 340 held-out (n,k) cells over three held-out instances: Eq. (9) 328/340 = 96.5%, cutoff k/n < 0.25 265/340 = 77.9%; b=63, c=0; regret 0.71% vs 30.75%.
+* Sect. 6.5/6.6: Table 9 gains the bottom block and caption now names both generators; a new "Second generator" paragraph reports 5/24 wins, the fitted boundary and the 328/340 vs 265/340 check. Text compressed to keep the 13-page red line (body and ACK end p12, p13 is REFERENCES alone). Abstract unchanged (frozen in CMT).
+* Artifact: manifest, claim-to-code and expected.json updated; audit clean, reproduce.py --no-data all assertions hold.
+
 ## v1.0-pvldb20-r54 - 2026-12-28 (round-24 rewrite: readability, constant-cutoff transfer, durability wording; abstract frozen)
 
 * Readability rewrite (§6.4–6.6, §1.3, Related Work headings): claim-first

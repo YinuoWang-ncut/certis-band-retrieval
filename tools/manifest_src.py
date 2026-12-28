@@ -91,6 +91,10 @@ ROWS = {
         (P, "Table 10: whole obligation in PostgreSQL 16.4 on the same 3,253,957-row store, 12 cells x 3 processes x 10 paired reps, synchronous_commit=off; stored, needs the generated store and a PostgreSQL cluster"),
     "exp/e1_dme_boundary.py":
         (P, "Table 9 and Sect. VI-F second-programme timing: DME Supplier Services MUE 4->6 move on three scopes, aggregate-derived claim lines, 3 processes x 60 paired reps; stored, needs the DME releases under CERTIS_DME"),
+    "exp/second_generator.py":
+        (P, "Table 9 bottom: relative-score second generator timing block on 4 scopes x 3 shapes x 2 densities plus empty cells, 3 processes x 60 paired reps; stored"),
+    "exp/second_generator_criterion.py":
+        (P, "Eq. (9) hit rate on the relative-score generator: fit on one instance, score 3 held-out instances over 10 n x 12 k = 340 cells; 328 vs 265 for the cutoff; stored"),
     "exp/heldout_cms.py":
         (C, "Sect. VI-F held-out quarter: the frozen order-controlled tuple on 2026 Q3 practitioner PTP plus the 2026 Q1 MUE season; needs those five CMS files under CERTIS_DATA"),
     "exp/certificate_coverage.py":

@@ -831,6 +831,34 @@
      "n_reps": 30
     }
    ]
+  },
+  "exp/out/second_generator.json": {
+   "n_proc": 3,
+   "summary": {
+    "nonempty_cells": 24,
+    "band_wins_whole": 5,
+    "timing_cells": 28
+   }
+  },
+  "exp/out/second_generator_criterion.json": {
+   "generator": "relative-score-v1",
+   "n_rows": 1048576,
+   "pool": 32768,
+   "reps": 25,
+   "summary": {
+    "cells": 340,
+    "criterion_right": 328,
+    "criterion_pct": 96.47,
+    "cutoff_right": 265,
+    "cutoff_pct": 77.94,
+    "band_measured": 18,
+    "band_criterion": 30,
+    "b": 63,
+    "c": 0,
+    "discordant": 63,
+    "criterion_regret_pct": 0.71,
+    "cutoff_regret_pct": 30.75
+   }
   }
  },
  "exp/out/tab2_main.json": {

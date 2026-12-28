@@ -67,6 +67,8 @@ exp/run_duel_repeat.py	provenance	the duel re-measured with repeated sweeps; the
 exp/same_store.py	entry	the fixed-|D| grid: 70 cells in one store; its stored run is asserted
 exp/scope_calculator.py	entry	the criterion as a calculator: counts in, the arm and the floor out
 exp/scope_vs_D.py	entry	Sect. V-A's four scopes at five store sizes; the |D| sensitivity
+exp/second_generator.py	provenance	Table 9 bottom: relative-score second generator timing block on 4 scopes x 3 shapes x 2 densities plus empty cells, 3 processes x 60 paired reps; stored
+exp/second_generator_criterion.py	provenance	Eq. (9) hit rate on the relative-score generator: fit on one instance, score 3 held-out instances over 10 n x 12 k = 340 cells; 328 vs 265 for the cutoff; stored
 exp/sigma_selfpay.py	entry	Prop. 4 measured in nesting order: mask, then update, then both
 exp/sql_same_instance.py	entry	DuckDB and SQLite on one instance, to price the candidate list
 exp/sqlite_obligation.py	provenance	Table 10: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store
