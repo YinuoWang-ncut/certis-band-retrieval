@@ -725,6 +725,112 @@
      }
     ]
    }
+  },
+  "exp/out/pg_obligation.json": {
+   "engine": "PostgreSQL 16.4",
+   "rows": 3253957,
+   "cells": 12,
+   "processes": 3,
+   "reps_per_process": 10,
+   "durability": "synchronous_commit=off",
+   "rows_data": [
+    {
+     "tag": "s401/masked/sparse",
+     "n": 401,
+     "k": 0,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "s401/flip/dense",
+     "n": 401,
+     "k": 123,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "s401/mixed/sparse",
+     "n": 401,
+     "k": 5,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "q1/masked/sparse",
+     "n": 6969,
+     "k": 0,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "q1/flip/dense",
+     "n": 6969,
+     "k": 2274,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "q1/mixed/sparse",
+     "n": 6969,
+     "k": 117,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "med/masked/sparse",
+     "n": 44606,
+     "k": 0,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "med/flip/dense",
+     "n": 44606,
+     "k": 14658,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "med/mixed/sparse",
+     "n": 44606,
+     "k": 763,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "q3/masked/sparse",
+     "n": 412875,
+     "k": 0,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "q3/flip/dense",
+     "n": 412875,
+     "k": 135551,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    },
+    {
+     "tag": "q3/mixed/sparse",
+     "n": 412875,
+     "k": 7061,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 30
+    }
+   ]
   }
  },
  "exp/out/tab2_main.json": {

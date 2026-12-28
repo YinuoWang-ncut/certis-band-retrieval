@@ -55,6 +55,7 @@ exp/n0_robust/fix_boot.py	provenance	re-does one bootstrap with the correct esti
 exp/n0_robust/n0_robust.py	provenance	n_0 across six backends; needs the JVM and sqlite builds, stored
 exp/n0_robust/probe_rows.py	entry	the rank probe re-expressed in the units of eq. (6)
 exp/path_r_h2h/path_r_h2h.py	provenance	path R on the instance Table V uses; needs the Rust harness
+exp/pg_obligation.py	provenance	Table 10: whole obligation in PostgreSQL 16.4 on the same 3,253,957-row store, 12 cells x 3 processes x 10 paired reps, synchronous_commit=off; stored, needs the generated store and a PostgreSQL cluster
 exp/policy600.py	entry	the three routing policies over the 600 corrections, composed from recorded arms; asserted
 exp/prim_cost.py	entry	the two primitives and their crossover, on a synthetic array
 exp/r46_analyses.py	provenance	r46 derived summaries: cross-implementation transfer matrix, McNemar comparison, obligation exits, robustness

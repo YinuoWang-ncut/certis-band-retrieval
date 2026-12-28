@@ -1,3 +1,27 @@
+## v1.0-pvldb20-r53 - 2026-12-28 (round-23 review fixes; PostgreSQL second engine; notation; abstract frozen)
+
+* Abstract frozen (CMT upload unchanged). Sect. 1.2 and Conclusion limit
+  the 401-row loss to the Python controlled replay (1.12-1.23x) and name
+  the SQLite / PostgreSQL whole-obligation win (0.51-0.80x).
+* Added PostgreSQL 16.4 as a second whole-obligation engine on the same
+  exp/sqlite_obligation.py store and transaction: 12 cells, 3 processes x
+  10 paired reps, synchronous_commit=off; checks 12/12, band wins 12/12,
+  B/R 0.12-0.88 at p50 (401: 0.56-0.83), p99 max 0.875. Table 10 adds a
+  PG B/R column and host/durability caption; Section 6.6 reports it.
+  New exp/pg_obligation.py and exp/out/pg_obligation.json (+ per-process
+  p1-p3 and meta); manifest, claim-to-code and expected.json updated.
+* Section 6.6 range corrected to 0.70-0.95 against 1.05-1.27 at 6,969 /
+  44,606 rows (0.51-0.60 only at 412,875); p99 reversal cells named;
+  closed-loop code-win sentence gives 0/1.4/11.1% and the two then one
+  code counts; PostgreSQL restricted-obligation sentence points to
+  Table 10's separate 3,253,957-row instance.
+* Table 5 notation now table* (both columns, 8 pt), cited in Section 4.2;
+  Tables 3, 4 and 10 called out; Section 4.2 adds the five-stage scope
+  sentence (probe through write-back, COMMIT in Table 10, build/re-key
+  separate); Table 10 caption includes host, durability, p99 over 90 reps.
+* Page red line preserved: body and acknowledgments end p12 (y=703.6),
+  p13 is REFERENCES alone; 13 pages.
+
 ## v1.0-pvldb20-r52 - 2026-12-28 (S5 notation + worked decisions; E1 DME second-programme timing; abstract frozen)
 
 * Added Table 5: notation for Sect. 6 (kappa, Delta p, n0, n0+Q, Q, sigma,

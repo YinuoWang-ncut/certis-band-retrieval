@@ -94,11 +94,13 @@ thing in the table that is not pinned.
 | everything | `python reproduce.py` | the 27 files, plus the 3.3 GB utilisation release (`data/fetch.py --cms`) for `utilization.py` and `empty_cases.py` | adds six corpus blocks; the utilisation release dominates | `all assertions hold` |
 | six bare layouts, re-timed | `python exp/n0_holdout/n0_holdout.py` | a JDK | ~90 s | the six layouts of §V-C re-measured, not read from the stored file |
 
-No GPU, no database server and no cluster: `certis.py` is numpy only, the engine
-comparison uses DuckDB and SQLite through the standard library, and the second
-machine of §V-B was a laptop. A JDK is needed only to re-time the six bare
-layouts; a Rust toolchain only to rebuild `exp/ivm_h2h/`. Timings in
-`expected.json` are `recorded`, never asserted — only the counts are host-free.
+No GPU and no cluster: `certis.py` is numpy only, the engine
+comparison uses DuckDB and SQLite through the standard library, the second
+machine of §V-B was a laptop, and PostgreSQL 16.4 is needed only to re-run
+the stored second-engine obligation record `exp/pg_obligation.py`. A JDK is
+needed only to re-time the six bare layouts; a Rust toolchain only to rebuild
+`exp/ivm_h2h/`. Timings in `expected.json` are `recorded`, never asserted —
+only the counts are host-free.
 
 
 ## Cross-machine and scale
@@ -1269,6 +1271,29 @@ fixable-major, m1-m3 minor; no new experiment; text only).
   0.002-0.004"; Sect. 2.2 gives |D| from 2.9e5 (not 10^6) to 1.7e7; the
   abstract says median scope-recomputation latency.
 * 13 pages; body and acknowledgements end on p12, references alone on p13.
+
+### r53 - round-23 review: harness--engine reconciliation, second engine, notation and scope (2026-12-28)
+
+* **M1/harness vs engine.** Sect. 1.2 and Conclusion now limit the 401-row
+  loss to the Python controlled replay (1.12-1.23x) and name the SQLite /
+  PostgreSQL whole-obligation win (0.51-0.80x); the abstract is frozen and
+  unchanged.
+* **P1-7 second engine.** Table 10 adds PostgreSQL 16.4 on the same
+  3,253,957-row store and transaction (3 processes x 10 paired reps,
+  synchronous_commit=off): checks 12/12, band wins 12/12, B/R 0.12-0.88 at
+  p50 (401: 0.56-0.83), p99 max 0.875; stored in `exp/out/pg_obligation.json`
+  and asserted structurally. New `exp/pg_obligation.py`.
+* **Minor fixes.** Sect. 6.6 range 0.70-0.95; PostgreSQL restricted run
+  points to Table 10's separate 3,253,957-row instance; Table 5 is cited,
+  spans both columns at 8 pt; Tables 3/4/10 called out; Table 10 caption
+  names host, durability and p99 definition; closed-loop code-win sentence
+  gives edit rates and counts.
+* **Scope.** Sect. 4.2 states all five stages are in the accounting and the
+  end-to-end clocks run probe to write-back (COMMIT in Table 10), with
+  build/re-key separate; notation callout in Sect. 4.2.
+* **Artifact.** Manifest, claim-to-code and expected.json updated; audit
+  clean (86 scripts). Abstract unchanged; 13 pages, body and
+  acknowledgments end p12, p13 is references alone.
 
 ### r47 - B1 engine obligation, B2 certificate coverage (2026-12-27)
 

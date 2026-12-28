@@ -1,0 +1,19 @@
+{
+ "engine": "PostgreSQL 16.4",
+ "rows": 3253957,
+ "cells": 12,
+ "loaded_cells": [
+  "s401/masked/sparse",
+  "s401/flip/dense",
+  "s401/mixed/sparse",
+  "q1/masked/sparse",
+  "q1/flip/dense",
+  "q1/mixed/sparse",
+  "med/masked/sparse",
+  "med/flip/dense",
+  "med/mixed/sparse",
+  "q3/masked/sparse",
+  "q3/flip/dense",
+  "q3/mixed/sparse"
+ ]
+}
