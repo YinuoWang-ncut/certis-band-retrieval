@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Durability-on counterfactual for the two end cells of Table 10.
+"""Durability-on counterfactual for all 12 cells of Table 10.
 
 Table 10 runs SQLite with journal_mode=OFF, synchronous=OFF inside the
 clock.  This script re-runs the same whole-obligation transaction on the same
 3,253,957-row store and the same two SQLite tables with durability on:
 journal_mode=DELETE and synchronous=FULL (commit fsync inside the clock).
 
-Pre-specified cells: the lowest durability-off B/R cell at the short scope
-(401/mixed/sparse) and at the long scope (412,875/masked/sparse) in Table 10.
-Nothing is selected after seeing the durability-on results.
+Cells: all 12 Table 10 cells (4 scopes x 3 shapes; flip uses the dense
+variant exactly as in Table 10), in Table 10 order.
+No cell is selected after seeing the durability-on results.
 
 3 fresh processes x 30 paired repetitions per cell, random arm order inside
 every repetition, state restored outside the clock.  Checks run once per
@@ -33,7 +33,12 @@ import e2e_breakeven as E          # noqa: E402
 import sqlite_obligation as S      # noqa: E402
 
 DB_DEFAULT = r"E:\tmp\pvl_sqlite_r46.db"
-CELLS = ["s401/mixed/sparse", "q3/masked/sparse"]
+CELLS = [
+    "s401/masked/sparse", "s401/flip/dense", "s401/mixed/sparse",
+    "q1/masked/sparse", "q1/flip/dense", "q1/mixed/sparse",
+    "med/masked/sparse", "med/flip/dense", "med/mixed/sparse",
+    "q3/masked/sparse", "q3/flip/dense", "q3/mixed/sparse",
+]
 
 
 def open_durable(path):
@@ -49,12 +54,12 @@ def open_durable(path):
     return con
 
 
-def run_one_proc(path, proc, reps):
+def run_one_proc(path, proc, reps, cells_list):
     plans = E.make_plans()
     tag_to_code = {p["tag"]: i for i, p in enumerate(plans)}
     con = open_durable(path)
     cells = []
-    for tag in CELLS:
+    for tag in cells_list:
         code = tag_to_code[tag]
         checks = {}
         for arm, tbl in (("R", "r_claims"), ("B", "b_claims")):
@@ -86,7 +91,7 @@ def run_one_proc(path, proc, reps):
     return dict(proc=proc, reps=reps, cells=cells)
 
 
-def agg(proc_docs, out_path):
+def agg(proc_docs, out_path, cells_list):
     rng = np.random.default_rng(20261228)
     off_path = os.path.join(OUT, "sqlite_obligation.json")
     off = {}
@@ -94,7 +99,7 @@ def agg(proc_docs, out_path):
         for r in json.load(open(off_path))["rows_data"]:
             off[r["tag"]] = r
     rows = []
-    for tag in CELLS:
+    for tag in cells_list:
         entries = [(d["proc"], c) for d in proc_docs for c in d["cells"] if c["tag"] == tag]
         entries.sort()
         R = np.array([x for _, c in entries for x in c["R"]], float)
@@ -130,8 +135,8 @@ def agg(proc_docs, out_path):
                rows=3253957, cells=len(rows),
                durability="journal_mode=DELETE, synchronous=FULL",
                reps_per_process=proc_docs[0]["reps"], processes=len(proc_docs),
-               cells_spelled=CELLS,
-               selection="lowest durability-off B/R cell at 401 rows and at 412,875 rows in Table 10",
+               cells_spelled=cells_list,
+               selection="all 12 Table 10 cells (4 scopes x 3 shapes, flip dense), in Table 10 order",
                rows_data=rows)
     with open(out_path, "w") as f:
         json.dump(doc, f, indent=1)
@@ -150,11 +155,16 @@ def main():
     ap.add_argument("--processes", type=int, default=3)
     ap.add_argument("--reps", type=int, default=30)
     ap.add_argument("--out", default=os.path.join(OUT, "sqlite_durability.json"))
+    ap.add_argument("--cells", default="", help="comma-separated subset of CELLS (default: all 12)")
     a = ap.parse_args()
     if not os.path.exists(a.db):
         raise SystemExit("database not found: %s" % a.db)
-    docs = [run_one_proc(a.db, p, a.reps) for p in range(1, a.processes + 1)]
-    agg(docs, a.out)
+    cells_list = [c.strip() for c in a.cells.split(",") if c.strip()] if a.cells else list(CELLS)
+    bad = [c for c in cells_list if c not in CELLS]
+    if bad:
+        raise SystemExit("unknown cells: %r" % bad)
+    docs = [run_one_proc(a.db, p, a.reps, cells_list) for p in range(1, a.processes + 1)]
+    agg(docs, a.out, cells_list)
 
 
 if __name__ == "__main__":

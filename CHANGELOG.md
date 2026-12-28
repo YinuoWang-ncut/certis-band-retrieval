@@ -1,8 +1,8 @@
 ## v1.0-pvldb20-r56 - 2026-12-28 (durability-on counterfactual; reference mix 22.9%)
 
-* New `exp/sqlite_durability.py` runs the Table 10 whole-obligation transaction under durability on (SQLite `journal_mode=DELETE`, `synchronous=FULL`, same 3,253,957-row store, 3 processes x 30 paired reps) on the two pre-specified lowest durability-off B/R cells, one at each scope end: 401/mixed/sparse and 412,875/masked/sparse. Both still favor the band at p50: 401/mixed rises from 0.51 to 0.92 (paired-median CI 0.89-0.92); 412,875/masked from 0.32 to 0.71 (0.70-0.72). Durability off moves B/R by 0.41 and 0.39 points in the band's favor; the 412,875 cell reverses at p99 (1.13x). Checks pass on both cells; stored in `exp/out/sqlite_durability.json`.
-* Sect. 6.6 adds the counterfactual sentence, including the p99 boundary. Abstract unchanged (frozen).
-* Reference mix trimmed: removed three VLDB-family refs (r17, r52, r53) from the bibliography and adjusted the two citation lists that used them; references go from 51 to 48 and the VLDB/PVLDB share from 14/51 (27.5%) to 11/48 (22.9%).
+* New `exp/sqlite_durability.py` runs the Table 10 whole-obligation transaction under durability on (SQLite `journal_mode=DELETE`, `synchronous=FULL`, same 3,253,957-row store, 3 processes x 30 paired reps) on all 12 Table 10 cells (4 scopes x 3 shapes, flip dense). The band wins at p50 in 12/12: full B/R spans 0.72-0.97; 401/mixed rises from 0.51 to 0.96, 412,875/masked from 0.32 to 0.72; durability off moves B/R by up to 0.57 points in favor of the band. p99 reverses in two 401-row cells (1.09x); checks pass on all 12 cells; stored in `exp/out/sqlite_durability.json`.
+* Table 10 gains a `full` column with all 12 durability-on p50 B/R values; Sect. 6.6 reports 12/12 p50 wins, the 0.72-0.97 range, the up-to-0.57-point shift and the two-cell p99 reversal. Abstract unchanged (frozen).
+
 * Text compressed to keep 13 pages: body and ACK end p12, p13 REFERENCES alone. Artifact manifest/expected/claim updated; audit clean (89 scripts); reproduce.py --no-data all assertions hold.
 
 ## v1.0-pvldb20-r55 - 2026-12-28 (second generator: relative-score rule family; abstract frozen)

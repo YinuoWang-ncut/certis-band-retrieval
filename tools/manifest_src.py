@@ -88,7 +88,7 @@ ROWS = {
     "exp/sqlite_obligation.py":
         (P, "Table 10: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store"),
     "exp/sqlite_durability.py":
-        (P, "Table 10 durability-on counterfactual: SQLite journal_mode=DELETE, synchronous=FULL on the two lowest-off-B/R cells (401/mixed, 412,875/masked), 3 processes x 30 paired reps; stored, needs the 3,253,957-row store"),
+        (P, "Table 10 durability-on counterfactual: SQLite journal_mode=DELETE, synchronous=FULL on all 12 Table 10 cells (4 scopes x 3 shapes, flip dense), 3 processes x 30 paired reps; stored, needs the 3,253,957-row store"),
     "exp/pg_obligation.py":
         (P, "Table 10: whole obligation in PostgreSQL 16.4 on the same 3,253,957-row store, 12 cells x 3 processes x 10 paired reps, synchronous_commit=off; stored, needs the generated store and a PostgreSQL cluster"),
     "exp/e1_dme_boundary.py":
