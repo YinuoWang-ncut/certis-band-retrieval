@@ -1,0 +1,581 @@
+{
+ "summary": {
+  "n_scopes": 25,
+  "criterion_right": 22,
+  "cutoff_right": 21,
+  "mean_excess_criterion": 0.0069702649685512204,
+  "mean_excess_cutoff": 0.01343514317828971,
+  "dme_criterion_right": 4,
+  "dme_cutoff_right": 1,
+  "sdud_criterion_right": 18,
+  "sdud_cutoff_right": 20,
+  "ambiguous_scopes": 4,
+  "criteria_fail": [
+   "00228306111/sparse",
+   "43547040650/dense",
+   "68180015801/dense"
+  ],
+  "cutoff_fail": [
+   "A6534",
+   "A6533",
+   "A6530",
+   "43547040650/dense"
+  ],
+  "acc_diff_ci": [
+   -0.12,
+   0.20000000000000007
+  ],
+  "regret_saving_ci": [
+   -0.011163149480572896,
+   0.027037011232938966
+  ],
+  "acc_criterion_ci": [
+   0.76,
+   1.0
+  ],
+  "acc_cutoff_ci": [
+   0.68,
+   0.96
+  ],
+  "n_clusters": 11,
+  "cluster_acc_diff_ci": [
+   -0.12,
+   0.26315789473684215
+  ],
+  "cluster_regret_saving_ci": [
+   -0.01000070186446344,
+   0.03298223949925635
+  ]
+ },
+ "scopes": [
+  {
+   "programme": "DME",
+   "scope": "A6534",
+   "n": 441,
+   "k": 37,
+   "dens": 0.08390022675736962,
+   "ratio": 1.1758436916244344,
+   "ci": [
+    1.1001697697704498,
+    1.2859680315037332
+   ],
+   "ci_kind": "3-process range",
+   "measured": "R",
+   "criterion": "R",
+   "cutoff": "B",
+   "period": "2024q2->q3",
+   "caps": "4->6",
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.17584369162443436,
+   "ok_criterion": true,
+   "ok_cutoff": false
+  },
+  {
+   "programme": "DME",
+   "scope": "A6533",
+   "n": 2097,
+   "k": 69,
+   "dens": 0.032904148783977114,
+   "ratio": 1.1089430909939098,
+   "ci": [
+    1.0689655300220855,
+    1.173983748734564
+   ],
+   "ci_kind": "3-process range",
+   "measured": "R",
+   "criterion": "R",
+   "cutoff": "B",
+   "period": "2024q2->q3",
+   "caps": "4->6",
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.10894309099390975,
+   "ok_criterion": true,
+   "ok_cutoff": false
+  },
+  {
+   "programme": "DME",
+   "scope": "A6530",
+   "n": 10262,
+   "k": 1009,
+   "dens": 0.09832391346716039,
+   "ratio": 1.0394511149562613,
+   "ci": [
+    0.884671534295588,
+    1.157804459825045
+   ],
+   "ci_kind": "3-process range",
+   "measured": "R",
+   "criterion": "R",
+   "cutoff": "B",
+   "period": "2024q2->q3",
+   "caps": "4->6",
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0394511149562613,
+   "ok_criterion": true,
+   "ok_cutoff": false
+  },
+  {
+   "programme": "DME",
+   "scope": "A4238",
+   "n": 69696,
+   "k": 69596,
+   "dens": 0.9985651974288338,
+   "ratio": 1.1180837117217777,
+   "ci": [
+    1.1083593819336717,
+    1.1241245289645163
+   ],
+   "ci_kind": "3-process range",
+   "measured": "R",
+   "criterion": "R",
+   "cutoff": "R",
+   "period": "2024q1->q2",
+   "caps": "1->3",
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "00228306111/zero",
+   "n": 302813,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.09355391452434922,
+   "ci": [
+    0.07942951968300255,
+    0.09039993930394913
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "00228306111/sparse",
+   "n": 302813,
+   "k": 69797,
+   "dens": 0.230495388242909,
+   "ratio": 0.953846852352036,
+   "ci": [
+    0.8157690956780849,
+    1.1041647249220055
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "R",
+   "cutoff": "B",
+   "ambiguous": true,
+   "excess_criterion": 0.046153147647963966,
+   "excess_cutoff": 0.0,
+   "ok_criterion": false,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "00228306111/dense",
+   "n": 302813,
+   "k": 125788,
+   "dens": 0.4153982821080997,
+   "ratio": 1.000146454006072,
+   "ci": [
+    0.6877496818069564,
+    1.3579658601092246
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "R",
+   "criterion": "R",
+   "cutoff": "R",
+   "ambiguous": true,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "43547040650/zero",
+   "n": 156579,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.11943318963480412,
+   "ci": [
+    0.11242066988086329,
+    0.13174099803405556
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "43547040650/sparse",
+   "n": 156579,
+   "k": 7369,
+   "dens": 0.047062505189073886,
+   "ratio": 0.6560684027838819,
+   "ci": [
+    0.5382547576051435,
+    0.749778526994721
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "43547040650/dense",
+   "n": 156579,
+   "k": 40253,
+   "dens": 0.2570778967805389,
+   "ratio": 0.9883593181173627,
+   "ci": [
+    0.9164830033478337,
+    1.2623378920982047
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "R",
+   "cutoff": "R",
+   "ambiguous": true,
+   "excess_criterion": 0.011640681882637338,
+   "excess_cutoff": 0.011640681882637338,
+   "ok_criterion": false,
+   "ok_cutoff": false
+  },
+  {
+   "programme": "SDUD",
+   "scope": "65862046890/zero",
+   "n": 298889,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.09738284518323534,
+   "ci": [
+    0.09217973492536943,
+    0.1063169252414255
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "65862046890/sparse",
+   "n": 298889,
+   "k": 24821,
+   "dens": 0.08304420704676319,
+   "ratio": 0.8622812349665321,
+   "ci": [
+    0.7967297773650162,
+    0.9097597436856807
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "65862046890/dense",
+   "n": 298889,
+   "k": 31768,
+   "dens": 0.10628694933570657,
+   "ratio": 0.8620834543660824,
+   "ci": [
+    0.8023906957584057,
+    0.9052793526500184
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "68180015801/zero",
+   "n": 35970,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.40145984755362724,
+   "ci": [
+    0.381909646494469,
+    0.4175167573886587
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "68180015801/sparse",
+   "n": 35970,
+   "k": 805,
+   "dens": 0.022379760911871004,
+   "ratio": 0.8616262651209875,
+   "ci": [
+    0.7908182464585678,
+    0.8995731055691157
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "68180015801/dense",
+   "n": 35970,
+   "k": 8377,
+   "dens": 0.23288851820961912,
+   "ratio": 0.8835372053168208,
+   "ci": [
+    0.8303002597538924,
+    0.9151291327487066
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "R",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.11646279468317922,
+   "excess_cutoff": 0.0,
+   "ok_criterion": false,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "68382011605/zero",
+   "n": 159976,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.16733466835248223,
+   "ci": [
+    0.15587045510857492,
+    0.17533597212322455
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "68382011605/sparse",
+   "n": 159976,
+   "k": 4053,
+   "dens": 0.02533505025753863,
+   "ratio": 0.7089169762589319,
+   "ci": [
+    0.5964325134622941,
+    0.7173892056785856
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "68382011605/dense",
+   "n": 159976,
+   "k": 34046,
+   "dens": 0.21281942291343703,
+   "ratio": 0.9890167355967806,
+   "ci": [
+    0.9572617945146351,
+    1.0140346493680825
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": true,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "70010001101/zero",
+   "n": 77100,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.19790301754127992,
+   "ci": [
+    0.18959459665097828,
+    0.21612903793649146
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "70010001101/sparse",
+   "n": 77100,
+   "k": 6334,
+   "dens": 0.08215304798962386,
+   "ratio": 0.7508941953135198,
+   "ci": [
+    0.6631916439946496,
+    0.821305636879188
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "70010001101/dense",
+   "n": 77100,
+   "k": 36985,
+   "dens": 0.4797016861219196,
+   "ratio": 1.0801396720637253,
+   "ci": [
+    1.0065916224748113,
+    1.1525393455311783
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "R",
+   "criterion": "R",
+   "cutoff": "R",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "72603017101/zero",
+   "n": 80398,
+   "k": 0,
+   "dens": 0.0,
+   "ratio": 0.25081435328436913,
+   "ci": [
+    0.2513012162932068,
+    0.2672787735921049
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "72603017101/sparse",
+   "n": 80398,
+   "k": 1926,
+   "dens": 0.023955819796512352,
+   "ratio": 0.7621023528172407,
+   "ci": [
+    0.6381077512069933,
+    0.7908208792635549
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  },
+  {
+   "programme": "SDUD",
+   "scope": "72603017101/dense",
+   "n": 80398,
+   "k": 1161,
+   "dens": 0.014440657727804174,
+   "ratio": 0.732319654533004,
+   "ci": [
+    0.6487252130484923,
+    0.7694949847406656
+   ],
+   "ci_kind": "shape envelope",
+   "measured": "B",
+   "criterion": "B",
+   "cutoff": "B",
+   "ambiguous": false,
+   "excess_criterion": 0.0,
+   "excess_cutoff": 0.0,
+   "ok_criterion": true,
+   "ok_cutoff": true
+  }
+ ]
+}

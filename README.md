@@ -1,4 +1,4 @@
-# Artifact: *When Does Band Retrieval Beat Scope Recompute? Benchmarking Exact Verdict Maintenance under Retroactive Rule Changes* [Experiment, Analysis & Benchmark]
+# Artifact: *Band Retrieval versus Scope Recompute: Exact Verdict Maintenance under Retroactive Rule Changes* [Experiment, Analysis & Benchmark]
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
@@ -11,6 +11,21 @@ claim, with the script and the output it is checked against:
 
 Everything in the paper that is a number comes from a script here, and
 `reproduce.py` re-derives it. Nothing is typed in from a previous run.
+
+The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
+(source `docs/appendix-A.tex`): Tables A1–A6 with the controlled-replay and
+whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
+(`exp/out/engine_refit.json`), and the seven-layout fitting table.
+
+Table numbers. Everything below is referenced to the submitted PDF (r71):
+Table 10 is the six-cell replay table at n = 412,875, and the 12-cell
+whole-obligation tables, the calibration grid, the fittings and the Medicaid
+timing live in Appendix Tables A1–A6 of `docs/appendix-A.pdf` (A1 controlled
+replay and whole-obligation cells, A2 the 24-cell grid, A3 both engines'
+whole-obligation cells, A4 seven bare fittings, A5 Medicaid SDUD, A6 the 28
+cells under two accounting regimes). Entries written before r70 keep the table
+numbers they were written with; read "Table 10" there as "Appendix Table A3"
+and "Tab. 9 / second programme" as "Appendix Table A1".
 
 ## Quick start
 

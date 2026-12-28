@@ -1,0 +1,267 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{booktabs,longtable,array,amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\parindent}{0pt}
+\title{Artifact Appendix A for\\Band Retrieval versus Scope Recompute}
+\author{Yinuo Wang}
+\date{}
+\renewcommand{\thetable}{A\arabic{table}}
+\begin{document}
+\maketitle
+\small
+\setlength{\tabcolsep}{3.5pt}
+\section*{Appendix A: per-cell evidence for the replay and calibration tables}
+The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix; Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips.
+
+\begin{longtable}{@{}llrrrrccr c@{}}
+\caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{e2e\_breakeven.json}, \texttt{second\_generator.json}, \texttt{sqlite\_obligation.json}.}\label{tab:A1}\\
+\toprule
+source & cell & $n$ & $k$ & $\kappa n$ & $k+\Delta p$ & pred & crit & $T_B/T_R$ [95\% CI] & agree \\
+\midrule
+\endfirsthead
+\toprule
+source & cell & $n$ & $k$ & $\kappa n$ & $k+\Delta p$ & pred & crit & $T_B/T_R$ [95\% CI] & agree \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+T9-top & 401/masked/sparse & 401 & 17 & 85.9 & 144.4 & S & F & 1.227 [1.220, 1.234] & yes \\
+T9-top & 401/masked/dense & 401 & 161 & 85.9 & 288.4 & S & F & 1.186 [1.181, 1.191] & yes \\
+T9-top & 401/flip/sparse & 401 & 17 & 85.9 & 144.4 & S & F & 1.154 [1.143, 1.162] & yes \\
+T9-top & 401/flip/dense & 401 & 161 & 85.9 & 288.4 & S & F & 1.120 [1.117, 1.126] & yes \\
+T9-top & 401/mixed/sparse & 401 & 17 & 85.9 & 144.4 & S & F & 1.152 [1.145, 1.159] & yes \\
+T9-top & 401/mixed/dense & 401 & 161 & 85.9 & 288.4 & S & F & 1.122 [1.118, 1.128] & yes \\
+T9-top & 6{,}969/masked/sparse & 6{,}969 & 293 & 1,493.7 & 420.4 & B & T & 0.928 [0.925, 0.932] & yes \\
+T9-top & 6{,}969/masked/dense & 6{,}969 & 2{,}795 & 1,493.7 & 2,922.4 & S & F & 1.172 [1.155, 1.185] & yes \\
+T9-top & 6{,}969/flip/sparse & 6{,}969 & 293 & 1,493.7 & 420.4 & B & T & 0.945 [0.937, 0.952] & yes \\
+T9-top & 6{,}969/flip/dense & 6{,}969 & 2{,}795 & 1,493.7 & 2,922.4 & S & F & 1.271 [1.259, 1.286] & yes \\
+T9-top & 6{,}969/mixed/sparse & 6{,}969 & 293 & 1,493.7 & 420.4 & B & T & 0.937 [0.930, 0.941] & yes \\
+T9-top & 6{,}969/mixed/dense & 6{,}969 & 2{,}795 & 1,493.7 & 2,922.4 & S & F & 1.257 [1.242, 1.271] & yes \\
+T9-top & 44{,}606/masked/sparse & 44{,}606 & 1{,}873 & 9,560.5 & 2,000.4 & B & T & 0.695 [0.687, 0.707] & yes \\
+T9-top & 44{,}606/masked/dense & 44{,}606 & 17{,}887 & 9,560.5 & 18,014.4 & S & F & 1.263 [1.242, 1.285] & yes \\
+T9-top & 44{,}606/flip/sparse & 44{,}606 & 1{,}873 & 9,560.5 & 2,000.4 & B & T & 0.889 [0.871, 0.904] & yes \\
+T9-top & 44{,}606/flip/dense & 44{,}606 & 17{,}887 & 9,560.5 & 18,014.4 & S & F & 1.118 [1.103, 1.131] & yes \\
+T9-top & 44{,}606/mixed/sparse & 44{,}606 & 1{,}873 & 9,560.5 & 2,000.4 & B & T & 0.844 [0.802, 0.869] & yes \\
+T9-top & 44{,}606/mixed/dense & 44{,}606 & 17{,}887 & 9,560.5 & 18,014.4 & S & F & 1.052 [1.033, 1.068] & yes \\
+T9-top & 412{,}875/masked/sparse & 412{,}875 & 17{,}341 & 88,492.2 & 17,468.4 & B & T & 0.514 [0.509, 0.519] & yes \\
+T9-top & 412{,}875/masked/dense & 412{,}875 & 165{,}563 & 88,492.2 & 165,690.4 & S & F & 0.800 [0.797, 0.805] & no \\
+T9-top & 412{,}875/flip/sparse & 412{,}875 & 17{,}341 & 88,492.2 & 17,468.4 & B & T & 0.598 [0.590, 0.603] & yes \\
+T9-top & 412{,}875/flip/dense & 412{,}875 & 165{,}563 & 88,492.2 & 165,690.4 & S & F & 0.861 [0.859, 0.864] & no \\
+T9-top & 412{,}875/mixed/sparse & 412{,}875 & 17{,}341 & 88,492.2 & 17,468.4 & B & T & 0.525 [0.517, 0.534] & yes \\
+T9-top & 412{,}875/mixed/dense & 412{,}875 & 165{,}563 & 88,492.2 & 165,690.4 & S & F & 0.923 [0.919, 0.927] & no \\
+T9-bot & 401/masked/sparse & 401 & 24 & 85.9 & 151.4 & S & F & 1.399 [1.357, 1.429] & yes \\
+T9-bot & 401/masked/dense & 401 & 120 & 85.9 & 247.4 & S & F & 1.395 [1.370, 1.412] & yes \\
+T9-bot & 401/flip/sparse & 401 & 24 & 85.9 & 151.4 & S & F & 1.248 [1.223, 1.265] & yes \\
+T9-bot & 401/flip/dense & 401 & 120 & 85.9 & 247.4 & S & F & 1.247 [1.223, 1.283] & yes \\
+T9-bot & 401/mixed/sparse & 401 & 24 & 85.9 & 151.4 & S & F & 1.277 [1.241, 1.305] & yes \\
+T9-bot & 401/mixed/dense & 401 & 120 & 85.9 & 247.4 & S & F & 1.282 [1.255, 1.295] & yes \\
+T9-bot & 6{,}969/masked/sparse & 6{,}969 & 418 & 1,493.7 & 545.4 & B & T & 1.153 [1.131, 1.185] & no \\
+T9-bot & 6{,}969/masked/dense & 6{,}969 & 2{,}091 & 1,493.7 & 2,218.4 & S & F & 1.163 [1.145, 1.180] & yes \\
+T9-bot & 6{,}969/flip/sparse & 6{,}969 & 418 & 1,493.7 & 545.4 & B & T & 1.130 [1.113, 1.147] & no \\
+T9-bot & 6{,}969/flip/dense & 6{,}969 & 2{,}091 & 1,493.7 & 2,218.4 & S & F & 1.146 [1.127, 1.165] & yes \\
+T9-bot & 6{,}969/mixed/sparse & 6{,}969 & 418 & 1,493.7 & 545.4 & B & T & 1.123 [1.108, 1.141] & no \\
+T9-bot & 6{,}969/mixed/dense & 6{,}969 & 2{,}091 & 1,493.7 & 2,218.4 & S & F & 1.145 [1.124, 1.174] & yes \\
+T9-bot & 44{,}606/masked/sparse & 44{,}606 & 2{,}676 & 9,560.5 & 2,803.4 & B & T & 0.900 [0.883, 0.913] & yes \\
+T9-bot & 44{,}606/masked/dense & 44{,}606 & 13{,}382 & 9,560.5 & 13,509.4 & S & F & 1.980 [1.896, 2.077] & yes \\
+T9-bot & 44{,}606/flip/sparse & 44{,}606 & 2{,}676 & 9,560.5 & 2,803.4 & B & T & 0.959 [0.935, 0.977] & yes \\
+T9-bot & 44{,}606/flip/dense & 44{,}606 & 13{,}382 & 9,560.5 & 13,509.4 & S & F & 1.758 [1.688, 1.842] & yes \\
+T9-bot & 44{,}606/mixed/sparse & 44{,}606 & 2{,}676 & 9,560.5 & 2,803.4 & B & T & 0.954 [0.928, 0.984] & yes \\
+T9-bot & 44{,}606/mixed/dense & 44{,}606 & 13{,}382 & 9,560.5 & 13,509.4 & S & F & 1.805 [1.743, 1.928] & yes \\
+T9-bot & 412{,}875/masked/sparse & 412{,}875 & 24{,}772 & 88,492.2 & 24,899.4 & B & T & 0.972 [0.941, 1.019] & yes \\
+T9-bot & 412{,}875/masked/dense & 412{,}875 & 123{,}862 & 88,492.2 & 123,989.4 & S & F & 3.178 [2.950, 3.333] & yes \\
+T9-bot & 412{,}875/flip/sparse & 412{,}875 & 24{,}772 & 88,492.2 & 24,899.4 & B & T & 1.001 [0.944, 1.053] & no \\
+T9-bot & 412{,}875/flip/dense & 412{,}875 & 123{,}862 & 88,492.2 & 123,989.4 & S & F & 2.908 [2.778, 3.004] & yes \\
+T9-bot & 412{,}875/mixed/sparse & 412{,}875 & 24{,}772 & 88,492.2 & 24,899.4 & B & T & 0.977 [0.933, 1.047] & yes \\
+T9-bot & 412{,}875/mixed/dense & 412{,}875 & 123{,}862 & 88,492.2 & 123,989.4 & S & F & 2.628 [2.457, 2.777] & yes \\
+T10-SQLite & 401/masked/sparse & 401 & 0 & 85.9 & 127.4 & S & F & 0.600 [0.587, 0.622] & no \\
+T10-SQLite & 401/flip/dense & 401 & 123 & 85.9 & 250.4 & S & F & 0.842 [0.822, 0.866] & no \\
+T10-SQLite & 401/mixed/sparse & 401 & 5 & 85.9 & 132.4 & S & F & 0.586 [0.580, 0.604] & no \\
+T10-SQLite & 6{,}969/masked/sparse & 6{,}969 & 0 & 1,493.7 & 127.4 & B & T & 0.207 [0.205, 0.213] & yes \\
+T10-SQLite & 6{,}969/flip/dense & 6{,}969 & 2{,}274 & 1,493.7 & 2,401.4 & S & F & 0.734 [0.718, 0.742] & no \\
+T10-SQLite & 6{,}969/mixed/sparse & 6{,}969 & 117 & 1,493.7 & 244.4 & B & T & 0.206 [0.195, 0.210] & yes \\
+T10-SQLite & 44{,}606/masked/sparse & 44{,}606 & 0 & 9,560.5 & 127.4 & B & T & 0.243 [0.239, 0.247] & yes \\
+T10-SQLite & 44{,}606/flip/dense & 44{,}606 & 14{,}658 & 9,560.5 & 14,785.4 & S & F & 0.788 [0.782, 0.798] & no \\
+T10-SQLite & 44{,}606/mixed/sparse & 44{,}606 & 763 & 9,560.5 & 890.4 & B & T & 0.247 [0.234, 0.251] & yes \\
+T10-SQLite & 412{,}875/masked/sparse & 412{,}875 & 0 & 88,492.2 & 127.4 & B & T & 0.322 [0.317, 0.328] & yes \\
+T10-SQLite & 412{,}875/flip/dense & 412{,}875 & 135{,}551 & 88,492.2 & 135,678.4 & S & F & 0.698 [0.691, 0.710] & no \\
+T10-SQLite & 412{,}875/mixed/sparse & 412{,}875 & 7{,}061 & 88,492.2 & 7,188.4 & B & T & 0.340 [0.333, 0.344] & yes \\
+\end{longtable}
+
+\begin{longtable}{@{}rrrrrrccc@{}}
+\caption{ the 24-cell calibration grid (\texttt{grid24}); points and timings from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}), also carried by \texttt{fixedD\_grid.json}. $\pm$ is the 95\% paired-bootstrap half-width from a 31-repetition re-timing of the same cell, applied to the archived ratio.}\label{tab:A2}\\
+\toprule
+$n$ & $k$ & $k/n$ & $t_R$ & $t_B$ & $T_B/T_R$ & pred & meas & agree \\
+\midrule
+\endfirsthead
+\toprule
+$n$ & $k$ & $k/n$ & $t_R$ & $t_B$ & $T_B/T_R$ & pred & meas & agree \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+197 & 8 & 0.041 & 8.90 & 13.10 & 1.472$\pm$0.032 & S & S & yes \\
+197 & 20 & 0.102 & 9.30 & 13.50 & 1.452$\pm$0.013 & S & S & yes \\
+197 & 36 & 0.183 & 9.50 & 13.90 & 1.463$\pm$0.020 & S & S & yes \\
+197 & 59 & 0.299 & 10.00 & 14.50 & 1.450$\pm$0.007 & S & S & yes \\
+197 & 79 & 0.401 & 10.00 & 14.40 & 1.440$\pm$0.005 & S & S & yes \\
+197 & 91 & 0.462 & 9.80 & 14.30 & 1.459$\pm$0.007 & S & S & yes \\
+6{,}969 & 293 & 0.042 & 16.30 & 18.00 & 1.104$\pm$0.027 & B & S & no \\
+6{,}969 & 697 & 0.100 & 22.00 & 24.20 & 1.100$\pm$0.005 & B & S & no \\
+6{,}969 & 1{,}275 & 0.183 & 28.60 & 30.60 & 1.070$\pm$0.004 & B & S & no \\
+6{,}969 & 2{,}091 & 0.300 & 36.75 & 40.30 & 1.097$\pm$0.003 & S & S & yes \\
+6{,}969 & 2{,}795 & 0.401 & 43.60 & 56.50 & 1.296$\pm$0.007 & S & S & yes \\
+6{,}969 & 3{,}206 & 0.460 & 46.50 & 52.00 & 1.118$\pm$0.025 & S & S & yes \\
+44{,}606 & 1{,}873 & 0.042 & 48.70 & 38.30 & 0.786$\pm$0.015 & B & B & yes \\
+44{,}606 & 4{,}461 & 0.100 & 106.05 & 66.10 & 0.623$\pm$0.007 & B & B & yes \\
+44{,}606 & 8{,}163 & 0.183 & 183.70 & 106.70 & 0.581$\pm$0.005 & B & B & yes \\
+44{,}606 & 13{,}382 & 0.300 & 253.15 & 166.60 & 0.658$\pm$0.053 & S & B & no \\
+44{,}606 & 17{,}887 & 0.401 & 305.65 & 269.60 & 0.882$\pm$0.130 & S & B & no \\
+44{,}606 & 20{,}519 & 0.460 & 332.45 & 341.30 & 1.027$\pm$0.124 & S & S & yes \\
+412{,}875 & 17{,}341 & 0.042 & 862.20 & 385.10 & 0.447$\pm$0.023 & B & B & yes \\
+412{,}875 & 41{,}288 & 0.100 & 1952.45 & 1565.40 & 0.802$\pm$0.037 & B & B & yes \\
+412{,}875 & 75{,}556 & 0.183 & 2923.95 & 2946.10 & 1.008$\pm$0.029 & B & S & no \\
+412{,}875 & 123{,}862 & 0.300 & 3472.65 & 4335.00 & 1.248$\pm$0.103 & S & S & yes \\
+412{,}875 & 165{,}563 & 0.401 & 4162.70 & 5090.90 & 1.223$\pm$0.082 & S & S & yes \\
+412{,}875 & 189{,}922 & 0.460 & 4519.95 & 6136.50 & 1.358$\pm$0.097 & S & S & yes \\
+\end{longtable}
+
+\begin{longtable}{@{}llrrrrrrcc@{}}
+\caption{ whole-obligation cells for both engines with absolute p50 times ($\mu$s), p50 ratio $T_B/T_R$, paired median $T_B/T_R$ with 95\% CI, frozen-tuple prediction/agreement, and least-squares refit. Refit $T_R=F_R+c_R n$, $T_B=F_B+c_B k$: SQLite $\kappa'=0.409$, $\Delta p'=4{,}554$, agreement 5/12; PostgreSQL $\kappa'=0.150$, $\Delta p'=266$, agreement 6/12. The frozen tuple predicts 6/12 for each engine (all misses S-predicted, band-measured). Sources: \texttt{sqlite\_obligation.json}, \texttt{pg\_obligation.json}; fit in \texttt{engine\_refit.json}.}\label{tab:A3}\\
+\toprule
+engine & cell & $n$ & $k$ & $t_R$ & $t_B$ & $T_B/T_R$ & paired [95\% CI] & pred & agree \\
+\midrule
+\endfirsthead
+\toprule
+engine & cell & $n$ & $k$ & $t_R$ & $t_B$ & $T_B/T_R$ & paired [95\% CI] & pred & agree \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+SQLite & 401/masked/sparse & 401 & 0 & 728.4 & 390.5 & 0.536 & 0.600 [0.587, 0.622] & S & no \\
+SQLite & 401/flip/dense & 401 & 123 & 1,629.9 & 1,302.3 & 0.799 & 0.842 [0.822, 0.866] & S & no \\
+SQLite & 401/mixed/sparse & 401 & 5 & 718.3 & 365.2 & 0.508 & 0.586 [0.580, 0.604] & S & no \\
+SQLite & 6{,}969/masked/sparse & 6{,}969 & 0 & 10,954.7 & 2,308.9 & 0.211 & 0.207 [0.205, 0.213] & B & yes \\
+SQLite & 6{,}969/flip/dense & 6{,}969 & 2{,}274 & 24,732.0 & 17,585.3 & 0.711 & 0.734 [0.718, 0.742] & S & no \\
+SQLite & 6{,}969/mixed/sparse & 6{,}969 & 117 & 12,077.4 & 2,440.0 & 0.202 & 0.206 [0.195, 0.210] & B & yes \\
+SQLite & 44{,}606/masked/sparse & 44{,}606 & 0 & 52,876.4 & 12,817.0 & 0.242 & 0.243 [0.239, 0.247] & B & yes \\
+SQLite & 44{,}606/flip/dense & 44{,}606 & 14{,}658 & 98,322.1 & 78,534.6 & 0.799 & 0.788 [0.782, 0.798] & S & no \\
+SQLite & 44{,}606/mixed/sparse & 44{,}606 & 763 & 47,680.7 & 11,875.4 & 0.249 & 0.247 [0.234, 0.251] & B & yes \\
+SQLite & 412{,}875/masked/sparse & 412{,}875 & 0 & 266,175.2 & 83,966.7 & 0.315 & 0.322 [0.317, 0.328] & B & yes \\
+SQLite & 412{,}875/flip/dense & 412{,}875 & 135{,}551 & 357,725.6 & 242,754.8 & 0.679 & 0.698 [0.691, 0.710] & S & no \\
+SQLite & 412{,}875/mixed/sparse & 412{,}875 & 7{,}061 & 258,191.9 & 86,988.7 & 0.337 & 0.340 [0.333, 0.344] & B & yes \\
+PostgreSQL & 401/masked/sparse & 401 & 0 & 1,487.5 & 995.1 & 0.669 & 0.630 [0.594, 0.706] & S & no \\
+PostgreSQL & 401/flip/dense & 401 & 123 & 1,844.5 & 1,521.8 & 0.825 & 0.809 [0.783, 0.869] & S & no \\
+PostgreSQL & 401/mixed/sparse & 401 & 5 & 1,602.0 & 894.8 & 0.559 & 0.564 [0.537, 0.601] & S & no \\
+PostgreSQL & 6{,}969/masked/sparse & 6{,}969 & 0 & 14,452.7 & 1,738.9 & 0.120 & 0.121 [0.115, 0.123] & B & yes \\
+PostgreSQL & 6{,}969/flip/dense & 6{,}969 & 2{,}274 & 25,020.8 & 9,581.8 & 0.383 & 0.359 [0.341, 0.409] & S & no \\
+PostgreSQL & 6{,}969/mixed/sparse & 6{,}969 & 117 & 15,452.3 & 2,064.7 & 0.134 & 0.128 [0.120, 0.154] & B & yes \\
+PostgreSQL & 44{,}606/masked/sparse & 44{,}606 & 0 & 78,210.1 & 9,640.3 & 0.123 & 0.151 [0.131, 0.162] & B & yes \\
+PostgreSQL & 44{,}606/flip/dense & 44{,}606 & 14{,}658 & 230,941.3 & 203,425.8 & 0.881 & 0.877 [0.851, 0.917] & S & no \\
+PostgreSQL & 44{,}606/mixed/sparse & 44{,}606 & 763 & 62,444.1 & 9,793.0 & 0.157 & 0.160 [0.156, 0.167] & B & yes \\
+PostgreSQL & 412{,}875/masked/sparse & 412{,}875 & 0 & 350,302.5 & 172,399.0 & 0.492 & 0.466 [0.437, 0.496] & B & yes \\
+PostgreSQL & 412{,}875/flip/dense & 412{,}875 & 135{,}551 & 4,969,938.3 & 4,124,579.7 & 0.830 & 0.806 [0.655, 0.957] & S & no \\
+PostgreSQL & 412{,}875/mixed/sparse & 412{,}875 & 7{,}061 & 231,586.7 & 86,489.6 & 0.373 & 0.374 [0.366, 0.380] & B & yes \\
+\end{longtable}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(measured off the task)}} One semantics, seven fittings, verification only: bare layouts charge no $a_d$, so $\kappa=a_\sigma/a_p$; last row CERTIS, order-controlled over 23 runs. $n_0=\Delta p/\kappa$; probe-inclusive floor of Table~7 unused; fitted on $n\in[512,65{,}536]$, $k\in[8,4{,}096]$; the two $k^*$ columns evaluate at $n=394$, the H1 replicate of \S6.4, i.e.\ $k^*=\kappa\cdot394-\Delta p$.}
+\label{tab:fittings}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{implementation} & $\kappa$ & $n_0$ & $\Delta p$ & $k^*$ & $k^*$ (4 inst.) \\
+\midrule
+numpy, array       & 0.030 & 4{,}529 & 137   & $-125$ & $-259$--$-57$ \\
+python loop        & 0.440 & $-0.9$  & $-0.4$ & 174   & 120--183 \\
+sqlite, row store  & 0.122 & 89      & 10.9  & 37    & 27--60 \\
+JVM, C2            & 1.636 & $-2.4$  & $-3.9$ & 649   & 140--649 \\
+JVM, C1            & 1.723 & $-0.2$  & $-0.4$ & 679   & 180--683 \\
+JVM, interpreter   & 0.580 & $-0.3$  & $-0.1$ & 229   & 219--283 \\
+\midrule
+CERTIS, both paths & 0.214 & 594     & 127   & $-43$  & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+% E1_SDUD_A5_BEGIN
+
+\begin{longtable}{@{}lrrrcrc@{}}
+\caption{whole-obligation timing on the archived 427\,MB CMS Medicaid SDUD prefix (three NDCs, 40 paired repetitions, one process). Entries are p50 ratios against the same-store scope recompute $R$ with 95\% bootstrap intervals over the 40 paired repetitions (2{,}000 resamples); PF is the probe-first router; its measured route is the arm timed on each cell (on n3/mixed/dense it took the band). All 21 cells pass the pre-timing delta/support check. Source: \texttt{exp/out/e1\_sdud.json}.}\label{tab:A5}\\
+\toprule
+cell & $n$ & $k$ & $k/n$ & $B/R$ [95\% CI] & $PF/R$ [95\% CI] & PF route \\
+\midrule
+\endfirsthead
+\toprule
+cell & $n$ & $k$ & $k/n$ & $B/R$ [95\% CI] & $PF/R$ [95\% CI] & PF route \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+n1/empty & 77100 & 0 & 0.000 & 0.20 [0.19, 0.22] & 0.22 [0.21, 0.24] & B \\
+n1/masked/sparse & 77100 & 6334 & 0.082 & 0.67 [0.66, 0.72] & 0.69 [0.70, 0.75] & B \\
+n1/masked/dense & 77100 & 36985 & 0.480 & 1.13 [1.11, 1.15] & 1.03 [1.00, 1.04] & R \\
+n1/flip/sparse & 77100 & 6334 & 0.082 & 0.77 [0.73, 0.81] & 0.79 [0.75, 0.84] & B \\
+n1/flip/dense & 77100 & 36985 & 0.480 & 1.02 [1.01, 1.13] & 0.96 [0.93, 1.03] & R \\
+n1/mixed/sparse & 77100 & 6334 & 0.082 & 0.75 [0.69, 0.82] & 0.76 [0.66, 0.85] & B \\
+n1/mixed/dense & 77100 & 36985 & 0.480 & 1.08 [1.01, 1.12] & 1.05 [0.95, 1.10] & R \\
+n2/empty & 156579 & 0 & 0.000 & 0.12 [0.11, 0.13] & 0.13 [0.12, 0.14] & B \\
+n2/masked/sparse & 156579 & 7369 & 0.047 & 0.55 [0.54, 0.61] & 0.57 [0.53, 0.64] & B \\
+n2/masked/dense & 156579 & 40253 & 0.257 & 0.98 [0.92, 1.02] & 1.04 [0.98, 1.09] & R \\
+n2/flip/sparse & 156579 & 7369 & 0.047 & 0.67 [0.60, 0.74] & 0.76 [0.71, 0.85] & B \\
+n2/flip/dense & 156579 & 40253 & 0.257 & 1.00 [0.93, 1.26] & 0.99 [0.92, 1.10] & R \\
+n2/mixed/sparse & 156579 & 7369 & 0.047 & 0.66 [0.58, 0.75] & 0.67 [0.60, 0.73] & B \\
+n2/mixed/dense & 156579 & 40253 & 0.257 & 0.99 [0.97, 1.02] & 1.05 [0.96, 1.17] & R \\
+n3/empty & 302813 & 0 & 0.000 & 0.09 [0.08, 0.09] & 0.11 [0.09, 0.12] & B \\
+n3/masked/sparse & 302813 & 69797 & 0.230 & 0.89 [0.82, 0.96] & 1.00 [0.92, 1.06] & R \\
+n3/masked/dense & 302813 & 125788 & 0.415 & 1.15 [1.03, 1.25] & 0.97 [0.87, 1.11] & R \\
+n3/flip/sparse & 302813 & 69797 & 0.230 & 0.95 [0.87, 1.08] & 1.02 [0.82, 1.18] & R \\
+n3/flip/dense & 302813 & 125788 & 0.415 & 1.00 [0.81, 1.36] & 0.87 [0.83, 1.07] & R \\
+n3/mixed/sparse & 302813 & 69797 & 0.230 & 1.03 [0.91, 1.10] & 1.17 [0.92, 1.28] & R \\
+n3/mixed/dense & 302813 & 125788 & 0.415 & 0.86 [0.69, 1.10] & 0.71 [0.71, 0.95] & B \\
+\end{longtable}
+% E1_SDUD_A5_END
+\begin{longtable}{@{}lrrrrccr@{}}
+\caption{ the 28 controlled-replay cells under two accounting regimes: whole obligation ($T_B/T_R$: probe, verification, mask, emit, write-back) and verification alone ($B_{ve}/R_{ve}$: mask only). W/V give the measured cheaper arm; the last column marks the seven cells whose winner flips when the two extra obligations are removed. Source: \texttt{exp/out/e2e\_breakeven.json}; 16 whole-obligation wins, 23 verification-only wins.}\label{tab:A6}\\
+\toprule
+cell & $n$ & $k$ & whole $T_B/T_R$ & verif.\ $B_{ve}/R_{ve}$ & W & V & flip \\
+\midrule
+\endfirsthead
+\toprule
+cell & $n$ & $k$ & whole $T_B/T_R$ & verif.\ $B_{ve}/R_{ve}$ & W & V & flip \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+401/empty & 401 & 0 & 0.641 & 0.079 & B & B &  \\
+401/masked/sparse & 401 & 17 & 1.219 & 0.992 & R & B & flip \\
+401/masked/dense & 401 & 161 & 1.186 & 0.981 & R & B & flip \\
+401/flip/sparse & 401 & 17 & 1.146 & 0.994 & R & B & flip \\
+401/flip/dense & 401 & 161 & 1.121 & 0.989 & R & B & flip \\
+401/mixed/sparse & 401 & 17 & 1.152 & 0.990 & R & B & flip \\
+401/mixed/dense & 401 & 161 & 1.120 & 0.993 & R & B & flip \\
+6{,}969/empty & 6{,}969 & 0 & 0.481 & 0.059 & B & B &  \\
+6{,}969/masked/sparse & 6{,}969 & 293 & 0.928 & 0.723 & B & B &  \\
+6{,}969/masked/dense & 6{,}969 & 2{,}795 & 1.187 & 1.095 & R & R &  \\
+6{,}969/flip/sparse & 6{,}969 & 293 & 0.932 & 0.826 & B & B &  \\
+6{,}969/flip/dense & 6{,}969 & 2{,}795 & 1.281 & 1.206 & R & R &  \\
+6{,}969/mixed/sparse & 6{,}969 & 293 & 0.943 & 0.814 & B & B &  \\
+6{,}969/mixed/dense & 6{,}969 & 2{,}795 & 1.250 & 1.091 & R & R &  \\
+44{,}606/empty & 44{,}606 & 0 & 0.264 & 0.033 & B & B &  \\
+44{,}606/masked/sparse & 44{,}606 & 1{,}873 & 0.689 & 0.627 & B & B &  \\
+44{,}606/masked/dense & 44{,}606 & 17{,}887 & 1.241 & 1.237 & R & R &  \\
+44{,}606/flip/sparse & 44{,}606 & 1{,}873 & 0.880 & 0.897 & B & B &  \\
+44{,}606/flip/dense & 44{,}606 & 17{,}887 & 1.117 & 1.089 & R & R &  \\
+44{,}606/mixed/sparse & 44{,}606 & 1{,}873 & 0.815 & 0.802 & B & B &  \\
+44{,}606/mixed/dense & 44{,}606 & 17{,}887 & 1.056 & 0.879 & R & B & flip \\
+412{,}875/empty & 412{,}875 & 0 & 0.046 & 0.006 & B & B &  \\
+412{,}875/masked/sparse & 412{,}875 & 17{,}341 & 0.516 & 0.394 & B & B &  \\
+412{,}875/masked/dense & 412{,}875 & 165{,}563 & 0.804 & 0.592 & B & B &  \\
+412{,}875/flip/sparse & 412{,}875 & 17{,}341 & 0.599 & 0.550 & B & B &  \\
+412{,}875/flip/dense & 412{,}875 & 165{,}563 & 0.864 & 0.788 & B & B &  \\
+412{,}875/mixed/sparse & 412{,}875 & 17{,}341 & 0.526 & 0.434 & B & B &  \\
+412{,}875/mixed/dense & 412{,}875 & 165{,}563 & 0.923 & 0.741 & B & B &  \\
+\end{longtable}
+\end{document}

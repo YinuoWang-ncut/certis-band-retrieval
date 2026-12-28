@@ -1,3 +1,53 @@
+## r71 (2026-12-29) — isolated cold-read P0/P1
+
+* P0-R1: `docs/appendix-A.pdf` and `docs/appendix-A.tex` (Tables A1-A6) and
+  `exp/out/m6_scopes.json` (the 25-scope ledger, 4 DME + 21 SDUD) are in the
+  tree and in the release asset; README and `docs/claim-to-code.md` carry a
+  numbering note that maps pre-r70 "Table 10" to Appendix Table A3 and
+  "Tab. 9 / second programme" to Appendix Table A1.
+* P0-R2: one denominator everywhere: 82.3% pooled over 13,800 replay decisions
+  (in-sample refit, an upper bound) and 81.0% (95% CI 79.5-84.2) as the
+  leave-one-process-out mean over 23 folds; Table 8's third column header and
+  note, §1.2 and §6.4 agree.
+* P0-R3: ties 7/15,600 given with its denominator; the 600 corrections by kind
+  (cap/pair/rel = 316/251/33) in Table 4's note; the PTP additions/removals no
+  longer point at Table 6; the 16.7x store range points at §2.2.
+* P1-R4: §6.6 adds Table 10 (six cells at n = 412,875) and the three
+  "on the second host (T9)" qualifiers; §6.4 says the selector would refuse
+  exactly these cells.
+* P1-R5: §6.4 adds the four-step decision box (i)-(iv).
+* Abstract unchanged. 13 pages, references on p13, no overfull box.
+
+## v1.0-pvldb20-r65 - 2026-12-28 (S1–S5 closure; real-data whole-obligation arm)
+
+* Added the P4 real-data arm: the archived 427 MB CMS Medicaid SDUD prefix
+  (three NDCs, 21 cells) now runs R, fixed B and probe-first (PF) through
+  write-back with 40 paired repetitions and 95% bootstrap intervals. All 21
+  cells pass the pre-timing delta/support check. New artifact Table A5 lists
+  every cell; `exp/out/e1_sdud.json` carries the raw timings.
+* §6.6 now counts four evidence tiers (published-release certificates,
+  external-scope decisions, generated-stream pricing, real-line whole-
+  obligation timing); Conclusion updated accordingly. Abstract unchanged.
+* Paper remains 13 pages: 12 pages of content + 1 page of references.
+
+## v1.0-pvldb20-r64 - 2026-12-28 (PVLDB review fixes; appendix moved to artifact)
+
+* Appendix A moved out of the paper into `docs/appendix-A.pdf`: Tables A1–A2
+  unchanged in content, plus Table A3 (both engines' whole-obligation cells
+  with absolute p50 times) and Table A4 (seven-layout fittings). The paper now
+  cites `artifact Table A1–A4`.
+* Controlled replay defined in §2.4; host qualifiers added to §1.2, §6.6,
+  Table A1 caption, and conclusion. §1.2 compressed to two headline numbers
+  per paragraph; stage names defined in §1.1; worked example added in §6.4.
+* Engine paragraph reconciled with the archived cells: 12 cells per engine
+  (24 total), 12/12 p50 wins per engine, three 401-row cells per engine.
+  Frozen tuple predicts 6/12 per engine; least-squares engine refit gives
+  SQLite κ′=0.409, Δp′=4,554 (5/12) and PostgreSQL κ′=0.150, Δp′=266 (6/12).
+* Notation unified: S−B+1<l in all three places; N defined as day count.
+  Table 9 fitting caption states k* = κ·394−Δp. Verification-only 0.92× notes
+  the probe-inclusive 0.581. Host split recorded in Threats. Reference list
+  adds three 2024–2025 SIGMOD/VLDB entries.
+
 ## v1.0-pvldb20-r56 - 2026-12-28 (durability-on counterfactual; reference mix 22.9%)
 
 * New `exp/sqlite_durability.py` runs the Table 10 whole-obligation transaction under durability on (SQLite `journal_mode=DELETE`, `synchronous=FULL`, same 3,253,957-row store, 3 processes x 30 paired reps) on all 12 Table 10 cells (4 scopes x 3 shapes, flip dense). The band wins at p50 in 12/12: full B/R spans 0.72-0.97; 401/mixed rises from 0.51 to 0.96, 412,875/masked from 0.32 to 0.72; durability off moves B/R by up to 0.57 points in favor of the band. p99 reverses in two 401-row cells (1.09x); checks pass on all 12 cells; stored in `exp/out/sqlite_durability.json`.

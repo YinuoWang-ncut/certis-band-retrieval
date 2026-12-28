@@ -1,0 +1,3616 @@
+{
+ "source": {
+  "practitioner_releases": [
+   "2020q1",
+   "2020q2",
+   "2020q3",
+   "2020q4",
+   "2021q1",
+   "2021q2",
+   "2021q3",
+   "2021q4",
+   "2022q1",
+   "2022q2",
+   "2023q1",
+   "2025q1",
+   "2025q4",
+   "2026q1",
+   "2026q2",
+   "2026q3",
+   "2026q4"
+  ],
+  "practitioner_provider_rows": 9781673,
+  "dme_releases": [
+   "2024q1",
+   "2024q2",
+   "2024q3",
+   "2024q4",
+   "2025q1",
+   "2025q2",
+   "2025q3",
+   "2025q4",
+   "2026q1",
+   "2026q2",
+   "2026q3",
+   "2026q4"
+  ],
+  "dme_utility_cache_codes": 32,
+  "dme_transition_codes": 47
+ },
+ "practitioner": {
+  "overall": {
+   "upward_moves": 276,
+   "codes": 275,
+   "certified_empty": 20,
+   "undecided": 106,
+   "inside_on_the_mean": 52,
+   "forced_overtake": 2,
+   "unobserved": 96,
+   "certified_share": 0.0725,
+   "certified_codes": [
+    "0562T",
+    "89220",
+    "90845",
+    "90846",
+    "90847",
+    "92521",
+    "92522",
+    "97167",
+    "99281",
+    "99341",
+    "99407",
+    "99422",
+    "G0397",
+    "G0406",
+    "G0408",
+    "G0443",
+    "G0459",
+    "G0509",
+    "G0514",
+    "G2010"
+   ]
+  },
+  "by_period": {
+   "2020q1->2020q2": {
+    "upward_moves": 7,
+    "codes": 7,
+    "certified_empty": 0,
+    "undecided": 1,
+    "inside_on_the_mean": 5,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2020q2->2020q3": {
+    "upward_moves": 179,
+    "codes": 179,
+    "certified_empty": 18,
+    "undecided": 90,
+    "inside_on_the_mean": 29,
+    "forced_overtake": 2,
+    "unobserved": 40,
+    "certified_share": 0.1006,
+    "certified_codes": [
+     "90845",
+     "90846",
+     "90847",
+     "92521",
+     "92522",
+     "97167",
+     "99281",
+     "99341",
+     "99407",
+     "99422",
+     "G0397",
+     "G0406",
+     "G0408",
+     "G0443",
+     "G0459",
+     "G0509",
+     "G0514",
+     "G2010"
+    ]
+   },
+   "2020q3->2020q4": {
+    "upward_moves": 16,
+    "codes": 16,
+    "certified_empty": 1,
+    "undecided": 2,
+    "inside_on_the_mean": 7,
+    "forced_overtake": 0,
+    "unobserved": 6,
+    "certified_share": 0.0625,
+    "certified_codes": [
+     "89220"
+    ]
+   },
+   "2020q4->2021q1": {
+    "upward_moves": 7,
+    "codes": 7,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 5,
+    "forced_overtake": 0,
+    "unobserved": 2,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2021q1->2021q2": {
+    "upward_moves": 7,
+    "codes": 7,
+    "certified_empty": 0,
+    "undecided": 2,
+    "inside_on_the_mean": 1,
+    "forced_overtake": 0,
+    "unobserved": 4,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2021q2->2021q3": {
+    "upward_moves": 15,
+    "codes": 15,
+    "certified_empty": 0,
+    "undecided": 4,
+    "inside_on_the_mean": 3,
+    "forced_overtake": 0,
+    "unobserved": 8,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2021q3->2021q4": {
+    "upward_moves": 2,
+    "codes": 2,
+    "certified_empty": 0,
+    "undecided": 1,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2021q4->2022q1": {
+    "upward_moves": 3,
+    "codes": 3,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 1,
+    "forced_overtake": 0,
+    "unobserved": 2,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2022q1->2022q2": {
+    "upward_moves": 1,
+    "codes": 1,
+    "certified_empty": 0,
+    "undecided": 1,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 0,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2025q4->2026q1": {
+    "upward_moves": 2,
+    "codes": 2,
+    "certified_empty": 0,
+    "undecided": 1,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2026q1->2026q2": {
+    "upward_moves": 5,
+    "codes": 5,
+    "certified_empty": 1,
+    "undecided": 2,
+    "inside_on_the_mean": 1,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.2,
+    "certified_codes": [
+     "0562T"
+    ]
+   },
+   "2026q2->2026q3": {
+    "upward_moves": 1,
+    "codes": 1,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2026q3->2026q4": {
+    "upward_moves": 31,
+    "codes": 31,
+    "certified_empty": 0,
+    "undecided": 2,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 29,
+    "certified_share": 0.0,
+    "certified_codes": []
+   }
+  },
+  "events": [
+   {
+    "period": "2020q1->2020q2",
+    "code": "11201",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q1->2020q2",
+    "code": "93320",
+    "from": 1,
+    "to": 2,
+    "verdict": "inside_on_the_mean",
+    "groups": 7668,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q1->2020q2",
+    "code": "93325",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 12059,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q1->2020q2",
+    "code": "97810",
+    "from": 0,
+    "to": 1,
+    "verdict": "inside_on_the_mean",
+    "groups": 383,
+    "groups_inside": 383,
+    "groups_over": 383
+   },
+   {
+    "period": "2020q1->2020q2",
+    "code": "97811",
+    "from": 0,
+    "to": 2,
+    "verdict": "inside_on_the_mean",
+    "groups": 320,
+    "groups_inside": 320,
+    "groups_over": 320
+   },
+   {
+    "period": "2020q1->2020q2",
+    "code": "97813",
+    "from": 0,
+    "to": 1,
+    "verdict": "inside_on_the_mean",
+    "groups": 248,
+    "groups_inside": 248,
+    "groups_over": 248
+   },
+   {
+    "period": "2020q1->2020q2",
+    "code": "97814",
+    "from": 0,
+    "to": 2,
+    "verdict": "inside_on_the_mean",
+    "groups": 218,
+    "groups_inside": 218,
+    "groups_over": 218
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "0061U",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 1,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "78835",
+    "from": 2,
+    "to": 4,
+    "verdict": "forced_overtake",
+    "groups": 30,
+    "groups_inside": 0,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "83520",
+    "from": 8,
+    "to": 9,
+    "verdict": "inside_on_the_mean",
+    "groups": 358,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90785",
+    "from": 3,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 1212,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90791",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 11400,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90792",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 8503,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90832",
+    "from": 2,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 6210,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90833",
+    "from": 2,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 8761,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90834",
+    "from": 2,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 10253,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90836",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1985,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90837",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 15804,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90838",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 521,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90840",
+    "from": 3,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 25,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90845",
+    "from": 1,
+    "to": 4,
+    "verdict": "necessarily_empty",
+    "groups": 3,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90846",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 108,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90847",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 233,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90853",
+    "from": 1,
+    "to": 8,
+    "verdict": "inside_on_the_mean",
+    "groups": 773,
+    "groups_inside": 3,
+    "groups_over": 3
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90952",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90953",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90954",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90955",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90957",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90958",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90959",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90960",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 6383,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90961",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 5645,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90962",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1637,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90963",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90964",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90965",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90966",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1881,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90967",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90968",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90969",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "90970",
+    "from": 1,
+    "to": 2,
+    "verdict": "inside_on_the_mean",
+    "groups": 629,
+    "groups_inside": 31,
+    "groups_over": 384
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "92507",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 2064,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "92521",
+    "from": 1,
+    "to": 2,
+    "verdict": "necessarily_empty",
+    "groups": 7,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "92522",
+    "from": 1,
+    "to": 2,
+    "verdict": "necessarily_empty",
+    "groups": 64,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "92523",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 1111,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "92524",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 515,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "95708",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 96,
+    "groups_inside": 8,
+    "groups_over": 8
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "95709",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 12,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "95710",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "95714",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 30,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "95715",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 108,
+    "groups_inside": 26,
+    "groups_over": 26
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "95716",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 28,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96131",
+    "from": 7,
+    "to": 23,
+    "verdict": "undecided",
+    "groups": 420,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96133",
+    "from": 7,
+    "to": 23,
+    "verdict": "undecided",
+    "groups": 2155,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96137",
+    "from": 11,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1496,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96139",
+    "from": 11,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1298,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96156",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 358,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96159",
+    "from": 4,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 102,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96160",
+    "from": 3,
+    "to": 6,
+    "verdict": "undecided",
+    "groups": 1943,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96161",
+    "from": 1,
+    "to": 6,
+    "verdict": "undecided",
+    "groups": 34,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96165",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 62,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "96168",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 11,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97110",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 83101,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97112",
+    "from": 4,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 67834,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97116",
+    "from": 4,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 12009,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97130",
+    "from": 3,
+    "to": 7,
+    "verdict": "inside_on_the_mean",
+    "groups": 601,
+    "groups_inside": 5,
+    "groups_over": 5
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97161",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 37020,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97162",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 36625,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97163",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 6490,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97164",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 8672,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97165",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 4572,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97166",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 4494,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97167",
+    "from": 1,
+    "to": 4,
+    "verdict": "necessarily_empty",
+    "groups": 590,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97168",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 704,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97535",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 17873,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97750",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 2929,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97755",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 15,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97760",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 848,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97761",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 10,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97802",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1297,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97803",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1036,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "97804",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 19,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "98966",
+    "from": 0,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 132,
+    "groups_inside": 132,
+    "groups_over": 132
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "98967",
+    "from": 0,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 92,
+    "groups_inside": 92,
+    "groups_over": 92
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "98968",
+    "from": 0,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 81,
+    "groups_inside": 81,
+    "groups_over": 81
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99201",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99202",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 17327,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99203",
+    "from": 1,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 155883,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99204",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 232660,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99205",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 67958,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99211",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 13851,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99212",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 90889,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99213",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 457569,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99214",
+    "from": 2,
+    "to": 24,
+    "verdict": "forced_overtake",
+    "groups": 498045,
+    "groups_inside": 0,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99215",
+    "from": 1,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 153625,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99217",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99224",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99225",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99226",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99231",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 44310,
+    "groups_inside": 84,
+    "groups_over": 92
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99232",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 176156,
+    "groups_inside": 540,
+    "groups_over": 572
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99233",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 131573,
+    "groups_inside": 195,
+    "groups_over": 216
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99234",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 217,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99235",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 609,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99236",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 1093,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99238",
+    "from": 1,
+    "to": 2,
+    "verdict": "inside_on_the_mean",
+    "groups": 32198,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99239",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 64431,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99281",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 59,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99282",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 2016,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99283",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 26054,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99284",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 65448,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99285",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 64318,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99292",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 4826,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99307",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 8117,
+    "groups_inside": 2,
+    "groups_over": 3
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99308",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 26213,
+    "groups_inside": 3,
+    "groups_over": 4
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99309",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 30091,
+    "groups_inside": 3,
+    "groups_over": 3
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99310",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 13634,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99315",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 2651,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99316",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 6848,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99327",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99328",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99334",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99335",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99336",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99337",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99341",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 797,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99342",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 2433,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99343",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99344",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 5042,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99345",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 3513,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99347",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 3859,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99348",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 11456,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99349",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 14815,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99350",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 7440,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99355",
+    "from": 4,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99357",
+    "from": 4,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99406",
+    "from": 1,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 5428,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99407",
+    "from": 1,
+    "to": 4,
+    "verdict": "necessarily_empty",
+    "groups": 777,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99421",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1361,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99422",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 538,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99423",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 224,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99441",
+    "from": 0,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 9208,
+    "groups_inside": 9208,
+    "groups_over": 9208
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99442",
+    "from": 0,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 17592,
+    "groups_inside": 17592,
+    "groups_over": 17592
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99443",
+    "from": 0,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 12074,
+    "groups_inside": 12074,
+    "groups_over": 12074
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99468",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99469",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99471",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99472",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99473",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 120,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99475",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99476",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99477",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99478",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99479",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99480",
+    "from": 1,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99483",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 2003,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99495",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 18207,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99496",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 16135,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99497",
+    "from": 1,
+    "to": 24,
+    "verdict": "inside_on_the_mean",
+    "groups": 29529,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99498",
+    "from": 3,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1429,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "99499",
+    "from": 1,
+    "to": 24,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0108",
+    "from": 6,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 999,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0109",
+    "from": 12,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 132,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0270",
+    "from": 8,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 99,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0296",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 1192,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0396",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 419,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0397",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 22,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0406",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 108,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0407",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 252,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0408",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 290,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0420",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 111,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0421",
+    "from": 2,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 10,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0425",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 462,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0426",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 702,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0427",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 517,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0443",
+    "from": 1,
+    "to": 2,
+    "verdict": "necessarily_empty",
+    "groups": 36,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0459",
+    "from": 1,
+    "to": 4,
+    "verdict": "necessarily_empty",
+    "groups": 6,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0506",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 1918,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0508",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 297,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0509",
+    "from": 1,
+    "to": 26,
+    "verdict": "necessarily_empty",
+    "groups": 82,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G0514",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 21,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G2010",
+    "from": 1,
+    "to": 24,
+    "verdict": "necessarily_empty",
+    "groups": 42,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "G2012",
+    "from": 1,
+    "to": 24,
+    "verdict": "undecided",
+    "groups": 543,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "J7311",
+    "from": 59,
+    "to": 118,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q2->2020q3",
+    "code": "J9271",
+    "from": 300,
+    "to": 400,
+    "verdict": "inside_on_the_mean",
+    "groups": 1922,
+    "groups_inside": 59,
+    "groups_over": 59
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "36227",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 403,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "86328",
+    "from": 1,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 81,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "86769",
+    "from": 1,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 161,
+    "groups_inside": 3,
+    "groups_over": 4
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "88342",
+    "from": 3,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 11517,
+    "groups_inside": 1,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "89220",
+    "from": 1,
+    "to": 2,
+    "verdict": "necessarily_empty",
+    "groups": 5,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "90875",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "94005",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "96170",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "96171",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "99458",
+    "from": 2,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 4522,
+    "groups_inside": 11,
+    "groups_over": 11
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "G2078",
+    "from": 1,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 524,
+    "groups_inside": 138,
+    "groups_over": 139
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "G2079",
+    "from": 1,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 7,
+    "groups_inside": 3,
+    "groups_over": 3
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "J0638",
+    "from": 150,
+    "to": 300,
+    "verdict": "undecided",
+    "groups": 1,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "J1095",
+    "from": 517,
+    "to": 1034,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "J7207",
+    "from": 7500,
+    "to": 22500,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q3->2020q4",
+    "code": "J7313",
+    "from": 19,
+    "to": 38,
+    "verdict": "inside_on_the_mean",
+    "groups": 5,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "22841",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "86341",
+    "from": 1,
+    "to": 4,
+    "verdict": "inside_on_the_mean",
+    "groups": 98,
+    "groups_inside": 6,
+    "groups_over": 6
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "96171",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "C9257",
+    "from": 5,
+    "to": 10,
+    "verdict": "inside_on_the_mean",
+    "groups": 8,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "J0641",
+    "from": 600,
+    "to": 1200,
+    "verdict": "inside_on_the_mean",
+    "groups": 5,
+    "groups_inside": 3,
+    "groups_over": 3
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "J0642",
+    "from": 600,
+    "to": 1200,
+    "verdict": "inside_on_the_mean",
+    "groups": 4,
+    "groups_inside": 4,
+    "groups_over": 4
+   },
+   {
+    "period": "2020q4->2021q1",
+    "code": "J1245",
+    "from": 6,
+    "to": 10,
+    "verdict": "inside_on_the_mean",
+    "groups": 93,
+    "groups_inside": 11,
+    "groups_over": 11
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "0362T",
+    "from": 8,
+    "to": 16,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "33745",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "81546",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 1,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "97152",
+    "from": 8,
+    "to": 16,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "97154",
+    "from": 12,
+    "to": 18,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "J1096",
+    "from": 4,
+    "to": 8,
+    "verdict": "inside_on_the_mean",
+    "groups": 285,
+    "groups_inside": 5,
+    "groups_over": 5
+   },
+   {
+    "period": "2021q1->2021q2",
+    "code": "J9035",
+    "from": 170,
+    "to": 180,
+    "verdict": "undecided",
+    "groups": 1746,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "0018U",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 2,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "0026U",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 1,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "76390",
+    "from": 0,
+    "to": 1,
+    "verdict": "inside_on_the_mean",
+    "groups": 2,
+    "groups_inside": 2,
+    "groups_over": 2
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "88350",
+    "from": 8,
+    "to": 9,
+    "verdict": "inside_on_the_mean",
+    "groups": 659,
+    "groups_inside": 6,
+    "groups_over": 8
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "A4334",
+    "from": 1,
+    "to": 2,
+    "verdict": "undecided",
+    "groups": 5,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "A7525",
+    "from": 0,
+    "to": 8,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "C9607",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "J0714",
+    "from": 4,
+    "to": 12,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "J2185",
+    "from": 30,
+    "to": 60,
+    "verdict": "inside_on_the_mean",
+    "groups": 26,
+    "groups_inside": 3,
+    "groups_over": 3
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "K1001",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "K1002",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "K1003",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "K1004",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "K1005",
+    "from": 0,
+    "to": 1,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q2->2021q3",
+    "code": "Q5115",
+    "from": 120,
+    "to": 150,
+    "verdict": "undecided",
+    "groups": 67,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q3->2021q4",
+    "code": "J2357",
+    "from": 90,
+    "to": 120,
+    "verdict": "undecided",
+    "groups": 617,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q3->2021q4",
+    "code": "J9055",
+    "from": 120,
+    "to": 150,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q4->2022q1",
+    "code": "C1062",
+    "from": 2,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2021q4->2022q1",
+    "code": "J1439",
+    "from": 750,
+    "to": 1000,
+    "verdict": "inside_on_the_mean",
+    "groups": 1032,
+    "groups_inside": 20,
+    "groups_over": 20
+   },
+   {
+    "period": "2021q4->2022q1",
+    "code": "J9316",
+    "from": 120,
+    "to": 180,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2022q1->2022q2",
+    "code": "J2426",
+    "from": 819,
+    "to": 1560,
+    "verdict": "undecided",
+    "groups": 6,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q4->2026q1",
+    "code": "64772",
+    "from": 2,
+    "to": 6,
+    "verdict": "undecided",
+    "groups": 91,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q4->2026q1",
+    "code": "J1931",
+    "from": 377,
+    "to": 609,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q1->2026q2",
+    "code": "0560T",
+    "from": 1,
+    "to": 5,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q1->2026q2",
+    "code": "0562T",
+    "from": 1,
+    "to": 2,
+    "verdict": "necessarily_empty",
+    "groups": 3,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q1->2026q2",
+    "code": "J0589",
+    "from": 250,
+    "to": 300,
+    "verdict": "inside_on_the_mean",
+    "groups": 7,
+    "groups_inside": 2,
+    "groups_over": 4
+   },
+   {
+    "period": "2026q1->2026q2",
+    "code": "J7322",
+    "from": 48,
+    "to": 64,
+    "verdict": "undecided",
+    "groups": 671,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q1->2026q2",
+    "code": "J9119",
+    "from": 350,
+    "to": 700,
+    "verdict": "undecided",
+    "groups": 16,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q2->2026q3",
+    "code": "77387",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "0914T",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37255",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37257",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37259",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37261",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37262",
+    "from": 2,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37264",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37266",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37268",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37270",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37272",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37274",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37276",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37278",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37279",
+    "from": 2,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37281",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37283",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37285",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37287",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37289",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37291",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37293",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37295",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37297",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "37299",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "87494",
+    "from": 1,
+    "to": 3,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "96127",
+    "from": 3,
+    "to": 4,
+    "verdict": "undecided",
+    "groups": 9200,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J2326",
+    "from": 120,
+    "to": 500,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J7172",
+    "from": 600,
+    "to": 2400,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J9329",
+    "from": 200,
+    "to": 400,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J9380",
+    "from": 612,
+    "to": 918,
+    "verdict": "undecided",
+    "groups": 11,
+    "groups_inside": 0,
+    "groups_over": 0
+   }
+  ]
+ },
+ "dme": {
+  "overall": {
+   "upward_moves": 47,
+   "codes": 47,
+   "certified_empty": 1,
+   "undecided": 9,
+   "inside_on_the_mean": 4,
+   "forced_overtake": 0,
+   "unobserved": 33,
+   "certified_share": 0.0213,
+   "certified_codes": [
+    "A7021"
+   ]
+  },
+  "by_period": {
+   "2024q1->2024q2": {
+    "upward_moves": 3,
+    "codes": 3,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 2,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2024q2->2024q3": {
+    "upward_moves": 18,
+    "codes": 18,
+    "certified_empty": 0,
+    "undecided": 4,
+    "inside_on_the_mean": 2,
+    "forced_overtake": 0,
+    "unobserved": 12,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2024q3->2024q4": {
+    "upward_moves": 12,
+    "codes": 12,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 12,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2024q4->2025q1": {
+    "upward_moves": 0,
+    "codes": 0,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 0,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2025q1->2025q2": {
+    "upward_moves": 2,
+    "codes": 2,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 2,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2025q2->2025q3": {
+    "upward_moves": 8,
+    "codes": 8,
+    "certified_empty": 1,
+    "undecided": 5,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 2,
+    "certified_share": 0.125,
+    "certified_codes": [
+     "A7021"
+    ]
+   },
+   "2025q3->2025q4": {
+    "upward_moves": 0,
+    "codes": 0,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 0,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2025q4->2026q1": {
+    "upward_moves": 1,
+    "codes": 1,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 1,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2026q1->2026q2": {
+    "upward_moves": 0,
+    "codes": 0,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 0,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2026q2->2026q3": {
+    "upward_moves": 0,
+    "codes": 0,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 0,
+    "certified_share": 0.0,
+    "certified_codes": []
+   },
+   "2026q3->2026q4": {
+    "upward_moves": 3,
+    "codes": 3,
+    "certified_empty": 0,
+    "undecided": 0,
+    "inside_on_the_mean": 0,
+    "forced_overtake": 0,
+    "unobserved": 3,
+    "certified_share": 0.0,
+    "certified_codes": []
+   }
+  },
+  "events": [
+   {
+    "period": "2024q1->2024q2",
+    "code": "A4238",
+    "from": 1,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 42,
+    "groups_inside": 34,
+    "groups_over": 34
+   },
+   {
+    "period": "2024q1->2024q2",
+    "code": "A4239",
+    "from": 1,
+    "to": 3,
+    "verdict": "inside_on_the_mean",
+    "groups": 8486,
+    "groups_inside": 486,
+    "groups_over": 490
+   },
+   {
+    "period": "2024q1->2024q2",
+    "code": "J0878",
+    "from": 0,
+    "to": 1000,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6530",
+    "from": 4,
+    "to": 6,
+    "verdict": "inside_on_the_mean",
+    "groups": 229,
+    "groups_inside": 20,
+    "groups_over": 20
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6533",
+    "from": 4,
+    "to": 6,
+    "verdict": "inside_on_the_mean",
+    "groups": 72,
+    "groups_inside": 1,
+    "groups_over": 1
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6534",
+    "from": 4,
+    "to": 6,
+    "verdict": "undecided",
+    "groups": 15,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6535",
+    "from": 4,
+    "to": 6,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6536",
+    "from": 4,
+    "to": 6,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6537",
+    "from": 4,
+    "to": 6,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6538",
+    "from": 4,
+    "to": 6,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6539",
+    "from": 4,
+    "to": 6,
+    "verdict": "undecided",
+    "groups": 18,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6540",
+    "from": 4,
+    "to": 6,
+    "verdict": "undecided",
+    "groups": 1,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "A6541",
+    "from": 4,
+    "to": 6,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J0689",
+    "from": 4,
+    "to": 16,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J0690",
+    "from": 0,
+    "to": 16,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J1575",
+    "from": 900,
+    "to": 3000,
+    "verdict": "undecided",
+    "groups": 132,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J3370",
+    "from": 0,
+    "to": 12,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J3371",
+    "from": 4,
+    "to": 12,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J3372",
+    "from": 4,
+    "to": 12,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "J9171",
+    "from": 0,
+    "to": 300,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q2->2024q3",
+    "code": "L2006",
+    "from": 1,
+    "to": 2,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J0131",
+    "from": 0,
+    "to": 400,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J0282",
+    "from": 0,
+    "to": 35,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J0692",
+    "from": 0,
+    "to": 12,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J0877",
+    "from": 900,
+    "to": 1000,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J2280",
+    "from": 0,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J2310",
+    "from": 0,
+    "to": 4,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J2327",
+    "from": 600,
+    "to": 1200,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J2794",
+    "from": 0,
+    "to": 100,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J3243",
+    "from": 0,
+    "to": 150,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J9041",
+    "from": 0,
+    "to": 35,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J9260",
+    "from": 0,
+    "to": 400,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2024q3->2024q4",
+    "code": "J9395",
+    "from": 0,
+    "to": 20,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q1->2025q2",
+    "code": "A4271",
+    "from": 3,
+    "to": 6,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q1->2025q2",
+    "code": "J0911",
+    "from": 50,
+    "to": 60,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "A7021",
+    "from": 1,
+    "to": 3,
+    "verdict": "necessarily_empty",
+    "groups": 1,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J1010",
+    "from": 120,
+    "to": 160,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J2267",
+    "from": 300,
+    "to": 900,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J7500",
+    "from": 450,
+    "to": 540,
+    "verdict": "undecided",
+    "groups": 781,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J7502",
+    "from": 240,
+    "to": 720,
+    "verdict": "undecided",
+    "groups": 483,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J7515",
+    "from": 600,
+    "to": 1800,
+    "verdict": "undecided",
+    "groups": 1199,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J7517",
+    "from": 480,
+    "to": 1440,
+    "verdict": "undecided",
+    "groups": 5607,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q2->2025q3",
+    "code": "J7518",
+    "from": 360,
+    "to": 720,
+    "verdict": "undecided",
+    "groups": 3205,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2025q4->2026q1",
+    "code": "J1931",
+    "from": 0,
+    "to": 609,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J7521",
+    "from": 300,
+    "to": 2160,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J9329",
+    "from": 200,
+    "to": 400,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   },
+   {
+    "period": "2026q3->2026q4",
+    "code": "J9380",
+    "from": 612,
+    "to": 918,
+    "verdict": "unobserved",
+    "groups": 0,
+    "groups_inside": 0,
+    "groups_over": 0
+   }
+  ]
+ }
+}
