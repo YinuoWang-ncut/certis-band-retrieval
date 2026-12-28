@@ -86,11 +86,17 @@ ROWS = {
     "exp/closed_loop.py":
         (E, "Sect. VI-F closed loop: one correction sequence of 144 corrections in 12 rounds over 12 codes in one store, four arms, value edits at 0 / 2 / 16 per trace, re-key on the flat sorted index"),
     "exp/sqlite_obligation.py":
-        (P, "Table 9: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store"),
+        (P, "Table 10: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store"),
+    "exp/e1_dme_boundary.py":
+        (P, "Table 9 and Sect. VI-F second-programme timing: DME Supplier Services MUE 4->6 move on three scopes, aggregate-derived claim lines, 3 processes x 60 paired reps; stored, needs the DME releases under CERTIS_DME"),
     "exp/heldout_cms.py":
         (C, "Sect. VI-F held-out quarter: the frozen order-controlled tuple on 2026 Q3 practitioner PTP plus the 2026 Q1 MUE season; needs those five CMS files under CERTIS_DATA"),
     "exp/certificate_coverage.py":
         (C, "Sect. VI-E certificate coverage over all 29 ever-moving codes and the held-out 2026 Q1 MUE season; needs the CY2024/CY2026 MUE, 2026 Q3 PTP and geo files under CERTIS_DATA"),
+    "exp/fm1_heldout_seasons.py":
+        (C, "FM-1 expansion of the Sect. VI-E held-out certificate sample to five consecutive quarterly MUE transitions (2025 Q1 to 2026 Q4; 53 upward edits on 53 codes); needs the six MUE releases and CY2024 provider-service CSV under CERTIS_DATA"),
+    "exp/fm1_dme_programme.py":
+        (C, "second public rule programme in Sect. VI-E: DME Supplier Services MUE (12 quarterly releases, 2024 Q1 to 2026 Q4) and CY2024 DME by Supplier and Service; needs the 12 DME MUE packs and the DME utilisation CSV (or api_cache JSONs) under CERTIS_DATA/dme"),
     # ---- run once, output stored, numbers pinned by expected.json ---------
     "exp/bigscope.py":
         (P, "bare paths at five scope sizes; its stored run is what V-D quotes"),

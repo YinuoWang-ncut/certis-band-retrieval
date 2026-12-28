@@ -1,3 +1,21 @@
+## v1.0-pvldb20-r52 - 2026-12-28 (S5 notation + worked decisions; E1 DME second-programme timing; abstract frozen)
+
+* Added Table 5: notation for Sect. 6 (kappa, Delta p, n0, n0+Q, Q, sigma,
+  PF/VF, masked/flip/mixed), and a worked-decision sentence continuing the
+  Sect. 3.3 950/960 example at n=401, k=2.
+* Added Sect. 6.6 "Second programme": same 4->6 DME Supplier Services MUE
+  cap move on three scopes A6534 / A6533 / A6530 (n=441 / 2,097 / 10,262;
+  k=37 / 69 / 1,009), aggregate-derived claim lines, 3 processes x 60
+  paired reps. T_B/T_R = 1.18 / 1.11 / 1.04, R wins 3/3; fit gives
+  kappa 0.110, Delta p 221, n0 2,006 rows (against 0.214 / 127 / 594),
+  criterion predicts R at all three with margins 210 / 59 / 98.
+* Added exp/e1_dme_boundary.py and exp/out/e1_dme_boundary.json; manifest,
+  claim-to-code and expected.json updated (stored run, structure asserted).
+* Sect. 7 scopes the certificate to two public programmes and names the
+  three DME scopes as aggregate-derived claim lines.
+* Page red line kept: body and acknowledgments end on p12, p13 begins with
+  REFERENCES; abstract unchanged from r46.
+
 ## v1.0-pvldb20-r51 - 2026-12-28 (round-21 page red-line fix and S3/S4 wording; abstract frozen)
 
 * Text-only revision: no data, script, table value or number changes.

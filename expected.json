@@ -635,6 +635,96 @@
     "2": 5493,
     "3": 9678
    }
+  },
+  "exp/out/e1_dme_boundary.json": {
+   "source": {
+    "programme": "DME Supplier Services MUE",
+    "mue_move": "4 -> 6 (2024 Q2 -> 2024 Q3)",
+    "scopes": [
+     "A6534",
+     "A6533",
+     "A6530"
+    ],
+    "processes": 3
+   },
+   "checks": [
+    {
+     "code": "A6534",
+     "n": 441,
+     "k": 37,
+     "flips": 20,
+     "gt_eq_expect": true,
+     "ok": true
+    },
+    {
+     "code": "A6533",
+     "n": 2097,
+     "k": 69,
+     "flips": 53,
+     "gt_eq_expect": true,
+     "ok": true
+    },
+    {
+     "code": "A6530",
+     "n": 10262,
+     "k": 1009,
+     "flips": 598,
+     "gt_eq_expect": true,
+     "ok": true
+    }
+   ],
+   "rows": [
+    {
+     "code": "A6534",
+     "n": 441,
+     "k": 37
+    },
+    {
+     "code": "A6533",
+     "n": 2097,
+     "k": 69
+    },
+    {
+     "code": "A6530",
+     "n": 10262,
+     "k": 1009
+    }
+   ],
+   "boundary": {
+    "F_R_us": 25.77028504889165,
+    "c_R_ns_per_row": 3.1788394183909148,
+    "F_B_us": 32.14680275425922,
+    "c_B_ns_per_claim": 28.797840326498605,
+    "kappa": 0.1103846462911969,
+    "delta_p": 221.42346901965965,
+    "n0_rows": 2005.9263354030243,
+    "predictions": [
+     {
+      "code": "A6534",
+      "n": 441,
+      "k": 37,
+      "measured": "R",
+      "model": "R",
+      "margin": 209.74384000524182
+     },
+     {
+      "code": "A6533",
+      "n": 2097,
+      "k": 69,
+      "measured": "R",
+      "model": "R",
+      "margin": 58.94686574701976
+     },
+     {
+      "code": "A6530",
+      "n": 10262,
+      "k": 1009,
+      "measured": "R",
+      "model": "R",
+      "margin": 97.656228779397
+     }
+    ]
+   }
   }
  },
  "exp/out/tab2_main.json": {

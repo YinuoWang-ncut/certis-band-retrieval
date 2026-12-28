@@ -639,6 +639,18 @@ $S-K+1=1<2$), 9 undecided, 4 inside on the mean, 0 forced overtake and 18
 unobserved. No carried code with a group mean inside the band is certified
 empty.
 
+*Second programme timing.* `exp/e1_dme_boundary.py` prices the same DME
+Supplier Services MUE `4 -> 6` cap move (2024 Q2 to Q3) on three scopes from
+the published aggregate: A6534 (n=441, k=37), A6533 (n=2,097, k=69) and A6530
+(n=10,262, k=1,009), with published supply/claim totals expanded evenly to
+claim lines (aggregate-derived, not claim micro-data). Three processes of 60
+paired repetitions give `T_B/T_R = 1.18, 1.11, 1.04`: scope recompute wins all
+three. Fitting both arms gives `kappa=0.110`, `Delta p=221`, `n0=2,006` rows
+(against 0.214 / 127 / 594 on the Practitioner load); the criterion predicts R
+at all three points with margins 210 / 59 / 98 candidate-equivalents. The
+stored run is `exp/out/e1_dme_boundary.json`; rerunning needs the DME releases
+under `CERTIS_DME` (default `E:/certis_data/dme`).
+
 The empty-band statement is scoped accordingly: inside the single-threshold
 theorem an empty candidate band implies an empty flip set, while validity
 intervals, override interaction and the other corrections are outside that scope

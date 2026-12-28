@@ -1,0 +1,173 @@
+{
+ "source": {
+  "programme": "DME Supplier Services MUE",
+  "mue_move": "4 -> 6 (2024 Q2 -> 2024 Q3)",
+  "scopes": [
+   "A6534",
+   "A6533",
+   "A6530"
+  ],
+  "claim_expansion": "S services over K claims as evenly as possible (units differ <=1)",
+  "host": "reference host (same build as paper timing)",
+  "processes": 3
+ },
+ "checks": [
+  {
+   "code": "A6534",
+   "n": 441,
+   "k": 37,
+   "flips": 20,
+   "gt_eq_expect": true,
+   "R": {
+    "set_eq": true,
+    "fresh_ok": true,
+    "state_ok": true,
+    "kscan": 37,
+    "flips": 20,
+    "emitted": 20
+   },
+   "B": {
+    "set_eq": true,
+    "fresh_ok": true,
+    "state_ok": true,
+    "kscan": 37,
+    "flips": 20,
+    "emitted": 20
+   },
+   "ok": true
+  },
+  {
+   "code": "A6533",
+   "n": 2097,
+   "k": 69,
+   "flips": 53,
+   "gt_eq_expect": true,
+   "R": {
+    "set_eq": true,
+    "fresh_ok": true,
+    "state_ok": true,
+    "kscan": 69,
+    "flips": 53,
+    "emitted": 53
+   },
+   "B": {
+    "set_eq": true,
+    "fresh_ok": true,
+    "state_ok": true,
+    "kscan": 69,
+    "flips": 53,
+    "emitted": 53
+   },
+   "ok": true
+  },
+  {
+   "code": "A6530",
+   "n": 10262,
+   "k": 1009,
+   "flips": 598,
+   "gt_eq_expect": true,
+   "R": {
+    "set_eq": true,
+    "fresh_ok": true,
+    "state_ok": true,
+    "kscan": 1009,
+    "flips": 598,
+    "emitted": 598
+   },
+   "B": {
+    "set_eq": true,
+    "fresh_ok": true,
+    "state_ok": true,
+    "kscan": 1009,
+    "flips": 598,
+    "emitted": 598
+   },
+   "ok": true
+  }
+ ],
+ "rows": [
+  {
+   "code": "A6534",
+   "n": 441,
+   "k": 37,
+   "R_us": 28.200000087963417,
+   "B_us": 33.10000010969816,
+   "ratio": 1.1758436916244344,
+   "R_range": [
+    28.1500001619861,
+    29.45000005638576
+   ],
+   "B_range": [
+    32.39999978177366,
+    36.200000295139034
+   ]
+  },
+  {
+   "code": "A6533",
+   "n": 2097,
+   "k": 69,
+   "R_us": 31.199999739328632,
+   "B_us": 34.25000022616587,
+   "ratio": 1.1089430909939098,
+   "R_range": [
+    30.749999950785423,
+    31.89999961250578
+   ],
+   "B_range": [
+    34.09999999348656,
+    36.100000215810724
+   ]
+  },
+  {
+   "code": "A6530",
+   "n": 10262,
+   "k": 1009,
+   "R_us": 58.59999987478659,
+   "B_us": 61.19999989095959,
+   "ratio": 1.0394511149562613,
+   "R_range": [
+    58.30000009154901,
+    68.49999999758438
+   ],
+   "B_range": [
+    60.60000009711075,
+    67.50000011379598
+   ]
+  }
+ ],
+ "boundary": {
+  "F_R_us": 25.77028504889165,
+  "c_R_ns_per_row": 3.1788394183909148,
+  "F_B_us": 32.14680275425922,
+  "c_B_ns_per_claim": 28.797840326498605,
+  "kappa": 0.1103846462911969,
+  "delta_p": 221.42346901965965,
+  "n0_rows": 2005.9263354030243,
+  "predictions": [
+   {
+    "code": "A6534",
+    "n": 441,
+    "k": 37,
+    "measured": "R",
+    "model": "R",
+    "margin": 209.74384000524182
+   },
+   {
+    "code": "A6533",
+    "n": 2097,
+    "k": 69,
+    "measured": "R",
+    "model": "R",
+    "margin": 58.94686574701976
+   },
+   {
+    "code": "A6530",
+    "n": 10262,
+    "k": 1009,
+    "measured": "R",
+    "model": "R",
+    "margin": 97.656228779397
+   }
+  ]
+ }
+}
