@@ -87,6 +87,8 @@ ROWS = {
         (E, "Sect. VI-F closed loop: one correction sequence of 144 corrections in 12 rounds over 12 codes in one store, four arms, value edits at 0 / 2 / 16 per trace, re-key on the flat sorted index"),
     "exp/sqlite_obligation.py":
         (P, "Table 10: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store"),
+    "exp/sqlite_durability.py":
+        (P, "Table 10 durability-on counterfactual: SQLite journal_mode=DELETE, synchronous=FULL on the two lowest-off-B/R cells (401/mixed, 412,875/masked), 3 processes x 30 paired reps; stored, needs the 3,253,957-row store"),
     "exp/pg_obligation.py":
         (P, "Table 10: whole obligation in PostgreSQL 16.4 on the same 3,253,957-row store, 12 cells x 3 processes x 10 paired reps, synchronous_commit=off; stored, needs the generated store and a PostgreSQL cluster"),
     "exp/e1_dme_boundary.py":

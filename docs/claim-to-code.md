@@ -109,6 +109,8 @@ unchanged and are what the check reads.
 | VI-F, Table 9 bottom | second relative-score generator (float score, rule s > lambda, no cap; 0.80 -> 0.40; standing 0.60; densities 0.060 / 0.300): same 4 scopes x 3 shapes x 2 densities, 24 non-empty cells; band wins 5/24 (44,606 sparse 0.90-0.96; 412,875 masked/mixed sparse 0.97), 412,875 dense 2.63-3.18x, 401 all 1.25-1.40x; empty p50 9.6->7.2, 12.1->7.3, 18.9->6.6, 115.7->8.6 us | `exp/second_generator.py` | `exp/out/second_generator.json`, `exp/out/second_generator_p{1,2,3}.json` | stored run (record; structure asserted) |
 | VI-F, Eq. (9) second generator | fit on a verification-only sweep (kappa 0.031, dp 251, c_R 0.000392 us/row, c_B 0.01247 us/cand; R2 0.999): 328/340 held-out (n,k) cells right (96.5%), against 265/340 (77.9%) for cutoff k/n < 0.25; b=63, c=0; criterion regret 0.71% vs 30.75% | `exp/second_generator_criterion.py` | `exp/out/second_generator_criterion.json` | stored run (counts asserted) |
 
+| VI-F, Table 10 durability-on | SQLite durability on (journal_mode=DELETE, synchronous=FULL) on the two lowest-off-B/R cells, same 3,253,957-row store and 3 x 30 protocol: 401/mixed p50 B/R 0.51 -> 0.92 (paired median 0.91, CI 0.89-0.92), 412,875/masked 0.32 -> 0.71 (0.70-0.72), checks pass, band wins both at p50; p99 at 412,875 reverses 1.13x; durability off shifts B/R by 0.41 / 0.39 points | `exp/sqlite_durability.py` | `exp/out/sqlite_durability.json` | stored run (record; structure asserted) |
+
 ## What the artifact does not contain
 
 1. **The corpus.** 27 CMS files, ~250 MB, fetched and SHA-256-verified by

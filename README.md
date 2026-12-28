@@ -1273,6 +1273,13 @@ fixable-major, m1-m3 minor; no new experiment; text only).
   abstract says median scope-recomputation latency.
 * 13 pages; body and acknowledgements end on p12, references alone on p13.
 
+### r56 - durability-on counterfactual; reference mix 22.9% (2026-12-28)
+
+* New `exp/sqlite_durability.py` runs the Table 10 whole-obligation transaction under durability on (SQLite `journal_mode=DELETE`, `synchronous=FULL`, same 3,253,957-row store, 3 processes x 30 paired reps) on the two pre-specified lowest durability-off B/R cells, one at each scope end: 401/mixed/sparse and 412,875/masked/sparse. Both still favor the band at p50: 401/mixed rises from 0.51 to 0.92 (paired-median CI 0.89-0.92); 412,875/masked from 0.32 to 0.71 (0.70-0.72). Durability off moves B/R by 0.41 and 0.39 points in the band's favor; the 412,875 cell reverses at p99 (1.13x). Checks pass on both cells; stored in `exp/out/sqlite_durability.json`.
+* Sect. 6.6 adds the counterfactual sentence, including the p99 boundary. Abstract unchanged (frozen).
+* Reference mix trimmed: removed three VLDB-family refs (r17, r52, r53) from the bibliography and adjusted the two citation lists that used them; references go from 51 to 48 and the VLDB/PVLDB share from 14/51 (27.5%) to 11/48 (22.9%).
+* Text compressed to keep 13 pages: body and ACK end p12, p13 REFERENCES alone. Artifact manifest/expected/claim updated; audit clean (89 scripts); reproduce.py --no-data all assertions hold.
+
 ### r55 - second generator: relative-score rule family (2026-12-28)
 
 * Added a second generator, relative-score claims (float score, rule s > lambda, no cap; moved 0.80 -> 0.40, standing 0.60; densities 0.060/0.300), to test whether the break-even result is specific to the cap/unit generator. New `exp/second_generator.py`: same 4 scopes x 3 shapes x 2 densities plus 4 empty cells, 3 processes x 60 paired reps, state reset outside the clock, checks all pass. Table 9 bottom block: band wins 5/24 non-empty cells (44,606 sparse 0.90-0.96; 412,875 masked/mixed sparse 0.97), loses 412,875 dense (2.63-3.18x) and all 401-row cells (1.25-1.40x); fitted boundary moves with per-element costs (kappa 0.214 -> 0.031).

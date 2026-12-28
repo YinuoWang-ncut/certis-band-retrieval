@@ -859,6 +859,50 @@
     "criterion_regret_pct": 0.71,
     "cutoff_regret_pct": 30.75
    }
+  },
+  "exp/out/sqlite_durability.json": {
+   "engine": "SQLite 3.53.1",
+   "rows": 3253957,
+   "cells": 2,
+   "durability": "journal_mode=DELETE, synchronous=FULL",
+   "reps_per_process": 30,
+   "processes": 3,
+   "cells_spelled": [
+    "s401/mixed/sparse",
+    "q3/masked/sparse"
+   ],
+   "rows_data": [
+    {
+     "tag": "s401/mixed/sparse",
+     "n": 401,
+     "k": 5,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 90,
+     "ratio_p50": 0.9156915503666286,
+     "ratio_paired_median": 0.9134201079553352,
+     "ratio_paired_lo": 0.8934418894846252,
+     "ratio_paired_hi": 0.923598279924955,
+     "ratio_p99": 0.8924905910607003,
+     "off_ratio_p50": 0.5084580588554515,
+     "ratio_change_on_minus_off": 0.40723349151117716
+    },
+    {
+     "tag": "q3/masked/sparse",
+     "n": 412875,
+     "k": 0,
+     "band_wins": true,
+     "checks_ok": true,
+     "n_reps": 90,
+     "ratio_p50": 0.7066624340564971,
+     "ratio_paired_median": 0.7065122522136698,
+     "ratio_paired_lo": 0.6966037273545007,
+     "ratio_paired_hi": 0.7168309933875863,
+     "ratio_p99": 1.1266972616311666,
+     "off_ratio_p50": 0.3154565113385499,
+     "ratio_change_on_minus_off": 0.3912059227179472
+    }
+   ]
   }
  },
  "exp/out/tab2_main.json": {
