@@ -1,3 +1,24 @@
+## v1.0-pvldb20-r54 - 2026-12-28 (round-24 rewrite: readability, constant-cutoff transfer, durability wording; abstract frozen)
+
+* Readability rewrite (§6.4–6.6, §1.3, Related Work headings): claim-first
+  paragraphs, fewer inline numbers (ratios and p99 in Table 10 caption,
+  trace totals in exp/out/closed_loop.json), compressed fragments replaced
+  by full sentences. Table 2 caption defines PF/VF and the archived selector.
+* §6.6 second programme: constant selectivity cutoff k/n<0.25 matches the
+  criterion's accuracy class on the (n,k) grid but puts all three DME
+  scopes below 0.25 (0.084, 0.033, 0.098), predicts the band, and is wrong
+  3/3 while (9) predicts scope with margins 210/59/98.
+* Durability scope stated wherever engines are compared: "whole obligation
+  with durability off" in §1.3, §6.2, §6.6, Table 10 caption and Conclusion;
+  Table 10 caption adds B/R ranges and p99 reps per engine (SQLite 90, PG 30).
+* §6.1 flip attribution fixed to 42,116 archived / 42,111 deterministic
+  rerun; held-out misroute cost labelled 4.20% of summed recompute (3.31%).
+* Artifact README: kappa bullet corrected (0.4414 recorded scan-first
+  sensitivity; 0.214 order-controlled normative). No data or script changed;
+  audit clean (86 scripts), reproduce --no-data all assertions hold.
+* Abstract unchanged (frozen in CMT); 13 pages, body and acknowledgments end
+  p12, p13 is REFERENCES alone.
+
 ## v1.0-pvldb20-r53 - 2026-12-28 (round-23 review fixes; PostgreSQL second engine; notation; abstract frozen)
 
 * Abstract frozen (CMT upload unchanged). Sect. 1.2 and Conclusion limit

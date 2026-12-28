@@ -218,10 +218,11 @@ narrower interval and why it was rejected.
 **Which kappa is which.** The archive carries three slopes and none of them is a
 typo:
 
-* `0.4414` -- the paper's, the order-controlled tuple (`tab:tuples`, printed as
-  `0.441`): `kappa = c_R/c_B` fitted on the 997k-row cell with the arm order rotated. `0.214` is the recorded
-  protocol's fit for the same cell, quoted as a sensitivity, and `0.205` the
-  verification-only fit of Sect. 6.4.
+* `0.4414` -- the recorded scan-first protocol's fit (`tab:tuples`, printed as
+  `0.441`), a sensitivity: `kappa = c_R/c_B` fitted on the 997k-row cell with
+  the scan always first. `0.214` is the order-controlled 23-run tuple (the
+  paper's normative record), and `0.205` the verification-only fit of
+  Sect. 6.4.
 * `0.0696` -- `exp/cost_model.json` `derived.kappa`: an internal reduction over the
   generated replay, printed nowhere in the paper, retained because `exp/fit_*.py`
   consume it.
@@ -1271,6 +1272,29 @@ fixable-major, m1-m3 minor; no new experiment; text only).
   0.002-0.004"; Sect. 2.2 gives |D| from 2.9e5 (not 10^6) to 1.7e7; the
   abstract says median scope-recomputation latency.
 * 13 pages; body and acknowledgements end on p12, references alone on p13.
+
+### r54 - round-24 rewrite: readability, constant-cutoff transfer to DME, durability scope (2026-12-28)
+
+* **Abstract frozen** (CMT upload unchanged); the abstract-level 401-row
+  wording is unchanged by instruction.
+* **Readability.** §6.4–6.6 rewritten claim-first with numbers moved to
+  Table 10 caption and `exp/out/closed_loop.json`; short fragments replaced
+  by full sentences; Table 2 caption defines PF/VF and the archived
+  selector; §1.3 endings made plain.
+* **Constant cutoff on DME.** §6.6 notes k/n<0.25 matches (9) in accuracy
+  class on the (n,k) grid (88.0% vs 89.2%) yet puts all three DME scopes
+  below threshold (0.084, 0.033, 0.098), predicts the band, and is wrong
+  3/3 while (9) predicts scope with margins 210/59/98.
+* **Durability scope.** Engine comparisons now read "whole obligation with
+  durability off" in §1.3, §6.2, §6.6, Table 10 caption and Conclusion.
+* **Minor fixes.** 42,116 archived / 42,111 deterministic rerun; misroute
+  cost labelled 4.20% of summed recompute (3.31%); Table 10 caption gives
+  B/R ranges and p99 reps per engine (SQLite 90, PG 30); README kappa bullet
+  corrected (0.4414 recorded scan-first sensitivity; 0.214 order-controlled
+  normative).
+* **Artifact.** No data or script changed; audit clean (86 scripts),
+  `reproduce.py --no-data` all assertions hold. 13 pages; body and
+  acknowledgments end p12, p13 is REFERENCES alone.
 
 ### r53 - round-23 review: harness--engine reconciliation, second engine, notation and scope (2026-12-28)
 
