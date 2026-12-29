@@ -1,3 +1,34 @@
+## r78 (2026-12-29) - isolated cold-read r77 (81.0/100, Weak Accept, 0 fatal, 4 FM, 6 minor, R1-R10)
+
+* Full package (R1-R7, R9; R3 is the one enlargement). Abstract unchanged; body stays
+  12 pages with references starting on page 13 (Overfull 0); appendix grows to 9 pages.
+* R1/FM-1: Sect. 6.4 defines *net time* (probe charged only where the criterion routes
+  to the band: sum T_chosen - sum T_R over sum T_R = +1.1% calibration, +0.9% held-out,
+  +0.4% LOO) and reports the deployment totals over always-scope: veto-first +5.3%
+  (calibration) / +4.6% (held-out), probe-first +16.4% / +15.5% (`exp/out/heldout_cms.json`).
+  The reference arm against always-R is split into its own sentence (m6), and the
+  duplicated bucketed/margin sentence leaves the main text (it is already in Sect. A.16).
+* R2/FM-2: Sect. 1.1 finding 2 now opens with "On the primary replay host (T9), with the
+  index built, the band wins all six 412,875-row nonempty cases; a second host retimes
+  the three dense cells at 1.05-1.20x (Table 9)" - the abstract (frozen) is unchanged and
+  the cover letter repeats the host qualifier.
+* R3/FM-3: new script `exp/table480_cutoff.py` -> `exp/out/grid480.json` (the 480-cell
+  grid of F: 8 n-levels x 10 k-levels x 6 bare layouts; band won 374; s = 0.25 is the
+  smallest observed ratio attaining the maximum fit accuracy 91.25% = 438/480 with the
+  tied ratio on the band side; strict k/n < 0.25 gives 89.17% on the grid; 36 cells at
+  k/n = 0.25, 23 measured band). New Appendix Sect. A.17 and Table A16 per layout;
+  Sect. 6.4 cites them. README's "F own 480-cell fit grid" sentence now names the file.
+* R4/FM-4: Sect. 1.1 external-scope sentence adds the difference CI spanning zero, the
+  unambiguous-scope counts (each rule 18 of 20, both 17), and says the 12/12 fresh set
+  separates neither.
+* R5/m1: Table 4 caption says the bracket is not an interval around the printed point.
+* R6/m2: Table 7 caption names `exp/out/table7_ci.json` as the source of the counts;
+  README records the one-decision difference of the `p2_1_lopo_calibration.json` pass.
+* R7/m5: Table A15 caption marks Practitioner MUE as effective n = 3 (three codes);
+  Sect. 7 (Scope: calibration) says the certificate coverage rests on three codes.
+* R9/m3: Sect. 1.1 says "per-code scope sizes in the grid run from 197 to 412,875 rows".
+* R10: freeze after this round.
+
 ## r77 (2026-12-29) - isolated cold-read r76 (80.5/100, Weak Accept, 0 fatal, 4 FM, 9 minor); shrink only
 
 * Shrink-only pass: no new experiment, no new timing, abstract unchanged, body stays

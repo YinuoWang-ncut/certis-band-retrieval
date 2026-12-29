@@ -13,7 +13,7 @@
 \small
 \setlength{\tabcolsep}{3.5pt}
 \section*{Appendix A: per-cell evidence for the replay and calibration tables}
-The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix (three of the seven SDUD NDCs; Table~A11 is the per-NDC ledger for all seven); Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions. Section~A.16 collects two notes moved out of the main text for readability (bucketed net time and margin calibration; worked decisions).
+The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix (three of the seven SDUD NDCs; Table~A11 is the per-NDC ledger for all seven); Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions. Section~A.16 collects two notes moved out of the main text for readability (bucketed net time and margin calibration; worked decisions). Table~A16 (Section~A.17) materialises the 480-cell calibration grid on which the constant selectivity cutoff $s=0.25$ was fixed.
 
 \begin{longtable}{@{}llrrrrccr c@{}}
 \caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{e2e\_breakeven.json}, \texttt{second\_generator.json}, \texttt{sqlite\_obligation.json}.}\label{tab:A1}\\
@@ -461,7 +461,7 @@ $\ge$2{,}000      & 3{,}772 & 51.9 & $+0.23$\% [$-0.15$, 0.61] & $+18.5$\% & 33.
 \end{table}
 
 \begin{table}[h]
-\caption{(measured; derived) Empty-certificate rate on three ledgers of upward edits: edits that $S-B+1<l$ certifies empty from two published columns, next to undecided, inside, forced overtake and unobserved edits. Practitioner MUE (six releases, three codes, $98$ baseline-relative increases, $116$ moves), Practitioner PTP (seventeen releases) and DME Supplier (2024 Q1--2026 Q4); sources \texttt{exp/out/certificate\_coverage.json}, \texttt{exp/out/e2\_all\_mue\_filtered.json}, \texttt{exp/out/fm1\_dme\_programme.json}.}
+\caption{(measured; derived) Empty-certificate rate on three ledgers of upward edits: edits that $S-B+1<l$ certifies empty from two published columns, next to undecided, inside, forced overtake and unobserved edits. Practitioner MUE (six releases, three codes = effective $n=3$, $98$ baseline-relative increases, $116$ moves), Practitioner PTP (seventeen releases) and DME Supplier (2024 Q1--2026 Q4); sources \texttt{exp/out/certificate\_coverage.json}, \texttt{exp/out/e2\_all\_mue\_filtered.json}, \texttt{exp/out/fm1\_dme\_programme.json}.}
 \label{tab:A15}
 \centering
 \footnotesize
@@ -493,5 +493,43 @@ and the 950/960 trace. At $n=412{,}875$ on T9 the three sparse cells sit $71{,}0
 $\kappa n$ and measure $0.51$--$0.60\times$; the three dense sit $77{,}198$ above and are
 refused, the three false refusals ($^{\dagger}$ in the six-cell table). At $401$ rows dense
 $k=161$ routes scope, matching $1.12$--$1.19\times$.
+
+\section*{A.17 The 480-cell calibration grid behind the cutoff $s=0.25$}
+\label{sec:A17}
+The cutoff baseline in Table~8 is one number: band iff $k/n<s$. It is fixed before any
+held-out cell or external scope is scored, by sweeping $s$ over the cells of the fitted
+instance F alone (the instance that also supplies $\kappa$ and $\Delta p$). That grid is
+$8$ levels of $n$ $\times$ $10$ levels of $k$ $\times$ $6$ bare layouts $=480$ cells
+(\texttt{exp/out/grid480.json}, built by \texttt{exp/table480\_cutoff.py} from
+\texttt{exp/n0\_holdout/n0\_holdout.json}); the band measured faster on 374 of them.
+Sweeping the threshold upward over the observed ratios, counting the tied ratio on the
+band side, $s=0.25$ is the smallest ratio that attains the maximum fit accuracy,
+$91.25\%$ ($438/480$). The same cutoff scored strictly ($k/n<0.25$, the rule used on the
+held-out and external cells) gives $89.17\%$ on this grid; 36 cells sit exactly at
+$k/n=0.25$ and 23 of them measured band. Table~\ref{tab:A16} gives the fit per layout;
+the pooled held-out score of this cutoff is in Table~8.
+
+\begin{table}[h]
+\caption{(measured; derived) The 480-cell calibration grid on F, per bare layout: cells,
+cells the band won, accuracy of the frozen cutoff $s=0.25$ with ties on the band side,
+and the layout's own best ratio. Pooled: 480 cells, 374 band wins, $91.25\%$ at
+$s=0.25$, best ratio $0.25$; source \texttt{exp/out/grid480.json}.}
+\label{tab:A16}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+layout & cells & band wins & acc.\ at $s=0.25$ & best ratio (acc.) \\
+\midrule
+numpy    & 80 & 44 & 73.8\% & 0.031 (95.0\%) \\
+pyloop   & 80 & 68 & 96.2\% & 0.500 (97.5\%) \\
+sqlite   & 80 & 58 & 91.2\% & 0.125 (98.8\%) \\
+java c2  & 80 & 67 & 95.0\% & 0.500 (96.2\%) \\
+java c1  & 80 & 68 & 96.2\% & 0.500 (97.5\%) \\
+java int & 80 & 69 & 95.0\% & 0.500 (98.8\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

@@ -203,6 +203,14 @@ ROWS = [
      ["exp/out/masked_pipeline.json"],
      "schematic; the timings of the stages are in Table 4 and the masked_pipeline.json record",
      "Placed in Sect. 5 so the reader can see where the certificate is issued; it prints no number."),
+
+    ("Table A16 - the 480-cell calibration grid behind the cutoff s = 0.25 (Sect. 6.4, Appendix Sect. A.17)",
+     "derived from the stored fit instance F; no timing",
+     ["exp/n0_holdout/n0_holdout.json", "exp/table480_cutoff.py"],
+     ["python exp/table480_cutoff.py    # writes exp/out/grid480.json"],
+     ["exp/out/grid480.json"],
+     "assert: grid480.json n_cells 480, band_wins 374, accuracy_at_0p25 91.25, best_ratio 0.25",
+     "8 fit n-levels x 10 fit k-levels x 6 bare layouts; the tied ratio at k/n = 0.25 is counted on the band side (the sweep in exp/n0_holdout/analyze.py::selectivity); strict k/n < 0.25 scores 89.17% on the same grid."),
 ]
 
 

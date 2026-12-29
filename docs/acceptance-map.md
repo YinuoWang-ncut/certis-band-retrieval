@@ -474,6 +474,29 @@ Every cell is one ratio of the store-wide scan on the named host; the caption na
 
 Placed in Sect. 5 so the reader can see where the certificate is issued; it prints no number.
 
+## Table A16 - the 480-cell calibration grid behind the cutoff s = 0.25 (Sect. 6.4, Appendix Sect. A.17)
+
+**Grade.** derived from the stored fit instance F; no timing
+
+**Input**
+
+- `exp/n0_holdout/n0_holdout.json`  sha256 `1b2582edfb77c1cecc6b894b417aab360dc0b518ce0156ab6fe75f1e8395d0a1`  64,477 B
+- `exp/table480_cutoff.py`  sha256 `4f9c07887f47b59c6391189d52da59f9b78702a48fb26067288158d85bc84779`  5,847 B
+
+**Command**
+
+```
+python exp/table480_cutoff.py    # writes exp/out/grid480.json
+```
+
+**Output**
+
+- `exp/out/grid480.json`  sha256 `0b68a1f8984b4f710a8f63b8af26a1bc0b7eea91585b0ffc456a6ff0ef38c669`  50,065 B
+
+**Check.** assert: grid480.json n_cells 480, band_wins 374, accuracy_at_0p25 91.25, best_ratio 0.25
+
+8 fit n-levels x 10 fit k-levels x 6 bare layouts; the tied ratio at k/n = 0.25 is counted on the band side (the sweep in exp/n0_holdout/analyze.py::selectivity); strict k/n < 0.25 scores 89.17% on the same grid.
+
 ---
 
 Files named above and not present in this tree: 0.

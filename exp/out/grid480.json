@@ -1,0 +1,3445 @@
+{
+ "source": "exp/n0_holdout/n0_holdout.json, instance F fit (the fitted instance)",
+ "definition": "band iff k/n <= s on the fit grid; cells are 8 fit_ns x 10 fit_ks x 6 bare layouts",
+ "sweep": "smallest observed ratio attaining the maximum fit accuracy (analyze.py::selectivity)",
+ "n_levels": [
+  512,
+  1024,
+  2048,
+  4096,
+  8192,
+  16384,
+  32768,
+  65536
+ ],
+ "k_levels": [
+  8,
+  16,
+  32,
+  64,
+  128,
+  256,
+  512,
+  1024,
+  2048,
+  4096
+ ],
+ "n_cells": 480,
+ "band_wins": 374,
+ "accuracy_at_0p25": 91.25,
+ "accuracy_strict_at_0p25": 89.17,
+ "ties_at_0p25": 36,
+ "band_wins_among_ties": 23,
+ "best_ratio": 0.25,
+ "best_acc": 91.25,
+ "plateau_lo": 0.25,
+ "plateau_hi": 0.25,
+ "strict_sweep_best_ratio": 0.5,
+ "strict_sweep_best_acc": 91.25,
+ "per_layout": {
+  "numpy": {
+   "cells": 80,
+   "band_wins": 44,
+   "acc_at_0p25": 73.8,
+   "best_ratio": 0.0312,
+   "best_acc": 95.0
+  },
+  "pyloop": {
+   "cells": 80,
+   "band_wins": 68,
+   "acc_at_0p25": 96.2,
+   "best_ratio": 0.5,
+   "best_acc": 97.5
+  },
+  "sqlite": {
+   "cells": 80,
+   "band_wins": 58,
+   "acc_at_0p25": 91.2,
+   "best_ratio": 0.125,
+   "best_acc": 98.8
+  },
+  "java c2": {
+   "cells": 80,
+   "band_wins": 67,
+   "acc_at_0p25": 95.0,
+   "best_ratio": 0.5,
+   "best_acc": 96.2
+  },
+  "java c1": {
+   "cells": 80,
+   "band_wins": 68,
+   "acc_at_0p25": 96.2,
+   "best_ratio": 0.5,
+   "best_acc": 97.5
+  },
+  "java int": {
+   "cells": 80,
+   "band_wins": 69,
+   "acc_at_0p25": 95.0,
+   "best_ratio": 0.5,
+   "best_acc": 98.8
+  }
+ },
+ "cells": [
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 8,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 16,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 32,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 64,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 128,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 256,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 512,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 64,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 128,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 256,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 1024,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 256,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 512,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 2048,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 512,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 1024,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 4096,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 512,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 1024,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 2048,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 8192,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 1024,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 2048,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 16384,
+   "k": 4096,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 2048,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 32768,
+   "k": 4096,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "numpy",
+   "n": 65536,
+   "k": 4096,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 256,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 512,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 512,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 1024,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 1024,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 2048,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 4096,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 8192,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 16384,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 32768,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "pyloop",
+   "n": 65536,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 128,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 256,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 512,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 256,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 1024,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 512,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 2048,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 1024,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 4096,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 2048,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 8192,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 16384,
+   "k": 4096,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 32768,
+   "k": 4096,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "sqlite",
+   "n": 65536,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 128,
+   "win": false,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 256,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 512,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 512,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 1024,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 1024,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 2048,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 2048,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 4096,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 8192,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 16384,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 32768,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c2",
+   "n": 65536,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 256,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 512,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 512,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 1024,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 1024,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 2048,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 4096,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 8192,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 16384,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 32768,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java c1",
+   "n": 65536,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 256,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 512,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 512,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 512,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 1024,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 1024,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 1024,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 2048,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 2048,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 4096,
+   "k": 4096,
+   "win": false,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 8192,
+   "k": 4096,
+   "win": true,
+   "pred25": false
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 16384,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 32768,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 8,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 16,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 32,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 64,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 128,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 256,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 512,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 1024,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 2048,
+   "win": true,
+   "pred25": true
+  },
+  {
+   "layout": "java int",
+   "n": 65536,
+   "k": 4096,
+   "win": true,
+   "pred25": true
+  }
+ ]
+}
