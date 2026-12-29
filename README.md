@@ -17,8 +17,13 @@ The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
 (`exp/out/engine_refit.json`), and the seven-layout fitting table.
 
-Table numbers. Everything below is referenced to the submitted PDF (r71):
-Table 10 is the six-cell replay table at n = 412,875, and the 12-cell
+Table numbers. Everything below is referenced to the submitted PDF (r72):
+Table 8 is the criterion net time by scope size (tail buckets, 13,800
+leave-one-process-out decisions; `exp/out/p2_r6_tail.json`), Table 9 the
+three baselines per calibration set, Table 10 the 25 external scopes
+(`exp/out/m6_scopes.json`), and Table 11 the six-cell replay table at
+n = 412,875 (the cross-layout matrix that was Table 9 in r71 is now two
+numbers in the §6.4 text). The 12-cell
 whole-obligation tables, the calibration grid, the fittings and the Medicaid
 timing live in Appendix Tables A1–A6 of `docs/appendix-A.pdf` (A1 controlled
 replay and whole-obligation cells, A2 the 24-cell grid, A3 both engines'
