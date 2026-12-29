@@ -1,3 +1,16 @@
+## r80 (2026-12-29) - B1: all 12 SQLite durability-on cells surfaced
+
+* B1 closed with the existing full counterfactual `exp/sqlite_durability.py` ->
+  `exp/out/sqlite_durability.json` (3 processes x 30 paired reps per cell, random arm
+  order, state restored outside the clock, checks passed in all 12).
+* Sect. 6.6 now reports all 12 cells: band ahead at p50 in every cell, B/R 0.72-0.97 on
+  against 0.20-0.80 off; 401-row cells 0.96-0.97. The two formerly printed cells agree
+  (401/mixed 0.51 -> 0.96; 412,875/masked 0.32 -> 0.72).
+* Appendix Table A17 lists off/on p50 ratios and the on paired median with 95% interval
+  for all 12 cells; source paths are in the caption. Artifact statement now says
+  Appendix A (Tables A1-A17). Abstract unchanged; body 13 pages, refs p.13, Overfull 0;
+  appendix 9 pages, Overfull 0.
+
 ## r79 (2026-12-29) - isolated cold-read r78 (80.6/100, Borderline -> Weak Accept, 0 fatal, 6 FM, 13 minor)
 
 * Full A-class package applied; abstract byte-identical, body ends page 12, references

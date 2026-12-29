@@ -13,7 +13,7 @@
 \small
 \setlength{\tabcolsep}{3.5pt}
 \section*{Appendix A: per-cell evidence for the replay and calibration tables}
-The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix (three of the seven SDUD NDCs; Table~A11 is the per-NDC ledger for all seven); Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions. Section~A.16 collects two notes moved out of the main text for readability (bucketed net time and margin calibration; worked decisions). Table~A16 (Section~A.17) materialises the 480-cell calibration grid on which the constant selectivity cutoff $s=0.25$ was fixed.
+The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix (three of the seven SDUD NDCs; Table~A11 is the per-NDC ledger for all seven); Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions. Section~A.16 collects two notes moved out of the main text for readability (bucketed net time and margin calibration; worked decisions). Table~A16 (Section~A.17) materialises the 480-cell calibration grid on which the constant selectivity cutoff $s=0.25$ was fixed; Table~A17 records the full 12-cell SQLite durability-on counterfactual.
 
 \begin{longtable}{@{}llrrrrccr c@{}}
 \caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{exp/out/e2e\_breakeven.json}, \texttt{exp/out/second\_generator.json}, \texttt{exp/out/sqlite\_obligation.json}.}\label{tab:A1}\\
@@ -537,5 +537,31 @@ Fixing the candidate population $A_r$ and its mean $\bar v$ gives a linear progr
 
 \subsection*{Batch means and half-widths behind Table 4}
 The main-text Table 4 prints p50 / p99 and ratio rows; the bracketed timing cells it omits are the mean of the 60 per-batch means with its 95\% relative half-width (\%). Scan (path R): $22.7\pm6.0$ on $2.9\cdot10^{5}$ rows, $28.6\pm5.6$ on $10^{6}$, $43.7\pm5.3$ on $2.8\cdot10^{6}$. Band (path B): $25.9\pm4.0$, $36.8\pm7.6$, $49.1\pm5.7$. Archived selector: $25.5\pm4.1$, $34.3\pm5.4$, $49.4\pm5.6$. Ratio rows, p50 ratio [ratio of means $\pm$ rh]: $+14.1\%$ [$+12.2\pm7.0\%$], $+14.4\%$ [$+20.0\pm6.4\%$], $+12.5\%$ [$+13.0\pm4.7\%$]. Bootstrap: 20{,}000 resamples over the 60 batches.
+
+\begin{table}[h!]
+\centering
+\caption{All 12 SQLite whole-obligation cells with durability off (journal OFF, synchronous OFF; main Sect. 6.6) and durability on (journal DELETE, synchronous FULL; 3 processes $\times$ 30 paired repetitions per cell, random arm order, state restored outside the clock). Ratio is p50 $B/R$ unless marked; the last column is the durability-on paired median with its 95\% interval over the 90 paired observations. All 12 checks passed and the band is ahead in every cell on both settings. Sources: \texttt{exp/out/sqlite\_obligation.json}, \texttt{exp/out/sqlite\_durability.json}.}
+\label{tab:A17}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+cell & $n$ & off p50 & on p50 & on paired [95\% CI] \\
+\midrule
+s401/masked/sparse & 401 & 0.536 & 0.962 & 0.953 [0.943, 0.966] \\
+s401/flip/dense & 401 & 0.799 & 0.972 & 0.976 [0.951, 0.992] \\
+s401/mixed/sparse & 401 & 0.508 & 0.958 & 0.953 [0.936, 0.965] \\
+q1/masked/sparse & 6,969 & 0.211 & 0.737 & 0.730 [0.714, 0.759] \\
+q1/flip/dense & 6,969 & 0.711 & 0.961 & 0.957 [0.948, 0.981] \\
+q1/mixed/sparse & 6,969 & 0.202 & 0.772 & 0.758 [0.744, 0.771] \\
+med/masked/sparse & 44,606 & 0.242 & 0.724 & 0.730 [0.707, 0.745] \\
+med/flip/dense & 44,606 & 0.799 & 0.941 & 0.960 [0.943, 0.978] \\
+med/mixed/sparse & 44,606 & 0.249 & 0.739 & 0.729 [0.716, 0.737] \\
+q3/masked/sparse & 412,875 & 0.315 & 0.718 & 0.713 [0.705, 0.723] \\
+q3/flip/dense & 412,875 & 0.679 & 0.885 & 0.878 [0.868, 0.894] \\
+q3/mixed/sparse & 412,875 & 0.337 & 0.721 & 0.727 [0.718, 0.736] \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

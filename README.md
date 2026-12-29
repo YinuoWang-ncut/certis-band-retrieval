@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r79.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r79`; archive =
-`certis_v1.0-pvldb20-r79.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r80.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r80`; archive =
+`certis_v1.0-pvldb20-r80.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -29,7 +29,7 @@ Everything in the paper that is a number comes from a script here, and
 `reproduce.py` re-derives it. Nothing is typed in from a previous run.
 
 The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
-(source `docs/appendix-A.tex`, 9 pages, Tables A1–A16 plus Sects. A.16–A.17): Tables A1–A6 with the controlled-replay and
+(source `docs/appendix-A.tex`, 9 pages, Tables A1–A17 plus Sects. A.16–A.17): Tables A1–A6 with the controlled-replay and
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
 (`exp/out/engine_refit.json`), and the seven-layout fitting table; Tables A7-A11 add the dev/test grid-search refit, the leave-one-process-out margin bins, calibration and regret CDF, and the seven-NDC SDUD ledger (`exp/m6_ndc_ledger.py` -> `exp/out/m6_ndc_ledger.json`).
 
@@ -51,6 +51,15 @@ held-out quarter (`exp/out/heldout_cms.json`, median of runs, summed over
 processes). Table 7's leave-one-out counts are those of `exp/out/table7_ci.json`;
 the pass logged in `exp/out/p2_1_lopo_calibration.json` prints the criterion at
 82.333% (2,438 misroutes, one more than the printed 2,437) and is not the source.
+
+What r80 changed (B1). The full 12-cell SQLite durability-on counterfactual (journal DELETE,
+synchronous FULL; 3 processes x 30 paired repetitions per cell, random arm order, checks
+passed in all 12) is now surfaced in Sect. 6.6 and as Appendix Table A17: the band remains
+ahead at p50 in all 12 cells, B/R 0.72-0.97 against 0.20-0.80 with durability off; the
+three 401-row cells move to 0.96-0.97. The underlying record was already shipped as
+exp/sqlite_durability.py -> exp/out/sqlite_durability.json; no number changed and no new
+experiment was run. Body remains 13 pages with references starting on page 13, Overfull 0;
+appendix remains 9 pages, Overfull 0.
 
 What r79 changed. All r78 cold-read items are applied without new measurements: the
 non-Medicare form of the task and two recent PVLDB citations (18(4) 2024; 19(11) 2026)
@@ -750,14 +759,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20-r79` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r80` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20-r79 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r80 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact
