@@ -110,6 +110,7 @@ unchanged and are what the check reads.
 | VI-F, Eq. (9) second generator | fit on a verification-only sweep (kappa 0.031, dp 251, c_R 0.000392 us/row, c_B 0.01247 us/cand; R2 0.999): 328/340 held-out (n,k) cells right (96.5%), against 265/340 (77.9%) for cutoff k/n < 0.25; b=63, c=0; criterion regret 0.71% vs 30.75% | `exp/second_generator_criterion.py` | `exp/out/second_generator_criterion.json` | stored run (counts asserted) |
 
 | VI-F, App. Tab. A3 (durability on) | SQLite durability on (journal_mode=DELETE, synchronous=FULL) on all 12 Table 10 cells, same 3,253,957-row store and 3 x 30 protocol: 12/12 band wins at p50, full B/R 0.72-0.97 (401/mixed 0.51 -> 0.96; 412,875/masked 0.32 -> 0.72); durability off moves B/R by up to 0.57 points in favor of the band; p99 reverses in two 401-row cells (1.09x); checks pass | `exp/sqlite_durability.py` | `exp/out/sqlite_durability.json` | stored run (record; structure asserted) |
+| VI, Tab. 7 brackets | 95% process bootstrap over the 23 leave-one-process-out processes (2,000 resamples, seed 20261229): always-R acc 85.8 [84.0, 87.6], reg 5.15 [4.15, 6.13]; always-B 14.2 [12.4, 16.1], 29.31 [28.24, 30.41]; cutoff 0.25 52.8 [52.1, 53.6], 11.38 [10.80, 11.96]; criterion 82.3 [81.0, 83.7], 5.57 [4.75, 6.39]; 2,940-cell paired difference criterion minus cutoff +1.22 points, cell bootstrap 95% CI [-0.34, +2.76], 18 clusters [-3.39, +6.09], exact McNemar p = 0.131 (286 vs 250 discordant) | `exp/table7_ci.py` | `exp/out/table7_ci.json` | recomputed from the stored logs |
 
 ## What the artifact does not contain
 

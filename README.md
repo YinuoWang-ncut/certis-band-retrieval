@@ -2,17 +2,18 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r76.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r76`; archive =
-`certis_v1.0-pvldb20-r76.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r77.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r77`; archive =
+`certis_v1.0-pvldb20-r77.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
 `docs/claim-to-code.md`; `python reproduce.py --no-data` re-derives the corpus-free ones.
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
-`v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74` and `v1.0-pvldb20-r75`. If
-`exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different inter val
+`v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75` and
+`v1.0-pvldb20-r76`. If
+`exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20/25, cutoff 21/25, each rule 18/20 scored and both
 17/20, 12/12 fresh,
 acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
@@ -38,11 +39,13 @@ timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
 `exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
 DME in-sample refit, the 12-scope fresh set, and the fit column of Table 8:
 `fit_sets` / `in_fit` per scope, `n_in_fit` = 15 in the summary). `python exp/p2_1_loo_refit.py`
-recomputes the leave-one-process-out column of Table 9 from the 23 replay logs;`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 10 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
+recomputes the leave-one-process-out column of Table 9 from the 23 replay logs; `python exp/table7_ci.py`
+rebuilds the 95% process-bootstrap brackets of Table 7 (2,000 resamples over the 23 processes) and
+the 2,940-cell paired difference interval of Sect. 6.4 (`exp/out/table7_ci.json`);`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 10 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
 One-key reconciliation of the scores (today's Tables 7-8): `python exp/reconcile_tables.py` re-runs `exp/p2_r6_tail.py`, `exp/m6_scopes.py` and `exp/m6_ndc_ledger.py`, recomputes the four size buckets, the four baselines on the three calibration sets (5,400 / 1,800 / 13,800, ties 1 / 3 / 4) and all 25 external scopes from the shipped replay logs, and compares every printed cell (n, k/n, B/R, 95% interval, check / cross / dagger symbols, the five dagger scopes, 20-21 of 25, 18 / 20 scored each and 17 / 20 both, mean excess 1.29% / 1.34%, 11 clusters, the 7-NDC ledger) with `exp/out/paper_tables.json`, the transcription of the submitted PDF. Any moved number is listed and the exit status is 1. It is also a step of `reproduce.py --no-data`.
 
 
-Table numbers (r76). The paper carries nine numbered tables: 1-2 the system
+Table numbers (r77). The paper carries nine numbered tables: 1-2 the system
 ledger, 3 notation, 4 end-to-end certification, 5 the matched IVM arms, 6 the two
 calibration records, 7 the three baselines per calibration set, 8 the 25 external
 scopes (`exp/out/m6_scopes.json`), 9 the six-cell replay table at n = 412,875.
@@ -56,7 +59,7 @@ whole-obligation tables, the calibration grid, the fittings and the Medicaid
 timing live in Appendix Tables A1–A6 of `docs/appendix-A.pdf` (A1 controlled
 replay and whole-obligation cells, A2 the 24-cell grid, A3 both engines'
 whole-obligation cells, A4 seven bare fittings, A5 Medicaid SDUD, A6 the 28
-cells under two accounting regimes; A7 the dev/test refit, A8-A10 the LOO margin bins, calibration and regret CDF, A11 the seven-NDC ledger behind the 25-scope table, A12 the stage split inside SQLite, A13-A14 the two summary tables moved out of the main text, A15 the empty-certificate rate on the three ledgers). Entries written before r70 keep the table
+cells under two accounting regimes; A7 the dev/test refit, A8-A10 the LOO margin bins, calibration and regret CDF, A11 the seven-NDC ledger behind the 25-scope table, A12 the stage split inside SQLite, A13-A14 the two summary tables moved out of the main text, A15 the empty-certificate rate on the three ledgers, and Sect. A.16 the two notes moved out of Sect. 6.4 for readability: bucketed net time with the margin calibration, and the worked decisions). Entries written before r70 keep the table
 numbers they were written with; read "Table 10" there as "Appendix Table A3"
 and "Tab. 9 / second programme" as "Appendix Table A1", and the r73-era
 "Table 8 / 9 / 10 / 11" as today's 7 / 8 / A14 / 9.
@@ -724,14 +727,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20-r76` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r77` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20-r76 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r77 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

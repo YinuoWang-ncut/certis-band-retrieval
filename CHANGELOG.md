@@ -1,3 +1,34 @@
+## r77 (2026-12-29) - isolated cold-read r76 (80.5/100, Weak Accept, 0 fatal, 4 FM, 9 minor); shrink only
+
+* Shrink-only pass: no new experiment, no new timing, abstract unchanged, body stays
+  12 pages with references starting on page 13.
+* FM-4: Table 7 adds 95% process-bootstrap brackets over the 23 processes (2,000
+  resamples, seed 20261229) to all four policies' leave-one-process-out accuracy and
+  regret: always-R 85.8 [84.0, 87.6], 5.15 [4.15, 6.13]; always-B 14.2 [12.4, 16.1],
+  29.31 [28.24, 30.41]; cutoff 0.25 52.8 [52.1, 53.6], 11.38 [10.80, 11.96]; criterion
+  82.3 [81.0, 83.7], 5.57 [4.75, 6.39]. New script `exp/table7_ci.py` ->
+  `exp/out/table7_ci.json`.
+* FM-3: the held-out comparison no longer says the criterion "matches" the constant
+  cutoff: 89.2% against 88.0% are not statistically distinguishable (paired difference
+  +1.2 points, 95% CI -0.3 to +2.8 over cells and -3.4 to +6.1 over 18 clusters,
+  exact McNemar p = 0.13).
+* FM-2 readability surgery: Sect. 6.4 opens with a "How to read Sect. 6" signpost and
+  plain-language definitions of the private labels; the section is split into
+  "Protocol check", "The tuple on a later quarter", "Held-out checks", "25 external
+  scopes", "What the criterion needs" and "Positioning"; the margin-binning/isotonic
+  details and the worked decisions move to artifact Appendix Sect. A.16.
+* Minors: m1 cross-reference fixed; m2 "94/600 band choices against 73-81 realised
+  wins" (was mislabelled as band wins); m3 Table 4 caption says the mean of the 60
+  per-batch means; m4 the 401-row sentence cites Tables 4 and 7; m5 the display
+  equation no longer breaks inside the negation; m6 says the 394-row and 1,005-row
+  floors are different row counts; m7 "scope rows, not store rows"; m8 README
+  "interval"; m9 Fig. 1 caption "bare-layout kernel cells, not end-to-end runs".
+* SD1: Sect. 1.2 "six bare implementations place kappa between 0.03 and 1.72";
+  Sect. 2 "a direct evaluator" replaces "naive evaluator".
+* Table 8 caption names the DME three-process range and the SDUD shape envelope
+  separately (column head now [int.], not [95% CI]); the Appendix section for the
+  moved notes is A.16 (Tables A8-A10 keep their numbers).
+
 ## r76 (2026-12-29) - isolated cold-read r75 (80.6/100, 0 fatal, FM-1..FM-6, m1-m6)
 
 * FM-1: the 25-scope paragraph now reads "each rule is right on 18 and both on 17"

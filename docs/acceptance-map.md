@@ -376,22 +376,25 @@ Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-
 
 - `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
 - `exp/out/heldout_cms.json`  sha256 `c6f8284d0a79b1eed5fbbddcf8fd1e36edaf8920a046a23b0a20cc3613f37044`  5,914 B
+- `exp/out/table7_ci.json`  sha256 `eab08aa7b9807e10ea267dd188391ce345094aaee5e5cc6acf9bf0da3c115ba7`  1,349 B
 
 **Command**
 
 ```
 python exp/reconcile_tables.py
 python exp/heldout_cms.py      # re-reduces the held-out quarter from the stored logs
+python exp/table7_ci.py        # 95% process bootstrap over the 23 LOO processes, 2,000 resamples
 ```
 
 **Output**
 
 - `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
 - `exp/out/heldout_cms.json`  sha256 `c6f8284d0a79b1eed5fbbddcf8fd1e36edaf8920a046a23b0a20cc3613f37044`  5,914 B
+- `exp/out/table7_ci.json`  sha256 `eab08aa7b9807e10ea267dd188391ce345094aaee5e5cc6acf9bf0da3c115ba7`  1,349 B
 
 **Check.** assert: reconcile_tables.py; the three baselines are fixed before the later quarter is read
 
-Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption.
+Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file).
 
 ## Table 8 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
 

@@ -166,12 +166,13 @@ ROWS = [
 
     ("Table 7 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)",
      "measured on the task, derived from the same 23 stored logs",
-     ["exp/out/paper_tables.json", "exp/out/heldout_cms.json"],
+     ["exp/out/paper_tables.json", "exp/out/heldout_cms.json", "exp/out/table7_ci.json"],
      ["python exp/reconcile_tables.py",
-      "python exp/heldout_cms.py      # re-reduces the held-out quarter from the stored logs"],
-     ["exp/out/paper_tables.json", "exp/out/heldout_cms.json"],
+      "python exp/heldout_cms.py      # re-reduces the held-out quarter from the stored logs",
+      "python exp/table7_ci.py        # 95% process bootstrap over the 23 LOO processes, 2,000 resamples"],
+     ["exp/out/paper_tables.json", "exp/out/heldout_cms.json", "exp/out/table7_ci.json"],
      "assert: reconcile_tables.py; the three baselines are fixed before the later quarter is read",
-     "Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption."),
+     "Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file)."),
 
     ("Table 8 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)",
      "corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json",
