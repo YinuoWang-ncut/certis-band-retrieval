@@ -1,18 +1,18 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r79.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r79
-commit       39456a559f8b6c5dd9bf9c9bc15a01a13b2d3fbe
-tree         4f04966f86c360f4bff449c1e767bf6da4d58ec5
-subject      r79: cold-read r78 fixes (gross flips, refit/frozen wording, Table 4 slimming, Appendix notes)
-archive      certis_v1.0-pvldb20-r79.zip
-archive bytes 4842032
-archive sha256 81ec69809616889ea0fe30cd714014bb635651463fb0a18a2798b425d64b2917
+paper        PVLDB20_EAB_BandRetrieval_r80.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r80
+commit       c5556680cb9ba82f45c325962b86886f0dcd307b
+tree         499339cc46e9b5e36429035119a6c1d43c3e71e7
+subject      r80: B1 full 12-cell SQLite durability-on counterfactual in Sect. 6.6 and Table A17
+archive      certis_v1.0-pvldb20-r80.zip
+archive bytes 4845487
+archive sha256 44249b32b2d840bacfd2f779407c02ea790dfa78850e79f9f7f5d1e6ebc561b0
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
   main.log: Overfull 0, 13 pages, references start p.13, abstract unchanged
-  pdflatex appendix-A.tex (twice) in docs/          (9 pages, Tables A1-A16 + Sects. A.16-A.17 notes)
+  pdflatex appendix-A.tex (twice) in docs/          (9 pages, Tables A1-A17 + Sects. A.16-A.17 notes)
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data
