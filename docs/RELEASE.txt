@@ -1,23 +1,23 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r77.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r77
-commit       39da948d124496d3db300f72ecc5ac7c3562f830
-tree         a97c2756dd1076f42e1c8f96b67a0185fb2fc13a
-subject      r77: cold-read r76 shrink-only pass (Table 7 bootstrap brackets, paired CI wording, Sect. 6.4 readability surgery, minors m1-m9, SD1)
-archive      certis_v1.0-pvldb20-r77.zip
-archive bytes 4811611
-archive sha256 116d23c9366632c6a5388fc460606c43725d385d1c85abacceff7de9904be1ee
+paper        PVLDB20_EAB_BandRetrieval_r78.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r78
+commit       66be691f9c0ee147e7d4476c56d4675e6283ff92
+tree         d98b4109ca7fbb2677748827a248b983d7e2d95c
+subject      r78: net-time definition and deployment totals, host qualifier, 480-cell grid artifact (Table A16), Table 7 single source, host/cutoff/coverage wording
+archive      certis_v1.0-pvldb20-r78.zip
+archive bytes 4829373
+archive sha256 d909d40c253384b010e249323476207262846ae64011b49a192c094dd1cdfeff
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
   main.log: Overfull 0, 13 pages, references start p.13, abstract unchanged
-  pdflatex appendix-A.tex (twice) in docs/          (8 pages, Tables A1-A15 + Sect. A.16 notes)
+  pdflatex appendix-A.tex (twice) in docs/          (9 pages, Tables A1-A16 + Sects. A.16-A.17 notes)
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data
   python exp/reconcile_tables.py
-  python tools/acceptance_map.py                    (17 items, 0 missing files)
+  python tools/acceptance_map.py                    (18 items, 0 missing files)
 
 The commit that carries this file is one commit after the tag; its only change is
 this file, so tag tree + docs/RELEASE.txt = the record commit's tree.
