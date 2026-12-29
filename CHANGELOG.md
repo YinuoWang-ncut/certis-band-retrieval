@@ -1,3 +1,22 @@
+## r72 (2026-12-29) — isolated cold-read R6–R10 (P2)
+
+* R6: `exp/p2_r6_tail.py` -> `exp/out/p2_r6_tail.json`, 13,800 leave-one-
+  process-out decisions in four scope-size buckets (2,000 process-cluster
+  bootstrap). New Table 8 and one §6.4 paragraph: the criterion is cheaper
+  than always-scope in the veto region only (n < 594, 43.1% of sum T_R, net
+  0.00%), costs +4.58% and +14.26% in the two middle buckets and +0.23%
+  (CI -0.15 to +0.61) at n >= 2,000; no bucket turns negative, so it is a
+  boundary and planning diagnostic, not a tail saver.
+* R7: Table 10 lists all 25 external scopes (4 DME, 21 SDUD) with n, k/n,
+  B/R, criterion and cutoff 0.25 verdicts; criterion 22/25, cutoff 21/25.
+* R8: the engine result (SQLite and PostgreSQL each take the band in all 12
+  cells on the whole obligation) is now stated in §1.2 and §9.
+* R9: the cross-layout 6x6 matrix table is removed (its diagonal/off-diagonal
+  numbers stay in the text); §5 and §6 prose shortened in step.
+* R10: the second-generator sentence is descriptive (b = 63, c = 0, regret
+  0.71% vs 30.8%; cells share fits and one generator).
+* Abstract unchanged. 13 pages, references on p13, no overfull box.
+
 ## r71 (2026-12-29) — isolated cold-read P0/P1
 
 * P0-R1: `docs/appendix-A.pdf` and `docs/appendix-A.tex` (Tables A1-A6) and
