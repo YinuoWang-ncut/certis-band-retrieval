@@ -1,18 +1,18 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r75.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r75
-commit       d3af1b35f479c1396a4ba18c4132160ecd2a983a
-tree         21f6f76403bfdf5d59b003bb9bd57427b1281148
-subject      r75: definition covers state, adjudication unit at line level, engine stage split
-archive      certis_v1.0-pvldb20-r75.zip
-archive bytes 4794031
-archive sha256 a5705ecdc556565b3921f30bd75794ee847b91e25635c422362e9dd51ea3d030
+paper        PVLDB20_EAB_BandRetrieval_r76.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r76
+commit       dbe66eb3868f44562ad14ac639890f1f87becd8a
+tree         3bededb4a489638c75acc2d1ec1ec7579ee56fdc
+subject      r76: cold-read r75 fixes (FM-1..FM-6, minor 1-6, Table 8 fit column, Table A15)
+archive      certis_v1.0-pvldb20-r76.zip
+archive bytes 4800766
+archive sha256 eaea0b326ebb40c3f06fb6d44be06217805fdc91d253dd71de6ac88dac3813b1
 
 Build the paper against this tree:
-  cd docs/.. ; python build.py                     (pdflatex x3 + metadata stamp)
-  python exp/_r73_check.py                          (Overfull 0, 13 pages, refs on p.13)
-  pdflatex appendix-A.tex (twice) in docs/          (7 pages, Tables A1-A14)
+  cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
+  main.log: Overfull 0, 13 pages, references start p.13, abstract unchanged
+  pdflatex appendix-A.tex (twice) in docs/          (8 pages, Tables A1-A15)
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data
