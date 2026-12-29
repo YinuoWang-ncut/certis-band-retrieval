@@ -15,14 +15,14 @@ Everything in the paper that is a number comes from a script here, and
 The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
 (source `docs/appendix-A.tex`): Tables A1–A6 with the controlled-replay and
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
-(`exp/out/engine_refit.json`), and the seven-layout fitting table.
+(`exp/out/engine_refit.json`), and the seven-layout fitting table; Tables A7-A11 add the dev/test grid-search refit, the leave-one-process-out margin bins, calibration and regret CDF, and the seven-NDC SDUD ledger (`exp/m6_ndc_ledger.py` -> `exp/out/m6_ndc_ledger.json`).
 
 Reproducing Table 10 (external scopes). `python exp/m6_scopes.py` reads the five
 timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
 `e1_sdud.json`, `e1_sdud_expanded.json`, `e1_sdud_fresh.json`) and writes
 `exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
 DME in-sample refit, and the 12-scope fresh set). `python exp/p2_1_loo_refit.py`
-recomputes the leave-one-process-out column of Table 9 from the 23 replay logs;`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator.
+recomputes the leave-one-process-out column of Table 9 from the 23 replay logs;`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 10 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
 
 Table numbers. Everything below is referenced to the submitted PDF (r73):
 Table 8 is the criterion net time by scope size (tail buckets, 13,800
@@ -35,7 +35,7 @@ whole-obligation tables, the calibration grid, the fittings and the Medicaid
 timing live in Appendix Tables A1–A6 of `docs/appendix-A.pdf` (A1 controlled
 replay and whole-obligation cells, A2 the 24-cell grid, A3 both engines'
 whole-obligation cells, A4 seven bare fittings, A5 Medicaid SDUD, A6 the 28
-cells under two accounting regimes). Entries written before r70 keep the table
+cells under two accounting regimes; A7 the dev/test refit, A8-A10 the LOO margin bins, calibration and regret CDF, A11 the seven-NDC ledger behind Table 10). Entries written before r70 keep the table
 numbers they were written with; read "Table 10" there as "Appendix Table A3"
 and "Tab. 9 / second programme" as "Appendix Table A1".
 

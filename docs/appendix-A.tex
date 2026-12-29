@@ -13,7 +13,7 @@
 \small
 \setlength{\tabcolsep}{3.5pt}
 \section*{Appendix A: per-cell evidence for the replay and calibration tables}
-The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix; Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions.
+The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix (three of the seven SDUD NDCs; Table~A11 is the per-NDC ledger for all seven); Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions.
 
 \begin{longtable}{@{}llrrrrccr c@{}}
 \caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{e2e\_breakeven.json}, \texttt{second\_generator.json}, \texttt{sqlite\_obligation.json}.}\label{tab:A1}\\
@@ -358,6 +358,31 @@ Oracle regret, $\mu$s & $0$ & $10$ & $20$ & $50$ & $100$ & $500$ & total \% of $
 \midrule
 criterion & 82.34 & 96.54 & 99.06 & 99.95 & 99.97 & 99.99 & 5.57 \\
 always-R & 85.79 & 95.78 & 99.02 & 99.95 & 99.97 & 99.99 & 5.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% ---- Table A11: seven SDUD NDCs per cell ----
+\paragraph{Seven NDCs of Table 10 and their cells.} Table~\ref{tab:A5} times the three-armed whole obligation (probe, verify, write-back) on the 427\,MB prefix, which covers three of the seven SDUD NDCs: 70010001101 (rows n1), 43547040650 (n2) and 00228306111 (n3); its empty / masked-sparse / masked-dense rows are the zero / sparse / dense regimes of Table~10. The other four NDCs (65862046890, 68180015801, 68382011605, 72603017101) come from a wider SDUD pull of 28 cells (4 NDCs $\times$ 7 shapes, \texttt{exp/out/e1\_sdud\_expanded.json}) and have no whole-obligation arm. Table~\ref{tab:A11} is the per-NDC ledger: $n$, $k$ and $k/n$ in each of the three regimes, the number of regimes on which the frozen tuple and cutoff 0.25 call the measured arm correctly, and the Table~\ref{tab:A5} row prefix.
+
+\begin{table}[h]
+\centering
+\caption{The seven Medicaid SDUD NDCs behind Table~10, per density regime (zero / sparse / dense). $k$: band rows; \emph{crit} / \emph{cut}: regimes out of three on which the frozen tuple / cutoff 0.25 names the arm that measures cheaper; A5: row prefix of the same file in Table~\ref{tab:A5} (---: not in A5, no whole-obligation arm). Totals over the 21 SDUD scopes: crit 18, cut 20 (with the 4 DME scopes, 20 and 21 of 25). Sources: \texttt{exp/m6\_ndc\_ledger.py} $\to$ \texttt{exp/out/m6\_ndc\_ledger.json}; \texttt{exp/out/m6\_scopes.json}; \texttt{exp/out/e1\_sdud.json} (first three NDCs, 21 cells); \texttt{exp/out/e1\_sdud\_expanded.json} (other four, 28 cells).}
+\label{tab:A11}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+NDC & $n$ & \multicolumn{3}{c}{$k$ (zero / sparse / dense)} & \multicolumn{3}{c}{$k/n$ (zero / sparse / dense)} & crit & cut & A5 \\
+\midrule
+00228306111 & 302{,}813 & 0 & 69{,}797 & 125{,}788 & 0.000 & 0.230 & 0.415 & 2 & 3 & n3 \\
+65862046890 & 298{,}889 & 0 & 24{,}821 & 31{,}768 & 0.000 & 0.083 & 0.106 & 3 & 3 & --- \\
+68382011605 & 159{,}976 & 0 & 4{,}053 & 34{,}046 & 0.000 & 0.025 & 0.213 & 3 & 3 & --- \\
+43547040650 & 156{,}579 & 0 & 7{,}369 & 40{,}253 & 0.000 & 0.047 & 0.257 & 2 & 2 & n2 \\
+72603017101 & 80{,}398 & 0 & 1{,}926 & 1{,}161 & 0.000 & 0.024 & 0.014 & 3 & 3 & --- \\
+70010001101 & 77{,}100 & 0 & 6{,}334 & 36{,}985 & 0.000 & 0.082 & 0.480 & 3 & 3 & n1 \\
+68180015801 & 35{,}970 & 0 & 805 & 8{,}377 & 0.000 & 0.022 & 0.233 & 2 & 3 & --- \\
+\midrule
+SDUD 21 scopes & & \multicolumn{3}{c}{} & \multicolumn{3}{c}{} & 18 & 20 & \\
 \bottomrule
 \end{tabular}
 \end{table}
