@@ -1,13 +1,13 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r78.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r78
-commit       66be691f9c0ee147e7d4476c56d4675e6283ff92
-tree         d98b4109ca7fbb2677748827a248b983d7e2d95c
-subject      r78: net-time definition and deployment totals, host qualifier, 480-cell grid artifact (Table A16), Table 7 single source, host/cutoff/coverage wording
-archive      certis_v1.0-pvldb20-r78.zip
-archive bytes 4829373
-archive sha256 d909d40c253384b010e249323476207262846ae64011b49a192c094dd1cdfeff
+paper        PVLDB20_EAB_BandRetrieval_r79.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r79
+commit       39456a559f8b6c5dd9bf9c9bc15a01a13b2d3fbe
+tree         4f04966f86c360f4bff449c1e767bf6da4d58ec5
+subject      r79: cold-read r78 fixes (gross flips, refit/frozen wording, Table 4 slimming, Appendix notes)
+archive      certis_v1.0-pvldb20-r79.zip
+archive bytes 4842032
+archive sha256 81ec69809616889ea0fe30cd714014bb635651463fb0a18a2798b425d64b2917
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
