@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r78.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r78`; archive =
-`certis_v1.0-pvldb20-r78.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r79.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r79`; archive =
+`certis_v1.0-pvldb20-r79.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -51,6 +51,19 @@ held-out quarter (`exp/out/heldout_cms.json`, median of runs, summed over
 processes). Table 7's leave-one-out counts are those of `exp/out/table7_ci.json`;
 the pass logged in `exp/out/p2_1_lopo_calibration.json` prints the criterion at
 82.333% (2,438 misroutes, one more than the printed 2,437) and is not the source.
+
+What r79 changed. All r78 cold-read items are applied without new measurements: the
+non-Medicare form of the task and two recent PVLDB citations (18(4) 2024; 19(11) 2026)
+enter Sect. 1; the recomputation-scope paragraph in Sect. 3 and the refit/frozen-tuple
+wording in Sect. 6.6 now state their subjects explicitly; Table A3 and Table A6 cap-
+tions separate the refit from the frozen tuple and the paired median from the ratio of
+medians; Table A1's source paths and Table A12's source are complete; the theorem's
+moment relaxation is compressed in the body with the extremal construction in Appen-
+dix A; Table 4's batch half-widths move to Appendix A; the two SHA-256 digests are
+printed in full in Sect. 6.1; Fig. 1 names instances H1-H3; the host labels of
+Table 9 and the 2.6 us probe are explicit; the second generator's five wins are all
+sparse; and the artifact statement names Appendix A. Abstract byte-identical; body
+ends on page 12, references start page 13, Overfull 0, appendix 9 pages.
 
 One-key reconciliation of the scores (today's Tables 7-8): `python exp/reconcile_tables.py` re-runs `exp/p2_r6_tail.py`, `exp/m6_scopes.py` and `exp/m6_ndc_ledger.py`, recomputes the four size buckets, the four baselines on the three calibration sets (5,400 / 1,800 / 13,800, ties 1 / 3 / 4) and all 25 external scopes from the shipped replay logs, and compares every printed cell (n, k/n, B/R, 95% interval, check / cross / dagger symbols, the five dagger scopes, 20-21 of 25, 18 / 20 scored each and 17 / 20 both, mean excess 1.29% / 1.34%, 11 clusters, the 7-NDC ledger) with `exp/out/paper_tables.json`, the transcription of the submitted PDF. Any moved number is listed and the exit status is 1. It is also a step of `reproduce.py --no-data`.
 
@@ -737,14 +750,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20-r78` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r79` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20-r78 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r79 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

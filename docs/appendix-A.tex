@@ -16,7 +16,7 @@
 The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix (three of the seven SDUD NDCs; Table~A11 is the per-NDC ledger for all seven); Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B). Tables~A8--A10 report the leave-one-process-out calibration of the margin (margin bins, isotonic and Platt fits) and the regret CDF against always-R on the 13,800 replay decisions. Section~A.16 collects two notes moved out of the main text for readability (bucketed net time and margin calibration; worked decisions). Table~A16 (Section~A.17) materialises the 480-cell calibration grid on which the constant selectivity cutoff $s=0.25$ was fixed.
 
 \begin{longtable}{@{}llrrrrccr c@{}}
-\caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{e2e\_breakeven.json}, \texttt{second\_generator.json}, \texttt{sqlite\_obligation.json}.}\label{tab:A1}\\
+\caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{exp/out/e2e\_breakeven.json}, \texttt{exp/out/second\_generator.json}, \texttt{exp/out/sqlite\_obligation.json}.}\label{tab:A1}\\
 \toprule
 source & cell & $n$ & $k$ & $\kappa n$ & $k+\Delta p$ & pred & crit & $T_B/T_R$ [95\% CI] & agree \\
 \midrule
@@ -128,7 +128,7 @@ $n$ & $k$ & $k/n$ & $t_R$ & $t_B$ & $T_B/T_R$ & pred & meas & agree \\
 \end{longtable}
 
 \begin{longtable}{@{}llrrrrrrcc@{}}
-\caption{ whole-obligation cells for both engines with absolute p50 times ($\mu$s), p50 ratio $T_B/T_R$, paired median $T_B/T_R$ with 95\% CI, frozen-tuple prediction/agreement, and least-squares refit. Refit $T_R=F_R+c_R n$, $T_B=F_B+c_B k$: SQLite $\kappa'=0.409$, $\Delta p'=4{,}554$, agreement 5/12; PostgreSQL $\kappa'=0.150$, $\Delta p'=266$, agreement 6/12. The frozen tuple predicts 6/12 for each engine (all misses S-predicted, band-measured). Sources: \texttt{sqlite\_obligation.json}, \texttt{pg\_obligation.json}; fit in \texttt{engine\_refit.json}.}\label{tab:A3}\\
+\caption{ whole-obligation cells for both engines with absolute p50 times ($\mu$s), p50 ratio $T_B/T_R$, paired median $T_B/T_R$ with 95\% CI, frozen-tuple prediction/agreement, and least-squares refit. Refit $T_R=F_R+c_R n$, $T_B=F_B+c_B k$: SQLite $\kappa'=0.409$, $\Delta p'=4{,}554$, refit agreement 5/12; PostgreSQL $\kappa'=0.150$, $\Delta p'=266$, refit agreement 6/12. The \emph{agree} column is the frozen tuple's agreement, 6/12 for each engine (all misses S-predicted, band-measured). Sources: \texttt{exp/out/sqlite\_obligation.json}, \texttt{exp/out/pg\_obligation.json}; fit in \texttt{exp/out/engine\_refit.json}.}\label{tab:A3}\\
 \toprule
 engine & cell & $n$ & $k$ & $t_R$ & $t_B$ & $T_B/T_R$ & paired [95\% CI] & pred & agree \\
 \midrule
@@ -224,7 +224,7 @@ n3/mixed/dense & 302813 & 125788 & 0.415 & 0.86 [0.69, 1.10] & 0.71 [0.71, 0.95]
 \end{longtable}
 % E1_SDUD_A5_END
 \begin{longtable}{@{}lrrrrccr@{}}
-\caption{ the 28 controlled-replay cells under two accounting regimes: whole obligation ($T_B/T_R$: probe, verification, mask, emit, write-back) and verification alone ($B_{ve}/R_{ve}$: mask only). W/V give the measured cheaper arm; the last column marks the seven cells whose winner flips when the two extra obligations are removed. Source: \texttt{exp/out/e2e\_breakeven.json}; 16 whole-obligation wins, 23 verification-only wins.}\label{tab:A6}\\
+\caption{ the 28 controlled-replay cells under two accounting regimes: whole obligation ($T_B/T_R$: probe, verification, mask, emit, write-back) and verification alone ($B_{ve}/R_{ve}$: mask only). whole $T_B/T_R$ divides the two arms' p50 medians (ratio of medians); Table~A1 reports the paired median ratio, the figure used in the text, so a cell can differ at the third decimal without changing sign. W/V give the measured cheaper arm; the last column marks the seven cells whose winner flips when the two extra obligations are removed. Source: \texttt{exp/out/e2e\_breakeven.json}; 16 whole-obligation wins, 23 verification-only wins.}\label{tab:A6}\\
 \toprule
 cell & $n$ & $k$ & whole $T_B/T_R$ & verif.\ $B_{ve}/R_{ve}$ & W & V & flip \\
 \midrule
@@ -393,7 +393,7 @@ SDUD 21 scopes & & \multicolumn{3}{c}{} & \multicolumn{3}{c}{} & 18 & 20 & \\
 \begin{table}[h]
 \centering
 \small
-\caption{Stage split of the whole obligation in SQLite on the 3{,}253{,}957-row store, 20 repetitions per cell, p50 in $\mu$s. Probe: the SELECT that returns candidate rows, mask evaluated by the engine; write-back: audit INSERT plus set-based UPDATE, the same statements for both arms; commit: COMMIT. Ratio: total $B$ over total $R$; below 1 the band is cheaper. Plans: R: SEARCH r\_claims USING INDEX idx\_r\_code (code=?); B: SEARCH b\_claims USING INDEX idx\_b\_band (code=? AND unit>? AND unit<?).}
+\caption{Stage split of the whole obligation in SQLite on the 3{,}253{,}957-row store, 20 repetitions per cell, p50 in $\mu$s. Probe: the SELECT that returns candidate rows, mask evaluated by the engine; write-back: audit INSERT plus set-based UPDATE, the same statements for both arms; commit: COMMIT. Ratio: total $B$ over total $R$; below 1 the band is cheaper. Plans: R: SEARCH r\_claims USING INDEX idx\_r\_code (code=?); B: SEARCH b\_claims USING INDEX idx\_b\_band (code=? AND unit>? AND unit<?). Source: \texttt{exp/out/stage\_split.json}.}
 \label{tab:A12}
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
 \toprule
@@ -531,5 +531,11 @@ java int & 80 & 69 & 95.0\% & 0.500 (98.8\%) \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection*{Moment relaxation behind Theorem 4.4(c)}
+Fixing the candidate population $A_r$ and its mean $\bar v$ gives a linear program with two moment constraints, so an optimum is an extreme point: three atoms would admit a mass shift preserving both. With $a$ in the band and $b$ outside, $\bar v=pa+(1-p)b$ for $pM$ rows on $a$, so $p=(b-\bar v)/(b-a)$ is maximal when $a$ is the band edge nearest $\bar v$ and $b$ the support end beyond it; for $\bar v$ in the band the degenerate atom gives $k=M$. The half-open convention costs one atom on the upper side: a supremum, not a maximum. The largest candidate count of a fixed finite instance and this moment relaxation are different problems, and only the second is solved in the main text.
+
+\subsection*{Batch means and half-widths behind Table 4}
+The main-text Table 4 prints p50 / p99 and ratio rows; the bracketed timing cells it omits are the mean of the 60 per-batch means with its 95\% relative half-width (\%). Scan (path R): $22.7\pm6.0$ on $2.9\cdot10^{5}$ rows, $28.6\pm5.6$ on $10^{6}$, $43.7\pm5.3$ on $2.8\cdot10^{6}$. Band (path B): $25.9\pm4.0$, $36.8\pm7.6$, $49.1\pm5.7$. Archived selector: $25.5\pm4.1$, $34.3\pm5.4$, $49.4\pm5.6$. Ratio rows, p50 ratio [ratio of means $\pm$ rh]: $+14.1\%$ [$+12.2\pm7.0\%$], $+14.4\%$ [$+20.0\pm6.4\%$], $+12.5\%$ [$+13.0\pm4.7\%$]. Bootstrap: 20{,}000 resamples over the 60 batches.
 
 \end{document}

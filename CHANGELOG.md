@@ -1,3 +1,27 @@
+## r79 (2026-12-29) - isolated cold-read r78 (80.6/100, Borderline -> Weak Accept, 0 fatal, 6 FM, 13 minor)
+
+* Full A-class package applied; abstract byte-identical, body ends page 12, references
+  start page 13, Overfull 0, appendix 9 pages (0 overfull), tags release v1.0-pvldb20-r79.
+* D1/A3: Sect. 1 opens with the general form (stored verdicts x threshold-rule table x
+  retroactive edits), names Medicare as one published instantiation; two recent PVLDB
+  references added (Kaminsky et al. 2024, 18(4); Hu and Miao 2026, 19(11)).
+* D2: Table 8 caption tag r77 -> r78; artifact statement adds Appendix A (A1-A16).
+* FM-01: Sect. 6.6 and Table A3 caption distinguish the refit's own agreement (5/12
+  SQLite, 6/12 PostgreSQL) from the frozen tuple's agree column (6/12 each).
+* FM-02/FM-03: Table A6 caption states the ratio-of-medians vs paired-median estimator
+  difference and points to A1; Table 7 caption adds held-out ties 3/1,800; Table A6 and
+  A1 source paths are explicit, A12 gets its stage_split.json source.
+* FM-04/FM-05/FM-06: regret citation now Table 7 with costs in Table 4; Sect. 5 and 6.1
+  define 42,116 as gross sum |Delta_c| with the batch-end assertion; both SHA-256 digests
+  printed in full; Sect. 4.4 moment relaxation compressed with the extremal LP argument
+  in Appendix A; Table 4 keeps p50 / p99 and ratios, batch half-widths moved to
+  Appendix A; Sect. 1, 4, 6 open with takeaways.
+* Minors: Eq. (2) written min <= v_r(t) < max; 11.3 ns in Sect. 2.4 marked a memory-
+  latency figure unrelated to c_R; the 2.6 us probe marked T9 host; Q/c_R rows (266,
+  411) and c_B values added to Table 6 caption; Sect. 6.2 archived label; per-claim vs
+  per-row normalisation; A12 p50 and A3 paired labels; Table 9 caption host sentence;
+  second-generator wins corrected to sparse only; Fig. 1 names instances H1-H3.
+
 ## r78 (2026-12-29) - isolated cold-read r77 (81.0/100, Weak Accept, 0 fatal, 4 FM, 6 minor, R1-R10)
 
 * Full package (R1-R7, R9; R3 is the one enlargement). Abstract unchanged; body stays
