@@ -21,6 +21,13 @@
   scripts removed from the tree; all inputs committed.
 * Ties: exact ties (t_B=t_R, both correct) 1/5,400 and 4/13,800, replacing
   the earlier 7/15,600.
+* P1-1 path B: exp/p1_1_path_b.py fits (kappa, delta_p) by grid search on a
+  dev split of the 25 external scopes (dev: four SDUD NDCs and A6534;
+  test: the other three NDCs and A6533, A6530, A4238). Zero dev misses on
+  kappa in [0.235, 0.699], delta_p in [67, 799]; the centre (0.454, 481) is
+  right on 9/10 decisive test scopes, as are the frozen tuple and cutoff
+  0.25; leave-one-cluster-out gives 18/20 for both. §6.4 one sentence,
+  artifact Table A7 (Appendix A, with fit/certification labels).
 * §1.2, §6.4, §6.5, §7 and Conclusion aligned to 25/20/21 and to the fresh
   12/12; prose compressed in eleven passes to keep 13 pages.
 * Abstract unchanged. 13 pages, references on p13, no overfull box.

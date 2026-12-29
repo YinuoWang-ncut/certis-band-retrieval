@@ -1,0 +1,248 @@
+{
+ "split": {
+  "dev_clusters": [
+   "00228306111",
+   "43547040650",
+   "65862046890",
+   "68180015801",
+   "A6534"
+  ],
+  "test_clusters": [
+   "68382011605",
+   "70010001101",
+   "72603017101",
+   "A4238",
+   "A6530",
+   "A6533"
+  ],
+  "dev_scopes": [
+   "A6534",
+   "00228306111/zero",
+   "00228306111/sparse",
+   "00228306111/dense",
+   "43547040650/zero",
+   "43547040650/sparse",
+   "43547040650/dense",
+   "65862046890/zero",
+   "65862046890/sparse",
+   "65862046890/dense",
+   "68180015801/zero",
+   "68180015801/sparse",
+   "68180015801/dense"
+  ],
+  "test_scopes": [
+   "A6533",
+   "A6530",
+   "A4238",
+   "70010001101/zero",
+   "70010001101/sparse",
+   "70010001101/dense",
+   "68382011605/zero",
+   "68382011605/sparse",
+   "68382011605/dense",
+   "72603017101/zero",
+   "72603017101/sparse",
+   "72603017101/dense"
+  ]
+ },
+ "grid": {
+  "kappa": [
+   0.02,
+   0.699,
+   0.001
+  ],
+  "delta_p": [
+   0.0,
+   800.0,
+   1.0
+  ]
+ },
+ "region": {
+  "kappa": [
+   0.235,
+   0.699
+  ],
+  "delta_p": [
+   67.0,
+   799.0
+  ],
+  "n_points": 285563
+ },
+ "centre": {
+  "kappa": 0.454,
+  "delta_p": 481.0,
+  "test_right": 9,
+  "test_n": 10
+ },
+ "frozen": {
+  "test_right": 9
+ },
+ "cutoff": {
+  "test_right": 9
+ },
+ "region_test_right": [
+  8,
+  10
+ ],
+ "test_acc_diff_ci": [
+  0.0,
+  0.0
+ ],
+ "mean_excess": {
+  "centre": 0.010894309099390976,
+  "cutoff": 0.010894309099390976,
+  "frozen": 0.010894309099390976
+ },
+ "loco": [
+  {
+   "cluster": "00228306111",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 19,
+   "n_cand": 28167,
+   "test_right": 1,
+   "test_n": 1,
+   "cutoff_right": 1,
+   "region_min": 1,
+   "region_max": 1
+  },
+  {
+   "cluster": "43547040650",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 18,
+   "n_cand": 28167,
+   "test_right": 2,
+   "test_n": 2,
+   "cutoff_right": 2,
+   "region_min": 2,
+   "region_max": 2
+  },
+  {
+   "cluster": "65862046890",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 17,
+   "n_cand": 28167,
+   "test_right": 3,
+   "test_n": 3,
+   "cutoff_right": 3,
+   "region_min": 3,
+   "region_max": 3
+  },
+  {
+   "cluster": "68180015801",
+   "kappa": 0.198,
+   "delta_p": 611.0,
+   "dev_misses": 0,
+   "n_train": 17,
+   "n_cand": 98375,
+   "test_right": 2,
+   "test_n": 3,
+   "cutoff_right": 3,
+   "region_min": 2,
+   "region_max": 3
+  },
+  {
+   "cluster": "68382011605",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 18,
+   "n_cand": 28167,
+   "test_right": 2,
+   "test_n": 2,
+   "cutoff_right": 2,
+   "region_min": 2,
+   "region_max": 2
+  },
+  {
+   "cluster": "70010001101",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 17,
+   "n_cand": 28167,
+   "test_right": 3,
+   "test_n": 3,
+   "cutoff_right": 3,
+   "region_min": 3,
+   "region_max": 3
+  },
+  {
+   "cluster": "72603017101",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 17,
+   "n_cand": 28167,
+   "test_right": 3,
+   "test_n": 3,
+   "cutoff_right": 3,
+   "region_min": 3,
+   "region_max": 3
+  },
+  {
+   "cluster": "A4238",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 19,
+   "n_cand": 28167,
+   "test_right": 1,
+   "test_n": 1,
+   "cutoff_right": 1,
+   "region_min": 1,
+   "region_max": 1
+  },
+  {
+   "cluster": "A6530",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 20,
+   "n_cand": 28167,
+   "test_right": 0,
+   "test_n": 0,
+   "cutoff_right": 0,
+   "region_min": 0,
+   "region_max": 0
+  },
+  {
+   "cluster": "A6533",
+   "kappa": 0.361,
+   "delta_p": 457.0,
+   "dev_misses": 0,
+   "n_train": 19,
+   "n_cand": 162801,
+   "test_right": 0,
+   "test_n": 1,
+   "cutoff_right": 0,
+   "region_min": 0,
+   "region_max": 1
+  },
+  {
+   "cluster": "A6534",
+   "kappa": 0.298,
+   "delta_p": 696.0,
+   "dev_misses": 0,
+   "n_train": 19,
+   "n_cand": 28167,
+   "test_right": 1,
+   "test_n": 1,
+   "cutoff_right": 0,
+   "region_min": 1,
+   "region_max": 1
+  }
+ ],
+ "loco_total": {
+  "right": 18,
+  "n": 20,
+  "cutoff": 18,
+  "region_min": 18,
+  "region_max": 20
+ }
+}

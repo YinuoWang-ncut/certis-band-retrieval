@@ -13,7 +13,7 @@
 \small
 \setlength{\tabcolsep}{3.5pt}
 \section*{Appendix A: per-cell evidence for the replay and calibration tables}
-The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix; Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips.
+The paper's main text reports summaries; this standalone artifact appendix exposes the cell-level record. Table~A1 lists all 24 non-empty cells of the controlled replay top block (second host: 2 vCPU EPYC 9Y24, 4\,GB), all 24 non-empty cells of the second generator (same second host), and the 12 SQLite whole-obligation cells (third host: Ryzen 5 5600G). Columns: source/cell, $n$, $k$, $\kappa n$, $k+\Delta p$ under the frozen tuple ($\kappa=0.21433$, $\Delta p=127.40$), predicted arm (B if $k+\Delta p<\kappa n$, else S), \texttt{crit\_band}, measured $T_B/T_R$ (paired median for T9, p50 $B/R$ for T10), and agreement. Table~A2 lists the 24-cell calibration grid from \texttt{exp/out/grid\_regret.json} (\texttt{grid24\_rows}). Table~A3 lists both engines' 24 whole-obligation cells with absolute p50 times and the least-squares engine refit. Table~A4 is the seven-fitting table moved out of the main text; Table~A5 reports the three-arm whole-obligation timing on the archived Medicaid prefix; Table~A6 lists the 28 controlled-replay cells under whole obligation vs verification alone and marks the seven flips. Table~A7 reports the grid-search refit of the two constants on a dev/test split of the 25 external scopes (P1-1, path B).
 
 \begin{longtable}{@{}llrrrrccr c@{}}
 \caption{ controlled replay and whole-obligation cells. T9-top/T9-bot: second host; T10: third host. Ratio is the paired median $T_B/T_R$ with 95\% paired-bootstrap interval; T10 uses the same paired statistic as A3. Sources: \texttt{e2e\_breakeven.json}, \texttt{second\_generator.json}, \texttt{sqlite\_obligation.json}.}\label{tab:A1}\\
@@ -264,4 +264,28 @@ cell & $n$ & $k$ & whole $T_B/T_R$ & verif.\ $B_{ve}/R_{ve}$ & W & V & flip \\
 412{,}875/mixed/sparse & 412{,}875 & 17{,}341 & 0.526 & 0.434 & B & B &  \\
 412{,}875/mixed/dense & 412{,}875 & 165{,}563 & 0.923 & 0.741 & B & B &  \\
 \end{longtable}
+
+\vspace{6pt}
+\section*{A.7 Grid-search refit on a dev/test split of the 25 external scopes (P1-1, path B)}
+Units are NDC codes (Medicaid SDUD) and DME codes; no cluster is on both sides. The dev set is the four SDUD NDCs with the smallest codes (12 scopes) plus A6534, the DME code with the smallest $n$; the test set is the other three SDUD NDCs (9 scopes) plus A6533, A6530 and A4238. The fit is a grid over $(\kappa,\Delta p)$ that minimises misclassifications on the decisive dev scopes (ambiguous scopes, 95\% interval spanning 1, are not scored); the zero-miss region is reported whole, its centre is the element-wise median of the feasible grid points, and every point of the region is scored on test. Accuracy counts a tie ($t_B=t_R$, interval spanning 1 excluded) as right for both rules. Source: \texttt{exp/p1\_1\_path\_b.py} $\to$ \texttt{exp/out/p1\_1\_path\_b.json}.
+
+\begin{table}[h]
+\centering
+\caption{Path B on the 25 external scopes: fit (dev) set, certification (test) set and out-of-sample result. Leave-one-cluster-out refits the tuple on ten clusters and scores the eleventh, for all 11 clusters.}\label{tab:A7}
+\begin{tabular}{@{}llr@{}}
+\toprule
+ & & value \\
+\midrule
+fit (dev) & 00228306111, 43547040650, 65862046890, 68180015801, A6534 & 13 scopes, 10 decisive \\
+certification (test) & 68382011605, 70010001101, 72603017101, A6533, A6530, A4238 & 12 scopes, 10 decisive \\
+grid & $\kappa$ 0.020--0.700 step 0.001; $\Delta p$ 0--800 step 1 & \\
+zero-miss region & $\kappa\in[0.235,0.699]$, $\Delta p\in[67,799]$ & 285{,}563 points \\
+centre tuple & $\kappa=0.454$, $\Delta p=481$ & test 9/10 (region 8--10) \\
+frozen tuple on test & $\kappa=0.214$, $\Delta p=127$ & 9/10 \\
+cutoff 0.25 on test & $k/n<0.25$ & 9/10 \\
+leave-one-cluster-out & 11 folds, centre rule; every point of the region & 18/20 each \\
+leave-one-cluster-out & cutoff 0.25 & 18/20 \\
+\bottomrule
+\end{tabular}
+\end{table}
 \end{document}
