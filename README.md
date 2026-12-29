@@ -2,13 +2,21 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release tree `v1.0-pvldb20-r74` (`CHANGELOG.md`), the tree the PVLDB submission's numbers were produced
-from. MIT for the code, not for the CMS data; the synthetic corpus this tree
-ships is ours and is released under the same terms as the code. This tag (`v1.0-pvldb20-r74`) supersedes the earlier `v1.0-pvldb20` and `v1.0-pvldb20-r73`
-release assets. If `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different
-interval than the paper's Table 10 (20/25, cutoff 21/25, 12/12 fresh, acc. diff CI [-0.16, +0.08]),
-that copy predates r71 and is not this release; `docs/acceptance-map.md` prints the sha256 of the
-file in this tree so the two can be compared without running anything.
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r75.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r75`; archive =
+`certis_v1.0-pvldb20-r75.zip`, byte count and SHA-256 as printed in
+`docs/RELEASE.txt` and in the release page notes, both computed by
+`tools/release_record.py` from the same tag that the PDF was built against. Every figure and
+table in the paper is generated from this tree by the commands in
+`docs/claim-to-code.md`; `python reproduce.py --no-data` re-derives the corpus-free ones.
+MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
+ours and is released under the same terms as the code. This tag supersedes
+`v1.0-pvldb20`, `v1.0-pvldb20-r73` and `v1.0-pvldb20-r74`. If
+`exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different inter val
+than the paper's 25-scope table (20/25, cutoff 21/25, 18/18 scored, 12/12 fresh,
+acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
+`docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
+can be compared without running anything.
 
 One row per
 claim, with the script and the output it is checked against:
@@ -29,23 +37,25 @@ timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
 `exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
 DME in-sample refit, and the 12-scope fresh set). `python exp/p2_1_loo_refit.py`
 recomputes the leave-one-process-out column of Table 9 from the 23 replay logs;`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 10 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
-One-key reconciliation of Tables 8-10: `python exp/reconcile_tables.py` re-runs `exp/p2_r6_tail.py`, `exp/m6_scopes.py` and `exp/m6_ndc_ledger.py`, recomputes the four size buckets, the four baselines on the three calibration sets (5,400 / 1,800 / 13,800, ties 1 / 3 / 4) and all 25 external scopes from the shipped replay logs, and compares every printed cell (n, k/n, B/R, 95% interval, check / cross / dagger symbols, the five dagger scopes, 20-21 of 25, 18 / 18 scored, mean excess 1.29% / 1.34%, 11 clusters, the 7-NDC ledger) with `exp/out/paper_tables.json`, the transcription of the submitted PDF. Any moved number is listed and the exit status is 1. It is also a step of `reproduce.py --no-data`.
+One-key reconciliation of the scores (today's Tables 7-8): `python exp/reconcile_tables.py` re-runs `exp/p2_r6_tail.py`, `exp/m6_scopes.py` and `exp/m6_ndc_ledger.py`, recomputes the four size buckets, the four baselines on the three calibration sets (5,400 / 1,800 / 13,800, ties 1 / 3 / 4) and all 25 external scopes from the shipped replay logs, and compares every printed cell (n, k/n, B/R, 95% interval, check / cross / dagger symbols, the five dagger scopes, 20-21 of 25, 18 / 18 scored, mean excess 1.29% / 1.34%, 11 clusters, the 7-NDC ledger) with `exp/out/paper_tables.json`, the transcription of the submitted PDF. Any moved number is listed and the exit status is 1. It is also a step of `reproduce.py --no-data`.
 
 
-Table numbers. Everything below is referenced to the submitted PDF (r73):
-Table 8 is the criterion net time by scope size (tail buckets, 13,800
-leave-one-process-out decisions; `exp/out/p2_r6_tail.json`), Table 9 the
-three baselines per calibration set, Table 10 the 25 external scopes
-(`exp/out/m6_scopes.json`), and Table 11 the six-cell replay table at
-n = 412,875 (the cross-layout matrix that was Table 9 in r71 is now two
-numbers in the §6.4 text). The 12-cell
+Table numbers (r75). The paper carries ten numbered tables: 1-2 the system
+ledger, 3 notation, 4 end-to-end certification, 5 the matched IVM arms, 6 the two
+calibration records, 7 the three baselines per calibration set, 8 the 25 external
+scopes (`exp/out/m6_scopes.json`), 9 the six-cell replay table at n = 412,875.
+Two summary tables moved into the artifact appendix in r75 and are now
+Tables A13 (per-release MUE ledger; `exp/out/p2_r6_tail.json` no longer holds it,
+`exp/out/paper_tables.json` does) and A14 (criterion net time by scope size,
+13,800 leave-one-process-out decisions). The 12-cell
 whole-obligation tables, the calibration grid, the fittings and the Medicaid
 timing live in Appendix Tables A1–A6 of `docs/appendix-A.pdf` (A1 controlled
 replay and whole-obligation cells, A2 the 24-cell grid, A3 both engines'
 whole-obligation cells, A4 seven bare fittings, A5 Medicaid SDUD, A6 the 28
-cells under two accounting regimes; A7 the dev/test refit, A8-A10 the LOO margin bins, calibration and regret CDF, A11 the seven-NDC ledger behind Table 10). Entries written before r70 keep the table
+cells under two accounting regimes; A7 the dev/test refit, A8-A10 the LOO margin bins, calibration and regret CDF, A11 the seven-NDC ledger behind the 25-scope table, A12 the stage split inside SQLite, A13-A14 the two summary tables moved out of the main text). Entries written before r70 keep the table
 numbers they were written with; read "Table 10" there as "Appendix Table A3"
-and "Tab. 9 / second programme" as "Appendix Table A1".
+and "Tab. 9 / second programme" as "Appendix Table A1", and the r73-era
+"Table 8 / 9 / 10 / 11" as today's 7 / 8 / A14 / 9.
 
 ## Quick start
 

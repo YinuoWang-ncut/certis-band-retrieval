@@ -13,3 +13,4 @@
 *.cff    text eol=lf
 *.yml    text eol=lf
 Makefile text eol=lf
+docs/RELEASE.txt export-ignore

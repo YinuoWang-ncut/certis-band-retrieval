@@ -1,3 +1,27 @@
+## r75 - review response (definition, adjudication unit, engine stage split, release record)
+
+* Definition 4.1 now covers support multiplicity and directly edited records, states
+  that normalization state and index keys are maintained separately, and says that an
+  empty verdict delta does not by itself imply an empty state update.
+* Section 6.2 prices the IVM arms in absolute time (137.2 / 153.4 us against 13.7 us)
+  instead of a ratio with a moving subject.
+* Section 6.6 gains *Where the 401-row reversal comes from*: `exp/stage_split.py` puts
+  the reversal inside the scope probe (1,566 vs 1,018 us at 401 rows, same audit INSERT,
+  UPDATE and COMMIT) and shows the mask's 15.5/15.7 us floor in the replay. Table A12.
+* Section 6.5 states that the emptiness certificate is claim-line level, that a
+  date-of-service cap judges the day total, and that the four certified codes are
+  reported at line level; `tests/test_dos_unit.py` (D1-D4) is the deterministic case set
+  and writes `exp/out/dos_unit.json`.
+* The 25-scope ledger is regenerated from `exp/m6_scopes.py` at this tag and reports
+  20/25 for the frozen tuple against 21/25 for cutoff 0.25, 18/18 on the scored scopes,
+  mean excess 1.29% / 1.34%.
+* Tables A13 (per-release MUE ledger) and A14 (criterion net time by scope size) move
+  from the body to `docs/appendix-A.pdf`, which keeps the body at 12 pages with
+  references starting on page 13.
+* `docs/RELEASE.txt` (written by `tools/release_record.py`) pins tag, commit, archive
+  bytes and SHA-256, and the build command, so the PDF, the tree and the ZIP are one
+  record.
+
 ## r74 (2026-12-29) — isolated cold-read r73 (80.6/100, 0 fatal, FM1-FM5, minor m1-m7)
 * Release sync (FM1, FM2, PR7): the tag `v1.0-pvldb20-r74` is the first release whose shipped files
   equal the r73 paper. The earlier `v1.0-pvldb20` (and `v1.0-pvldb20-r73`) assets carried an older

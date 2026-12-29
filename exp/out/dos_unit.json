@@ -1,0 +1,22 @@
+{
+ "cases": [
+  {
+   "name": "D1 two one-unit lines on one day: line band empty, day band not",
+   "pass": true
+  },
+  {
+   "name": "D2 Eq. (11) on (S, B) = (2, 1) refuses; with C in place of B it would certify",
+   "pass": true
+  },
+  {
+   "name": "D3 S = 3 over B = 3 days certifies empty, and no allocation contradicts it",
+   "pass": true
+  },
+  {
+   "name": "D4 the same disagreement at cap 2 -> 3 (one line of 1, one of 2)",
+   "pass": true
+  }
+ ],
+ "passed": 4,
+ "total": 4
+}

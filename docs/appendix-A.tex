@@ -364,11 +364,11 @@ always-R & 85.79 & 95.78 & 99.02 & 99.95 & 99.97 & 99.99 & 5.15 \\
 
 
 % ---- Table A11: seven SDUD NDCs per cell ----
-\paragraph{Seven NDCs of Table 10 and their cells.} Table~\ref{tab:A5} times the three-armed whole obligation (probe, verify, write-back) on the 427\,MB prefix, which covers three of the seven SDUD NDCs: 70010001101 (rows n1), 43547040650 (n2) and 00228306111 (n3); its empty / masked-sparse / masked-dense rows are the zero / sparse / dense regimes of Table~10. The other four NDCs (65862046890, 68180015801, 68382011605, 72603017101) come from a wider SDUD pull of 28 cells (4 NDCs $\times$ 7 shapes, \texttt{exp/out/e1\_sdud\_expanded.json}) and have no whole-obligation arm. Table~\ref{tab:A11} is the per-NDC ledger: $n$, $k$ and $k/n$ in each of the three regimes, the number of regimes on which the frozen tuple and cutoff 0.25 call the measured arm correctly, and the Table~\ref{tab:A5} row prefix.
+\paragraph{Seven NDCs of the 25-scope table and their cells.} Table~\ref{tab:A5} times the three-armed whole obligation (probe, verify, write-back) on the 427\,MB prefix, which covers three of the seven SDUD NDCs: 70010001101 (rows n1), 43547040650 (n2) and 00228306111 (n3); its empty / masked-sparse / masked-dense rows are the zero / sparse / dense regimes of the 25-scope table (\S6.5). The other four NDCs (65862046890, 68180015801, 68382011605, 72603017101) come from a wider SDUD pull of 28 cells (4 NDCs $\times$ 7 shapes, \texttt{exp/out/e1\_sdud\_expanded.json}) and have no whole-obligation arm. Table~\ref{tab:A11} is the per-NDC ledger: $n$, $k$ and $k/n$ in each of the three regimes, the number of regimes on which the frozen tuple and cutoff 0.25 call the measured arm correctly, and the Table~\ref{tab:A5} row prefix.
 
 \begin{table}[h]
 \centering
-\caption{The seven Medicaid SDUD NDCs behind Table~10, per density regime (zero / sparse / dense). $k$: band rows; \emph{crit} / \emph{cut}: regimes out of three on which the frozen tuple / cutoff 0.25 names the arm that measures cheaper; A5: row prefix of the same file in Table~\ref{tab:A5} (---: not in A5, no whole-obligation arm). Totals over the 21 SDUD scopes: crit 18, cut 20 (with the 4 DME scopes, 20 and 21 of 25). Sources: \texttt{exp/m6\_ndc\_ledger.py} $\to$ \texttt{exp/out/m6\_ndc\_ledger.json}; \texttt{exp/out/m6\_scopes.json}; \texttt{exp/out/e1\_sdud.json} (first three NDCs, 21 cells); \texttt{exp/out/e1\_sdud\_expanded.json} (other four, 28 cells).}
+\caption{The seven Medicaid SDUD NDCs behind the 25-scope table, per density regime (zero / sparse / dense). $k$: band rows; \emph{crit} / \emph{cut}: regimes out of three on which the frozen tuple / cutoff 0.25 names the arm that measures cheaper; A5: row prefix of the same file in Table~\ref{tab:A5} (---: not in A5, no whole-obligation arm). Totals over the 21 SDUD scopes: crit 18, cut 20 (with the 4 DME scopes, 20 and 21 of 25). Sources: \texttt{exp/m6\_ndc\_ledger.py} $\to$ \texttt{exp/out/m6\_ndc\_ledger.json}; \texttt{exp/out/m6\_scopes.json}; \texttt{exp/out/e1\_sdud.json} (first three NDCs, 21 cells); \texttt{exp/out/e1\_sdud\_expanded.json} (other four, 28 cells).}
 \label{tab:A11}
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
 \toprule
@@ -383,6 +383,79 @@ NDC & $n$ & \multicolumn{3}{c}{$k$ (zero / sparse / dense)} & \multicolumn{3}{c}
 68180015801 & 35{,}970 & 0 & 805 & 8{,}377 & 0.000 & 0.022 & 0.233 & 2 & 3 & --- \\
 \midrule
 SDUD 21 scopes & & \multicolumn{3}{c}{} & \multicolumn{3}{c}{} & 18 & 20 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{The stage split, and the access path behind it.} Table~\ref{tab:A12} puts the same obligation through one B-tree engine on one store, with two tables of identical rows and one difference: \texttt{r\_claims} carries an index on (code) and \texttt{b\_claims} an index on (code, unit). The engine reports two access paths, R: SEARCH r\_claims USING INDEX idx\_r\_code (code=?); B: SEARCH b\_claims USING INDEX idx\_b\_band (code=? AND unit>? AND unit<?). The two arms run the same audit INSERT, the same set-based UPDATE and the same COMMIT, so a difference between them is discovery, not maintenance. All twelve cells put the band lower; at $n=401$ the probe alone is 1{,}566 against 1{,}018\,$\mu$s in the masked cell, with write-back and commit equal. Sources: \texttt{exp/stage\_split.py} $\to$ \texttt{exp/out/stage\_split.json} (SQLite SQLite 3.53.1, 20 repetitions per cell, state reset outside the clock, arm order random inside a repetition).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Stage split of the whole obligation in SQLite on the 3{,}253{,}957-row store, 20 repetitions per cell, p50 in $\mu$s. Probe: the SELECT that returns candidate rows, mask evaluated by the engine; write-back: audit INSERT plus set-based UPDATE, the same statements for both arms; commit: COMMIT. Ratio: total $B$ over total $R$; below 1 the band is cheaper. Plans: R: SEARCH r\_claims USING INDEX idx\_r\_code (code=?); B: SEARCH b\_claims USING INDEX idx\_b\_band (code=? AND unit>? AND unit<?).}
+\label{tab:A12}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+cell & $n$ & $k$ & \multicolumn{4}{c}{path R ($\mu$s)} & \multicolumn{4}{c}{path B ($\mu$s)} \\
+\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+ & & & probe & write & commit & total & probe & write & commit & ratio \\
+\midrule
+s401 / masked / sparse & 401 & 0 & 1566 & 1113 & 190 & 2869 & 1018 & 61 & 201 & 0.446 \\
+s401 / flip / dense & 401 & 123 & 1787 & 1115 & 1508 & 4410 & 1421 & 548 & 1440 & 0.773 \\
+s401 / mixed / sparse & 401 & 5 & 1682 & 1033 & 220 & 2935 & 1061 & 66 & 189 & 0.448 \\
+q1 / masked / sparse & 6{,}969 & 0 & 11739 & 23298 & 3054 & 38091 & 1592 & 979 & 2674 & 0.138 \\
+q1 / flip / dense & 6{,}969 & 2{,}274 & 15279 & 79725 & 104154 & 199158 & 6586 & 12048 & 87246 & 0.532 \\
+q1 / mixed / sparse & 6{,}969 & 117 & 10533 & 81069 & 3324 & 94926 & 1793 & 1083 & 2947 & 0.061 \\
+med / masked / sparse & 44{,}606 & 0 & 122444 & 258246 & 28378 & 409068 & 3861 & 6394 & 82225 & 0.226 \\
+med / flip / dense & 44{,}606 & 14{,}658 & 94582 & 167848 & 184820 & 447250 & 62499 & 106491 & 197145 & 0.819 \\
+med / mixed / sparse & 44{,}606 & 763 & 74231 & 135115 & 18051 & 227398 & 5306 & 9561 & 21402 & 0.159 \\
+q3 / masked / sparse & 412{,}875 & 0 & 376069 & 754880 & 184533 & 1315482 & 23089 & 112695 & 187435 & 0.246 \\
+q3 / flip / dense & 412{,}875 & 135{,}551 & 849378 & 1495978 & 486526 & 2831882 & 541567 & 832385 & 463959 & 0.649 \\
+q3 / mixed / sparse & 412{,}875 & 7{,}061 & 611673 & 1133978 & 263578 & 2009229 & 92121 & 167098 & 259363 & 0.258 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\paragraph{Matched verification at the published-size scopes.} Verification alone
+stays close to the scan: in one $1.39\cdot10^{6}$-row store at $k/n=0.183$, four
+scopes from 197 to 412{,}875 rows give $0.91$--$1.04$ over three processes and
+21 repetitions, verification-only and not cells of the obligation table above.
+
+\begin{table}[h]
+\caption{(measured on the task) Family A (MUE) as published, moved out of the main text: diff/new/gone over six releases (2025 Q1, Q4, 2026 Q1--Q4; 15{,}212 codes in Q4), successive releases, not adjacent seasons. PTP deltas are in the main text.}
+\label{tab:A13}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{transition} & \textbf{new} & \textbf{gone} & \textbf{threshold} & \textbf{up} & \textbf{down} & \textbf{MAI} \\
+\midrule
+2025Q1$\to$2025Q4 & 224 & 53 & 17 & 14 & 3 & 8 \\
+2025Q4$\to$2026Q1 & 187 & 84 & 2  & 2  & 0 & 1 \\
+2026Q1$\to$2026Q2 & 120 & 85 & 6  & 5  & 1 & 1 \\
+2026Q2$\to$2026Q3 & 74  & 7  & 1  & 1  & 0 & 0 \\
+2026Q3$\to$2026Q4 & 51  & 1  & 31 & 31 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{(measured; derived) Criterion net time by scope size over 13{,}800 leave-one-process-out decisions, moved out of the main text: $\sum T_{\mathrm{chosen}}-\sum T_R$ as \% of the bucket's $\sum T_R$; 95\% CI, 2{,}000 process-cluster resamples; always-B: always band; win: band faster.}
+\label{tab:A14}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$n$ bucket & dec. & \%~$\sum T_R$ & crit.\ net [95\% CI] & always-B & win \\
+\midrule
+$<594$            & 9{,}223 & 43.1 & $0.00$\%                  & $+31.8$\% & 6.2\% \\
+594--1{,}005      & 667     & 4.3  & $+4.58$\% [3.9, 5.3]      & $+18.1$\% & 18.3\% \\
+1{,}005--2{,}000  & 138     & 0.8  & $+14.26$\% [12.9, 15.6]   & $+13.9$\% & 12.3\% \\
+$\ge$2{,}000      & 3{,}772 & 51.9 & $+0.23$\% [$-0.15$, 0.61] & $+18.5$\% & 33.1\% \\
 \bottomrule
 \end{tabular}
 \end{table}

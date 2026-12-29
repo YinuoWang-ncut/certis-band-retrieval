@@ -92,7 +92,7 @@ cd exp/path_r_h2h && python path_r_h2h.py   # the Rust harness, same instance
 
 Path R 9.5 us, band 13.7 us, IVM 137.2 us (deliver) and 153.4 us (certify) on the 436-row scope.
 
-## Table 6 - real correction streams, two families (Sect. 6.3)
+## Artifact Table A13 - real correction streams, two families (App. A)
 
 **Grade.** corpus: 27 CMS releases, not redistributed (CPT content)
 
@@ -129,7 +129,7 @@ python exp/realband.py
 
 `data/manifest.json` is the version pin: file, url, bytes, sha256 of each release. Literature counts on the fetched files re-derive under `python reproduce.py`.
 
-## Table 7 - the two calibration tuples (Sect. 6.4)
+## Table 6 - the two calibration tuples (Sect. 6.4)
 
 **Grade.** measured on the task; two protocols, never mixed
 
@@ -343,7 +343,7 @@ The oracle row is the headroom bound of a candidate index, not a system; the sec
 
 Printed in Sect. 2 so that one page can be read as a single worked example in Sect. 6.4.
 
-## Table 8 - the tail of the decision distribution (Sect. 6.4)
+## Artifact Table A14 - the tail of the decision distribution (Sect. 6.4)
 
 **Grade.** measured on the task, derived from the 23 stored process logs
 
@@ -368,7 +368,7 @@ python exp/reconcile_tables.py  # survives only if Tables 8-10 match the printed
 
 Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-2,000 bucket are the two rows quoted in Sect. 6.4 and in the minor m5 sentence.
 
-## Table 9 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
+## Table 7 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
 
 **Grade.** measured on the task, derived from the same 23 stored logs
 
@@ -393,7 +393,7 @@ python exp/heldout_cms.py      # re-reduces the held-out quarter from the stored
 
 Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption.
 
-## Table 10 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
+## Table 8 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
 
 **Grade.** corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json
 
@@ -422,7 +422,7 @@ python exp/reconcile_tables.py
 
 The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file.
 
-## Table 11 - the six scalars at 412,875 rows (Sect. 6.6)
+## Table 9 - the six scalars at 412,875 rows (Sect. 6.6)
 
 **Grade.** measured on the task; the second host T9 and the repeat host R-host
 

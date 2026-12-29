@@ -62,7 +62,7 @@ ROWS = [
      "record (needs a Rust toolchain for the re-run; the stored records are shipped)",
      "Path R 9.5 us, band 13.7 us, IVM 137.2 us (deliver) and 153.4 us (certify) on the 436-row scope."),
 
-    ("Table 6 - real correction streams, two families (Sect. 6.3)",
+    ("Artifact Table A13 - real correction streams, two families (App. A)",
      "corpus: 27 CMS releases, not redistributed (CPT content)",
      ["external: the 27 files listed in data/manifest.json, each with url, bytes and sha256 (CMS.gov; ~250 MB)",
       "data/manifest.json",
@@ -75,7 +75,7 @@ ROWS = [
      "assert for degree / delta / cheap / regime_bc; daggers (corpus) for realband",
      "`data/manifest.json` is the version pin: file, url, bytes, sha256 of each release. Literature counts on the fetched files re-derive under `python reproduce.py`."),
 
-    ("Table 7 - the two calibration tuples (Sect. 6.4)",
+    ("Table 6 - the two calibration tuples (Sect. 6.4)",
      "measured on the task; two protocols, never mixed",
      ["exp/out/alt600.json", "exp/out/tuples.json", "exp/kappa_runs.json"],
      ["python exp/alt600.py        # reduces the 30 stored per-process run records; re-times nothing",
@@ -155,7 +155,7 @@ ROWS = [
      "no number to reproduce; the symbols match the definitions in Sects. 3 and 4",
      "Printed in Sect. 2 so that one page can be read as a single worked example in Sect. 6.4."),
 
-    ("Table 8 - the tail of the decision distribution (Sect. 6.4)",
+    ("Artifact Table A14 - the tail of the decision distribution (Sect. 6.4)",
      "measured on the task, derived from the 23 stored process logs",
      ["exp/out/p2_r6_tail.json", "exp/out/paper_tables.json"],
      ["python exp/p2_r6_tail.py      # reads the stored 23 logs; no timing",
@@ -164,7 +164,7 @@ ROWS = [
      "assert: python exp/reconcile_tables.py exits 0 on the r73 PDF",
      "Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-2,000 bucket are the two rows quoted in Sect. 6.4 and in the minor m5 sentence."),
 
-    ("Table 9 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)",
+    ("Table 7 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)",
      "measured on the task, derived from the same 23 stored logs",
      ["exp/out/paper_tables.json", "exp/out/heldout_cms.json"],
      ["python exp/reconcile_tables.py",
@@ -173,7 +173,7 @@ ROWS = [
      "assert: reconcile_tables.py; the three baselines are fixed before the later quarter is read",
      "Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption."),
 
-    ("Table 10 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)",
+    ("Table 8 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)",
      "corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json",
      ["exp/out/m6_scopes.json", "exp/out/m6_ndc_ledger.json",
       "exp/out/e1_sdud_expanded.json", "exp/out/e1_dme_A4238.json",
@@ -185,7 +185,7 @@ ROWS = [
      "assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/18, fresh block 12/12) and reconcile_tables.py exit 0",
      "The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file."),
 
-    ("Table 11 - the six scalars at 412,875 rows (Sect. 6.6)",
+    ("Table 9 - the six scalars at 412,875 rows (Sect. 6.6)",
      "measured on the task; the second host T9 and the repeat host R-host",
      ["exp/out/e2e_breakeven.json", "exp/out/e2e_breakeven_p1.json",
       "exp/out/e2e_breakeven_p2.json", "exp/out/e2e_breakeven_p3.json",

@@ -1,0 +1,292 @@
+{
+ "engine": "SQLite 3.53.1",
+ "db": "pvl_sqlite_r46.db",
+ "rows": 3253957,
+ "reps": 20,
+ "durability": "journal_mode=OFF, synchronous=OFF",
+ "stage_note": "probe = the SELECT, mask evaluated by the engine; writeback and audit are the same set-based statements for both arms; state reset outside the clock",
+ "explain": {
+  "R": [
+   [
+    "3",
+    "0",
+    "61",
+    "SEARCH r_claims USING INDEX idx_r_code (code=?)"
+   ]
+  ],
+  "B": [
+   [
+    "3",
+    "0",
+    "49",
+    "SEARCH b_claims USING INDEX idx_b_band (code=? AND unit>? AND unit<?)"
+   ]
+  ]
+ },
+ "cells": [
+  {
+   "tag": "s401/masked/sparse",
+   "n": 401,
+   "k": 0,
+   "reps": 20,
+   "R": {
+    "probe": 1566.15,
+    "writeback": 1112.8,
+    "commit": 190.15,
+    "rows": 0.0,
+    "total": 2869.1
+   },
+   "B": {
+    "probe": 1018.25,
+    "writeback": 61.3,
+    "commit": 200.85,
+    "rows": 0.0,
+    "total": 1280.4
+   },
+   "ratio_total": 0.44627235021435296,
+   "ratio_probe": 0.6501612233821792
+  },
+  {
+   "tag": "s401/flip/dense",
+   "n": 401,
+   "k": 123,
+   "reps": 20,
+   "R": {
+    "probe": 1786.75,
+    "writeback": 1115.2,
+    "commit": 1507.95,
+    "rows": 123.0,
+    "total": 4409.9
+   },
+   "B": {
+    "probe": 1420.75,
+    "writeback": 547.9,
+    "commit": 1440.05,
+    "rows": 123.0,
+    "total": 3408.7
+   },
+   "ratio_total": 0.7729653733644755,
+   "ratio_probe": 0.795158807891423
+  },
+  {
+   "tag": "s401/mixed/sparse",
+   "n": 401,
+   "k": 5,
+   "reps": 20,
+   "R": {
+    "probe": 1682.0,
+    "writeback": 1033.2,
+    "commit": 219.8,
+    "rows": 5.0,
+    "total": 2935.0
+   },
+   "B": {
+    "probe": 1061.1,
+    "writeback": 66.05,
+    "commit": 188.8,
+    "rows": 5.0,
+    "total": 1315.9499999999998
+   },
+   "ratio_total": 0.4483645655877342,
+   "ratio_probe": 0.6308561236623067
+  },
+  {
+   "tag": "q1/masked/sparse",
+   "n": 6969,
+   "k": 0,
+   "reps": 20,
+   "R": {
+    "probe": 11739.2,
+    "writeback": 23297.6,
+    "commit": 3054.3,
+    "rows": 0.0,
+    "total": 38091.1
+   },
+   "B": {
+    "probe": 1592.1,
+    "writeback": 979.2,
+    "commit": 2673.55,
+    "rows": 0.0,
+    "total": 5244.85
+   },
+   "ratio_total": 0.1376922693227552,
+   "ratio_probe": 0.13562252964426877
+  },
+  {
+   "tag": "q1/flip/dense",
+   "n": 6969,
+   "k": 2274,
+   "reps": 20,
+   "R": {
+    "probe": 15278.8,
+    "writeback": 79725.2,
+    "commit": 104154.05,
+    "rows": 2274.0,
+    "total": 199158.05
+   },
+   "B": {
+    "probe": 6585.75,
+    "writeback": 12047.7,
+    "commit": 87246.25,
+    "rows": 2274.0,
+    "total": 105879.7
+   },
+   "ratio_total": 0.5316365569958131,
+   "ratio_probe": 0.4310384323376182
+  },
+  {
+   "tag": "q1/mixed/sparse",
+   "n": 6969,
+   "k": 117,
+   "reps": 20,
+   "R": {
+    "probe": 10532.900000000001,
+    "writeback": 81068.9,
+    "commit": 3324.2,
+    "rows": 117.0,
+    "total": 94926.0
+   },
+   "B": {
+    "probe": 1793.05,
+    "writeback": 1083.45,
+    "commit": 2946.9,
+    "rows": 117.0,
+    "total": 5823.4
+   },
+   "ratio_total": 0.06134673324484335,
+   "ratio_probe": 0.17023326909018408
+  },
+  {
+   "tag": "med/masked/sparse",
+   "n": 44606,
+   "k": 0,
+   "reps": 20,
+   "R": {
+    "probe": 122444.45000000001,
+    "writeback": 258245.8,
+    "commit": 28377.95,
+    "rows": 0.0,
+    "total": 409068.2
+   },
+   "B": {
+    "probe": 3860.7,
+    "writeback": 6393.95,
+    "commit": 82225.35,
+    "rows": 0.0,
+    "total": 92480.0
+   },
+   "ratio_total": 0.22607477188400368,
+   "ratio_probe": 0.031530216355253333
+  },
+  {
+   "tag": "med/flip/dense",
+   "n": 44606,
+   "k": 14658,
+   "reps": 20,
+   "R": {
+    "probe": 94581.95000000001,
+    "writeback": 167847.8,
+    "commit": 184820.3,
+    "rows": 14658.0,
+    "total": 447250.05
+   },
+   "B": {
+    "probe": 62498.75,
+    "writeback": 106491.2,
+    "commit": 197145.2,
+    "rows": 14658.0,
+    "total": 366135.15
+   },
+   "ratio_total": 0.8186363534224312,
+   "ratio_probe": 0.6607894000916664
+  },
+  {
+   "tag": "med/mixed/sparse",
+   "n": 44606,
+   "k": 763,
+   "reps": 20,
+   "R": {
+    "probe": 74231.4,
+    "writeback": 135114.95,
+    "commit": 18051.2,
+    "rows": 763.0,
+    "total": 227397.55000000002
+   },
+   "B": {
+    "probe": 5305.95,
+    "writeback": 9560.85,
+    "commit": 21401.5,
+    "rows": 763.0,
+    "total": 36268.3
+   },
+   "ratio_total": 0.159492923296667,
+   "ratio_probe": 0.07147851178881175
+  },
+  {
+   "tag": "q3/masked/sparse",
+   "n": 412875,
+   "k": 0,
+   "reps": 20,
+   "R": {
+    "probe": 376069.0,
+    "writeback": 754879.7,
+    "commit": 184532.95,
+    "rows": 0.0,
+    "total": 1315481.65
+   },
+   "B": {
+    "probe": 23089.300000000003,
+    "writeback": 112695.1,
+    "commit": 187435.25,
+    "rows": 0.0,
+    "total": 323219.65
+   },
+   "ratio_total": 0.24570441556520387,
+   "ratio_probe": 0.06139644586498755
+  },
+  {
+   "tag": "q3/flip/dense",
+   "n": 412875,
+   "k": 135551,
+   "reps": 20,
+   "R": {
+    "probe": 849378.25,
+    "writeback": 1495978.1,
+    "commit": 486525.95,
+    "rows": 135551.0,
+    "total": 2831882.3000000003
+   },
+   "B": {
+    "probe": 541566.6499999999,
+    "writeback": 832385.0,
+    "commit": 463959.4,
+    "rows": 135551.0,
+    "total": 1837911.0499999998
+   },
+   "ratio_total": 0.6490068637386517,
+   "ratio_probe": 0.6376036235917272
+  },
+  {
+   "tag": "q3/mixed/sparse",
+   "n": 412875,
+   "k": 7061,
+   "reps": 20,
+   "R": {
+    "probe": 611673.4,
+    "writeback": 1133977.75,
+    "commit": 263577.80000000005,
+    "rows": 7061.0,
+    "total": 2009228.9500000002
+   },
+   "B": {
+    "probe": 92121.25,
+    "writeback": 167098.09999999998,
+    "commit": 259363.3,
+    "rows": 7061.0,
+    "total": 518582.64999999997
+   },
+   "ratio_total": 0.2581003274912995,
+   "ratio_probe": 0.15060529033958317
+  }
+ ]
+}
