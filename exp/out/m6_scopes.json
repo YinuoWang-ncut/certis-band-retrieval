@@ -74,6 +74,24 @@
   "cluster_excess_diff_ci": [
    -0.02293613369014361,
    0.013755001196675939
+  ],
+  "n_in_fit": 15,
+  "in_fit_scopes": [
+   "A6534",
+   "A6533",
+   "A6530",
+   "00228306111/zero",
+   "00228306111/sparse",
+   "00228306111/dense",
+   "43547040650/zero",
+   "43547040650/sparse",
+   "43547040650/dense",
+   "65862046890/zero",
+   "65862046890/sparse",
+   "65862046890/dense",
+   "68180015801/zero",
+   "68180015801/sparse",
+   "68180015801/dense"
   ]
  },
  "dme_refit": {
@@ -110,7 +128,12 @@
    "ok_criterion": true,
    "ok_cutoff": false,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.17584369162443436
+   "excess_cutoff": 0.17584369162443436,
+   "fit_sets": [
+    "DME refit",
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "DME",
@@ -132,7 +155,11 @@
    "ok_criterion": false,
    "ok_cutoff": false,
    "excess_criterion": 0.10894309099390975,
-   "excess_cutoff": 0.10894309099390975
+   "excess_cutoff": 0.10894309099390975,
+   "fit_sets": [
+    "DME refit"
+   ],
+   "in_fit": true
   },
   {
    "programme": "DME",
@@ -154,7 +181,11 @@
    "ok_criterion": false,
    "ok_cutoff": false,
    "excess_criterion": 0.0394511149562613,
-   "excess_cutoff": 0.0394511149562613
+   "excess_cutoff": 0.0394511149562613,
+   "fit_sets": [
+    "DME refit"
+   ],
+   "in_fit": true
   },
   {
    "programme": "DME",
@@ -176,7 +207,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -198,7 +231,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -220,7 +257,11 @@
    "ok_criterion": false,
    "ok_cutoff": true,
    "excess_criterion": 0.046153147647963966,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -242,7 +283,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -264,7 +309,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -286,7 +335,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -308,7 +361,11 @@
    "ok_criterion": false,
    "ok_cutoff": false,
    "excess_criterion": 0.011640681882637338,
-   "excess_cutoff": 0.011640681882637338
+   "excess_cutoff": 0.011640681882637338,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -330,7 +387,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -352,7 +411,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -374,7 +435,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -396,7 +459,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -418,7 +485,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -440,7 +511,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -462,7 +537,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -484,7 +563,11 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -506,7 +589,11 @@
    "ok_criterion": false,
    "ok_cutoff": true,
    "excess_criterion": 0.11646279468317922,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [
+    "path-B dev"
+   ],
+   "in_fit": true
   },
   {
    "programme": "SDUD",
@@ -528,7 +615,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -550,7 +639,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -572,7 +663,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -594,7 +687,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -616,7 +711,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   },
   {
    "programme": "SDUD",
@@ -638,7 +735,9 @@
    "ok_criterion": true,
    "ok_cutoff": true,
    "excess_criterion": 0.0,
-   "excess_cutoff": 0.0
+   "excess_cutoff": 0.0,
+   "fit_sets": [],
+   "in_fit": false
   }
  ],
  "fresh": {
@@ -720,7 +819,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -742,7 +843,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -764,7 +867,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -786,7 +891,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -808,7 +915,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -830,7 +939,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -852,7 +963,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -874,7 +987,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -896,7 +1011,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -918,7 +1035,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -940,7 +1059,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    },
    {
     "programme": "SDUD",
@@ -962,7 +1083,9 @@
     "ok_criterion": true,
     "ok_cutoff": true,
     "excess_criterion": 0.0,
-    "excess_cutoff": 0.0
+    "excess_cutoff": 0.0,
+    "fit_sets": [],
+    "in_fit": false
    }
   ]
  }

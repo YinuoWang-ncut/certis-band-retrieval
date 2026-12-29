@@ -143,8 +143,34 @@ def summarise(scopes, seed=20261229, B=20000):
     return S
 
 
+def annotate_fit(scopes, fresh=None):
+    """Which reported fitting sets, if any, contain each scope.
+
+    in_fit is True when the scope sits in the fitting set of a tuple the paper
+    reports: the DME programme's own refit (the three rows of
+    e1_dme_boundary.json: A6534, A6533, A6530) or the dev split of the path-B
+    grid-search refit (p1_1_path_b.json, split.dev_scopes: A6534 plus the four
+    SDUD NDCs of smallest code).  Neither the frozen tuple nor cutoff 0.25
+    uses an external scope.
+    """
+    dm = load("e1_dme_boundary.json")
+    refit = {r["code"] for r in dm["rows"]} if dm else set()
+    pb = load("p1_1_path_b.json")
+    dev = set(pb["split"]["dev_scopes"]) if pb else set()
+    for s in scopes + (fresh or []):
+        sets = []
+        if s["programme"] == "DME" and s["scope"] in refit:
+            sets.append("DME refit")
+        if s["scope"] in dev:
+            sets.append("path-B dev")
+        s["fit_sets"] = sets
+        s["in_fit"] = bool(sets)
+    return scopes
+
+
 def main():
     scopes = finish(dme_scopes() + sdud_scopes("e1_sdud.json") + sdud_scopes("e1_sdud_expanded.json"))
+    fr = sdud_scopes("e1_sdud_fresh.json")
     summary = summarise(scopes)
     dm = load("e1_dme_boundary.json")
     b = dm["boundary"]
@@ -157,13 +183,16 @@ def main():
                  sdud_right_with_refit=sum((("B" if s["k"] + b["delta_p"] < b["kappa"] * s["n"] else "R") == s["measured"])
                                            for s in sd),
                  note="fitted on A6534/A6533/A6530 (three of the four DME scopes): in-sample, not a verdict column")
+    if fr:
+        fr = finish(fr)
+    annotate_fit(scopes, fr)
+    summary["n_in_fit"] = int(sum(s["in_fit"] for s in scopes))
+    summary["in_fit_scopes"] = [s["scope"] for s in scopes if s["in_fit"]]
     out = dict(frozen=dict(kappa=KAPPA, delta_p=DELTA_P,
                            source="order-controlled calibration record, Table 7 record 2"),
                summary=summary, dme_refit=refit, scopes=scopes)
     # independent NDC set, if the timing run is present
-    fr = sdud_scopes("e1_sdud_fresh.json")
     if fr:
-        fr = finish(fr)
         out["fresh"] = dict(summary=summarise(fr, seed=20261230), scopes=fr)
     with open(os.path.join(OUT_DIR, "m6_scopes.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1)

@@ -182,8 +182,8 @@ ROWS = [
       "python exp/m6_ndc_ledger.py",
       "python exp/reconcile_tables.py"],
      ["exp/out/m6_scopes.json", "exp/out/m6_ndc_ledger.json"],
-     "assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/18, fresh block 12/12) and reconcile_tables.py exit 0",
-     "The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file."),
+     "assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/20 each and 17/20 both, fit column in_fit/n_in_fit = 15, fresh block 12/12) and reconcile_tables.py exit 0",
+     "The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Table 8."),
 
     ("Table 9 - the six scalars at 412,875 rows (Sect. 6.6)",
      "measured on the task; the second host T9 and the repeat host R-host",

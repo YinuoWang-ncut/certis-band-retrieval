@@ -1,3 +1,30 @@
+## r76 (2026-12-29) - isolated cold-read r75 (80.6/100, 0 fatal, FM-1..FM-6, m1-m6)
+
+* FM-1: the 25-scope paragraph now reads "each rule is right on 18 and both on 17"
+  over the 20 scopes whose interval excludes 1; at point estimates 20/25 against 21/25.
+* FM-2: the artifact URL in the PDF and `\artifacturl` point at tag `v1.0-pvldb20-r76`
+  (the r75 tag carried the same numbers; earlier tags carried the 22/25 summary).
+* FM-3: the 401-row boundary in Sect. 1.1 is qualified ("on the replay host with a
+  resident index") and Sect. 6.6 says the 401-row crossing is a property of that replay
+  instrument.
+* FM-4 / P1-1: Table 8 gains a `fit` column (`in` = DME programme refit: A6534, A6533,
+  A6530, all in-sample; `dev` = path-B dev set: 12 SDUD scopes plus A6534; `--` = in no
+  fit); the paragraph splits the counts by fit (in-sample 3: 1/2 and 0/2 unambiguous;
+  dev 12: 8/9 and 9/9 of 9; in no fit 10: 9/9 each, A4238 included). `exp/m6_scopes.py`
+  writes `fit_sets`, `in_fit`, `n_in_fit` (15) and `in_fit_scopes` into
+  `exp/out/m6_scopes.json`.
+* FM-5: the sourceless "leave-one-cluster-out gives 18/20 for each" is removed.
+* FM-6: the SDUD rows are named as reconstructed from published NDC totals in Sect. 1.1,
+  Sect. 6.4 and the threat paragraph; Table A15 records the empty-certificate rate on the
+  three ledgers (13.3%, 7.9%, 3.1%) and Sect. 6.5 cites it.
+* P1-2: minor fixes: Fig. 1 caption says "317 cells the criterion decides wrongly";
+  Sect. 1.1 cross-references the boundary evaluation; Table 5 prints the fresh same-host
+  point and range (10.0 / 9.9-10.3 us, 14.4 / 14.2-14.7 us, ratios 1.00 / 1.43 / 13.7 /
+  15.3) with the archived 9.5 / 13.7 us run named in the caption.
+* P1-3: the three findings end with what a reader does with each result (auditor,
+  planner, certifier). P1-4 is a wording change only.
+* No experiment was re-run; body stays 12 pages, references start on page 13.
+
 ## r75 - review response (definition, adjudication unit, engine stage split, release record)
 
 * Definition 4.1 now covers support multiplicity and directly edited records, states
@@ -13,8 +40,8 @@
   reported at line level; `tests/test_dos_unit.py` (D1-D4) is the deterministic case set
   and writes `exp/out/dos_unit.json`.
 * The 25-scope ledger is regenerated from `exp/m6_scopes.py` at this tag and reports
-  20/25 for the frozen tuple against 21/25 for cutoff 0.25, 18/18 on the scored scopes,
-  mean excess 1.29% / 1.34%.
+  20/25 for the frozen tuple against 21/25 for cutoff 0.25, 18/20 for each rule and 17/20
+  for both on the unscored-excluded scopes, mean excess 1.29% / 1.34%.
 * Tables A13 (per-release MUE ledger) and A14 (criterion net time by scope size) move
   from the body to `docs/appendix-A.pdf`, which keeps the body at 12 pages with
   references starting on page 13.

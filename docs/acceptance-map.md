@@ -399,7 +399,7 @@ Calibration quarter, later (held-out) quarter and the 23-process leave-one-out a
 
 **Input**
 
-- `exp/out/m6_scopes.json`  sha256 `2e0a715b54d23b37fafef24e77fdc9f3d969a8088a2388af4f2bdf5b35115bb8`  20,955 B
+- `exp/out/m6_scopes.json`  sha256 `c745a088de4b99235508a5ce7a5b741d35783ed191303ab3f7fda38730c094b8`  23,227 B
 - `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
 - `exp/out/e1_sdud_expanded.json`  sha256 `68acbea8aa1f432b023b3506e29d9ab37feaecea83a81307603e9f4ccd71ec1d`  102,679 B
 - `exp/out/e1_dme_A4238.json`  sha256 `68e311c4b469f606135f3a18fc1c3a2a77a61b16b7fdf45923f76f8d30816df1`  935 B
@@ -415,12 +415,12 @@ python exp/reconcile_tables.py
 
 **Output**
 
-- `exp/out/m6_scopes.json`  sha256 `2e0a715b54d23b37fafef24e77fdc9f3d969a8088a2388af4f2bdf5b35115bb8`  20,955 B
+- `exp/out/m6_scopes.json`  sha256 `c745a088de4b99235508a5ce7a5b741d35783ed191303ab3f7fda38730c094b8`  23,227 B
 - `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
 
-**Check.** assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/18, fresh block 12/12) and reconcile_tables.py exit 0
+**Check.** assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/20 each and 17/20 both, fit column in_fit/n_in_fit = 15, fresh block 12/12) and reconcile_tables.py exit 0
 
-The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file.
+The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Table 8.
 
 ## Table 9 - the six scalars at 412,875 rows (Sect. 6.6)
 

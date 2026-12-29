@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Pin one release record: tag -> commit -> archive bytes -> SHA-256 -> build command.
 
-Run after tagging:  python tools/release_record.py v1.0-pvldb20-r75
+Run after tagging:  python tools/release_record.py v1.0-pvldb20-r76
 It writes docs/RELEASE.txt. The archive it hashes is the one `git archive` makes
 from that tag, so the record, the tree and the ZIP the release page serves are
 three views of one object; if they disagree, the release page is stale.
@@ -22,7 +22,7 @@ def git(*args):
 
 
 def main():
-    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r75'
+    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r76'
     commit = git('rev-parse', tag + '^{commit}')
     tree = git('rev-parse', tag + '^{tree}')
     subject = git('log', '-1', '--format=%s', commit)
@@ -34,7 +34,7 @@ def main():
     sha = hashlib.sha256(data).hexdigest()
     txt = """Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r75.pdf, 13 pages, references start p.13
+paper        PVLDB20_EAB_BandRetrieval_r76.pdf, 13 pages, references start p.13
 tag          %s
 commit       %s
 tree         %s
@@ -44,9 +44,9 @@ archive bytes %d
 archive sha256 %s
 
 Build the paper against this tree:
-  cd docs/.. ; python build.py                     (pdflatex x3 + metadata stamp)
-  python exp/_r73_check.py                          (Overfull 0, 13 pages, refs on p.13)
-  pdflatex appendix-A.tex (twice) in docs/          (7 pages, Tables A1-A14)
+  cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
+  main.log: Overfull 0, 13 pages, references start p.13, abstract unchanged
+  pdflatex appendix-A.tex (twice) in docs/          (8 pages, Tables A1-A15)
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data

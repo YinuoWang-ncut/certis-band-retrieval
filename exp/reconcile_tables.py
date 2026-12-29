@@ -210,7 +210,7 @@ def main():
     for key, v in (("mean_excess_criterion", "1.29"), ("mean_excess_cutoff", "1.34")):
         if not eq(sm[key] * 100, v):
             diffs.append("Table 10 summary: %s %.4f vs %s" % (key, sm[key] * 100, v))
-    ok_blocks.append("Table 10 25 rows, daggers %s, scored 18 / 18, point 20 / 21" % ",".join(dag))
+    ok_blocks.append("Table 10 25 rows, daggers %s, scored 18 / 20 each and 17 / 20 both, point 20 / 21" % ",".join(dag))
 
     # ---- artifact Table A11 (7-NDC ledger) -------------------------------
     led = json.load(io.open(os.path.join(OUT, "m6_ndc_ledger.json"), encoding="utf-8"))
