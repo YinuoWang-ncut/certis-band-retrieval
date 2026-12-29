@@ -9,7 +9,7 @@ The whole tree in one command: `make verify` (= `python tools/audit.py` +
 `python reproduce.py --no-data`).  A file that is listed as an input and produced by
 this tree is the stored version the paper's numbers were read from.
 
-## Table 1 - the system ledger (Sect. II-C)
+## Table 1 - the system matrix (Sect. 2.3)
 
 **Grade.** ledger: no cell is a prediction
 
@@ -37,7 +37,7 @@ python exp/brin_same_instance.py
 
 The ledger names systems and instances.  The measured rows behind it live in the five records listed; PostgreSQL and DuckDB rows need those engines.
 
-## Table 2 - end to end, the 600-correction replay (Sect. VI-A)
+## Table 4 - end to end, the 600-correction replay (Sect. 6.1)
 
 **Grade.** measured on the task; the routed row is that archive's selector, not eq. (9)
 
@@ -45,7 +45,7 @@ The ledger names systems and instances.  The measured rows behind it live in the
 
 - `exp/prototype/w12/w12_results.json`  sha256 `9abd1e06d5a025a0155fb1f70b2a8eb765d66d5bc5f4e9e57138000ca3657a5c`  284,665 B
 - `exp/out/tab2_rerun.json`  sha256 `b7029b90d8c59b8bc1f4253f8151b7fcaddecf38cd80a96e38f4e33ba85b36ec`  878 B
-- `exp/out/tab2_main.json`  sha256 `8b00f1355bcdbc68169b7f51089f2d36c8b897af822d1ffbfb14bdfe2a7822c8`  1,105 B
+- `exp/out/tab2_main.json`  sha256 `53e41a6f3eef9e2d98cd346232e8dd31eaa0a923c521c29c659867d353fcb9ff`  1,188 B
 
 **Command**
 
@@ -56,14 +56,14 @@ python exp/e2e_repro.py      # re-runs the shipped tree: 42,111 flips, this host
 
 **Output**
 
-- `exp/out/tab2_main.json`  sha256 `8b00f1355bcdbc68169b7f51089f2d36c8b897af822d1ffbfb14bdfe2a7822c8`  1,105 B
+- `exp/out/tab2_main.json`  sha256 `53e41a6f3eef9e2d98cd346232e8dd31eaa0a923c521c29c659867d353fcb9ff`  1,188 B
 - `exp/out/tab2_rerun.json`  sha256 `b7029b90d8c59b8bc1f4253f8151b7fcaddecf38cd80a96e38f4e33ba85b36ec`  878 B
 
 **Check.** assert: exp/out/tab2_main.json, exp/out/tab2_rerun.json
 
 p50 columns (23.6 / 28.7 / 27.0 / 7,260 us) are the archive's, box 1, 996,298 lines; the flip count printed is the re-run's (42,111; the archive recorded 42,116).
 
-## Table 3 - one instance, four arms (Sect. VI-B)
+## Table 5 - one instance, four arms (Sect. 6.2)
 
 **Grade.** measured on the task
 
@@ -92,7 +92,7 @@ cd exp/path_r_h2h && python path_r_h2h.py   # the Rust harness, same instance
 
 Path R 9.5 us, band 13.7 us, IVM 137.2 us (deliver) and 153.4 us (certify) on the 436-row scope.
 
-## Table 4 - real correction streams, two families (Sect. VI-C)
+## Table 6 - real correction streams, two families (Sect. 6.3)
 
 **Grade.** corpus: 27 CMS releases, not redistributed (CPT content)
 
@@ -129,7 +129,7 @@ python exp/realband.py
 
 `data/manifest.json` is the version pin: file, url, bytes, sha256 of each release. Literature counts on the fetched files re-derive under `python reproduce.py`.
 
-## Table 5 - the two calibration tuples (Sect. VI-G)
+## Table 7 - the two calibration tuples (Sect. 6.4)
 
 **Grade.** measured on the task; two protocols, never mixed
 
@@ -156,7 +156,7 @@ python exp/fit_kappa_runs.py
 
 Recorded scan-first: 14.8 / 19.9 us, 11.3 / 25.6 ns -> kappa 0.441, dp 199. Order-controlled: 12.17 / 16.52 us, 7.31 / 34.11 ns -> kappa 0.214, dp 127.
 
-## Table 6 - six bare layouts and CERTIS (Sect. VI-C)
+## Artifact Table A4 - six bare layouts and the criterion (App. A)
 
 **Grade.** measured off the task: bare layouts, verification only
 
@@ -207,7 +207,7 @@ python exp/fig_decision.py
 
 2,940 (n, k) cells; 2,623 right (89.2%), 317 wrong; the wrong cells add 22.8 ms, 3.7% of the summed scope-recompute time (617.0 ms).
 
-## Fig. 2 - the density grid and the store-size confound (Sect. VI-G)
+## Artifact (not printed) - the density grid and the store-size confound
 
 **Grade.** measured on the task, left; the confound, right
 
@@ -235,7 +235,7 @@ python exp/fig_grid.py
 
 The band stops paying at density 0.02 / 0.14 / 0.09 for n = 2e4 / 1.5e5 / 4.1e5 rows, inside one store.
 
-## Sect. VI-E - the empty-band certificate on published aggregates
+## Sect. 6.5 - the empty-band certificate on published aggregates
 
 **Grade.** corpus: CY2024 physician-and-other-practitioners utilisation release, ~10 GB, not redistributed
 
@@ -264,7 +264,7 @@ python exp/units_bound.py    # corpus-free: reads the stored realband.json aggre
 
 13 of 98 upward moves certified empty on every observed group (codes 21085, G0465, 0562T); 10 of 426 ceiling tests pass, 416 inconclusive, 0 refused.
 
-## Sect. VI-F (r39) - end-to-end break-even (new)
+## Sect. 6.6 - end-to-end break-even
 
 **Grade.** measured on the task; re-times; one seeded store, nothing external
 
@@ -293,6 +293,183 @@ python tests/test_cross_batch.py
 **Check.** record (timings); assert (exp/out/cross_batch.json: passed 5, total 5)
 
 28 cells = 4 scopes x empty / masked / flip / mixed x sparse / dense, in one store of 3,253,957 rows built in-process (seed 31337); 4 arms + 4 stage clocks; one value edit rekeyed on both layouts; one-code index build. Bytes per cell, the ratio and its paired-bootstrap CI, the oracle regret, and closure (T_R vs R_ve + MAINT, T_B vs Q + B_ve + MAINT) are in the JSON.
+
+## Table 2 - bounds and the second microarchitecture (Sect. 2.3)
+
+**Grade.** ledger: one bound, one denominator, one repeat microarchitecture; no cell is a system result
+
+**Input**
+
+- `exp/ivm_h2h/raw_run1.json`  sha256 `918bac5811f3131cff3d461d27957dc9120daed09991b9ccc1d067610b73bd2c`  5,303 B
+- `exp/ivm_h2h/raw_run2.json`  sha256 `2c4e0bd837685af8c9469c15b82cd0374391db597309204d53d2981c40763547`  5,314 B
+- `exp/ivm_h2h/raw_run3.json`  sha256 `02cbedbf436c229e6822df450728a68de613719e330072d424ad1f4a6253805b`  5,244 B
+- `exp/ivm_h2h/ivm_h2h.json`  sha256 `2b19b4216f9b8bb4848736c7ecabc8243489062d4682e93e56b3d88ea29ba2aa`  2,290 B
+- `exp/path_r_h2h/path_r_h2h.json`  sha256 `95032fb3768b8a5b3a6b3f532437b6e8261b4555740e11c65b86a6cd83d198e9`  1,533 B
+
+**Command**
+
+```
+cd exp/ivm_h2h && cargo run --release   # 3 runs of 150 corrections, one worker
+python exp/ivm_h2h/aggregate.py
+cd exp/path_r_h2h && python path_r_h2h.py
+```
+
+**Output**
+
+- `exp/ivm_h2h/ivm_h2h.json`  sha256 `2b19b4216f9b8bb4848736c7ecabc8243489062d4682e93e56b3d88ea29ba2aa`  2,290 B
+- `exp/path_r_h2h/path_r_h2h.json`  sha256 `95032fb3768b8a5b3a6b3f532437b6e8261b4555740e11c65b86a6cd83d198e9`  1,533 B
+
+**Check.** record (shipped); needs a Rust toolchain to re-time
+
+The oracle row is the headroom bound of a candidate index, not a system; the second microarchitecture is the three-run repeat on both machines behind the direction reported in Table 5.
+
+## Table 3 - notation (Sect. 2)
+
+**Grade.** ledger: no measured value in the table
+
+**Input**
+
+
+**Command**
+
+```
+(none: the table is notation only; every symbol is defined at first use in the text)
+```
+
+**Output**
+
+
+**Check.** no number to reproduce; the symbols match the definitions in Sects. 3 and 4
+
+Printed in Sect. 2 so that one page can be read as a single worked example in Sect. 6.4.
+
+## Table 8 - the tail of the decision distribution (Sect. 6.4)
+
+**Grade.** measured on the task, derived from the 23 stored process logs
+
+**Input**
+
+- `exp/out/p2_r6_tail.json`  sha256 `05093187035934fd06f80ffae58b663942461e0aaf258bf21e0c66daa9acb1fd`  2,091 B
+- `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
+
+**Command**
+
+```
+python exp/p2_r6_tail.py      # reads the stored 23 logs; no timing
+python exp/reconcile_tables.py  # survives only if Tables 8-10 match the printed PDF
+```
+
+**Output**
+
+- `exp/out/p2_r6_tail.json`  sha256 `05093187035934fd06f80ffae58b663942461e0aaf258bf21e0c66daa9acb1fd`  2,091 B
+- `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
+
+**Check.** assert: python exp/reconcile_tables.py exits 0 on the r73 PDF
+
+Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-2,000 bucket are the two rows quoted in Sect. 6.4 and in the minor m5 sentence.
+
+## Table 9 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
+
+**Grade.** measured on the task, derived from the same 23 stored logs
+
+**Input**
+
+- `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
+- `exp/out/heldout_cms.json`  sha256 `c6f8284d0a79b1eed5fbbddcf8fd1e36edaf8920a046a23b0a20cc3613f37044`  5,914 B
+
+**Command**
+
+```
+python exp/reconcile_tables.py
+python exp/heldout_cms.py      # re-reduces the held-out quarter from the stored logs
+```
+
+**Output**
+
+- `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
+- `exp/out/heldout_cms.json`  sha256 `c6f8284d0a79b1eed5fbbddcf8fd1e36edaf8920a046a23b0a20cc3613f37044`  5,914 B
+
+**Check.** assert: reconcile_tables.py; the three baselines are fixed before the later quarter is read
+
+Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption.
+
+## Table 10 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
+
+**Grade.** corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json
+
+**Input**
+
+- `exp/out/m6_scopes.json`  sha256 `2e0a715b54d23b37fafef24e77fdc9f3d969a8088a2388af4f2bdf5b35115bb8`  20,955 B
+- `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
+- `exp/out/e1_sdud_expanded.json`  sha256 `68acbea8aa1f432b023b3506e29d9ab37feaecea83a81307603e9f4ccd71ec1d`  102,679 B
+- `exp/out/e1_dme_A4238.json`  sha256 `68e311c4b469f606135f3a18fc1c3a2a77a61b16b7fdf45923f76f8d30816df1`  935 B
+- `exp/out/e1_dme_boundary.json`  sha256 `a698538af7da1e50ef84b2b654e0420ac7469f5e9f080f511abdfcad1ee986cb`  3,185 B
+
+**Command**
+
+```
+python exp/m6_scopes.py       # relative paths; writes exp/out/m6_scopes.json
+python exp/m6_ndc_ledger.py
+python exp/reconcile_tables.py
+```
+
+**Output**
+
+- `exp/out/m6_scopes.json`  sha256 `2e0a715b54d23b37fafef24e77fdc9f3d969a8088a2388af4f2bdf5b35115bb8`  20,955 B
+- `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
+
+**Check.** assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/18, fresh block 12/12) and reconcile_tables.py exit 0
+
+The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file.
+
+## Table 11 - the six scalars at 412,875 rows (Sect. 6.6)
+
+**Grade.** measured on the task; the second host T9 and the repeat host R-host
+
+**Input**
+
+- `exp/out/e2e_breakeven.json`  sha256 `7b487808af9b422c02907a7e7ff4e6f2362df4db6339281f5476e78b25ab411b`  272,878 B
+- `exp/out/e2e_breakeven_p1.json`  sha256 `ac513b4da4e08442e05f344822462cd473b33052fdc9635dd009be1eca51a4f3`  319,207 B
+- `exp/out/e2e_breakeven_p2.json`  sha256 `97fb36fceb907550cab00301aaa54580219b6832573ab109c5fda1d2125b0bea`  319,302 B
+- `exp/out/e2e_breakeven_p3.json`  sha256 `0cc5600092d744bdd1261f01e8f194ece07af94d2924e0009e39eae1e2206f6c`  319,195 B
+- `exp/e2e_breakeven.py`  sha256 `3c7442280533c637b23e1463e37e0ef481ad8d11099c8a509f58190d133430c9`  33,861 B
+
+**Command**
+
+```
+python exp/e2e_breakeven.py all --processes 3 --reps 60 --stage-reps 40
+```
+
+**Output**
+
+- `exp/out/e2e_breakeven.json`  sha256 `7b487808af9b422c02907a7e7ff4e6f2362df4db6339281f5476e78b25ab411b`  272,878 B
+
+**Check.** record (re-times); the stored JSON is what the caption quotes
+
+Every cell is one ratio of the store-wide scan on the named host; the caption names T9 and R-host so the ceil column can be compared across hosts.
+
+## Fig. 2 - the five stages of one correction (Sect. 5)
+
+**Grade.** schematic: the stages of the shipped prototype, no measured number in the figure
+
+**Input**
+
+- `exp/masked_pipeline.py`  sha256 `6d8c9b528eb6cf3cfed8555cba67ce8945d76754bda878e9d653da75f3cf1194`  24,724 B
+- `exp/out/masked_pipeline.json`  sha256 `2fa661fb20e1a5a05d1d236c66c9485c20eea0efba6eb19ea5277a7912084ad6`  29,315 B
+
+**Command**
+
+```
+(no data command: the figure is drawn from the prototype's own pipeline; the timings of the stages are Table 4)
+```
+
+**Output**
+
+- `exp/out/masked_pipeline.json`  sha256 `2fa661fb20e1a5a05d1d236c66c9485c20eea0efba6eb19ea5277a7912084ad6`  29,315 B
+
+**Check.** schematic; the timings of the stages are in Table 4 and the masked_pipeline.json record
+
+Placed in Sect. 5 so the reader can see where the certificate is issued; it prints no number.
 
 ---
 

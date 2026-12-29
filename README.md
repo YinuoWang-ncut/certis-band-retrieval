@@ -2,9 +2,15 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release tree `v1.0-pvldb20` (`CHANGELOG.md`), the tree the PVLDB submission's numbers were produced
+Release tree `v1.0-pvldb20-r74` (`CHANGELOG.md`), the tree the PVLDB submission's numbers were produced
 from. MIT for the code, not for the CMS data; the synthetic corpus this tree
-ships is ours and is released under the same terms as the code. One row per
+ships is ours and is released under the same terms as the code. This tag (`v1.0-pvldb20-r74`) supersedes the earlier `v1.0-pvldb20` and `v1.0-pvldb20-r73`
+release assets. If `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different
+interval than the paper's Table 10 (20/25, cutoff 21/25, 12/12 fresh, acc. diff CI [-0.16, +0.08]),
+that copy predates r71 and is not this release; `docs/acceptance-map.md` prints the sha256 of the
+file in this tree so the two can be compared without running anything.
+
+One row per
 claim, with the script and the output it is checked against:
 [`docs/claim-to-code.md`](docs/claim-to-code.md). What a green run prints:
 [`docs/EXPECTED_OUTPUT.txt`](docs/EXPECTED_OUTPUT.txt).
@@ -704,14 +710,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r74` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r74 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

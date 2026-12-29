@@ -1,3 +1,21 @@
+## r74 (2026-12-29) — isolated cold-read r73 (80.6/100, 0 fatal, FM1-FM5, minor m1-m7)
+* Release sync (FM1, FM2, PR7): the tag `v1.0-pvldb20-r74` is the first release whose shipped files
+  equal the r73 paper. The earlier `v1.0-pvldb20` (and `v1.0-pvldb20-r73`) assets carried an older
+  `exp/out/m6_scopes.json`, which is why a reader of those zips saw a 22/25 summary. The shipped file
+  is unchanged since r71 and prints criterion 20/25, cutoff 21/25, unambiguous 18/18, fresh block 12/12
+  (three NDCs x four shapes, one ambiguous cell 55111025860/heavy), mean excess 1.29% vs 1.34%,
+  acc. diff CI [-0.16, +0.08], scope-regret CI [-0.015, +0.019], cluster CI [-0.16, +0.105] /
+  [-0.014, +0.023] over 11 clusters. `exp/m6_scopes.py` uses paths relative to the tree root
+  (`HERE`/`OUT_DIR`); `data/fetch.py` needs only `data/manifest.json` for the 27 CMS files.
+* m6: `tools/acceptance_map.py` rewritten to the r73 numbering — Table 1 system matrix, Table 2
+  bounds and second microarchitecture, Table 3 notation, Tables 4-7 as printed, Tables 8-11
+  (tail, baselines, 25 external scopes, six scalars at 412,875 rows), Fig. 1 decision map, Fig. 2
+  five stages; artifact-only items are marked as not printed. `docs/acceptance-map.md` regenerated
+  (17 items, 0 files missing).
+* The paper-side changes of this round (FM3 replay medians, FM4 promised metrics removed, FM5 anchor
+  numbers, SD1 wording, GA3 host labels, m2-m5) live in the manuscript only; no number in this tree
+  changed, and `exp/reconcile_tables.py` still exits 0 on the r73 PDF.
+
 ## r73 (2026-12-29) — isolated cold-read r72 (72.0/100, PA2, F-1, FM-1..3)
 * P2-3: exp/reconcile_tables.py (also a step of reproduce.py --no-data)
   reconciles Tables 8, 9 and 10 cell by cell against exp/out/paper_tables.json
