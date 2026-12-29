@@ -1,0 +1,23 @@
+Release record (one object, three views)
+
+paper        PVLDB20_EAB_BandRetrieval_r75.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r75
+commit       d3af1b35f479c1396a4ba18c4132160ecd2a983a
+tree         21f6f76403bfdf5d59b003bb9bd57427b1281148
+subject      r75: definition covers state, adjudication unit at line level, engine stage split
+archive      certis_v1.0-pvldb20-r75.zip
+archive bytes 4794031
+archive sha256 a5705ecdc556565b3921f30bd75794ee847b91e25635c422362e9dd51ea3d030
+
+Build the paper against this tree:
+  cd docs/.. ; python build.py                     (pdflatex x3 + metadata stamp)
+  python exp/_r73_check.py                          (Overfull 0, 13 pages, refs on p.13)
+  pdflatex appendix-A.tex (twice) in docs/          (7 pages, Tables A1-A14)
+
+Verify the tree without the CMS data:
+  python reproduce.py --no-data
+  python exp/reconcile_tables.py
+  python tools/acceptance_map.py                    (17 items, 0 missing files)
+
+The commit that carries this file is one commit after the tag; its only change is
+this file, so tag tree + docs/RELEASE.txt = the record commit's tree.
