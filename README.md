@@ -17,6 +17,13 @@ The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
 (`exp/out/engine_refit.json`), and the seven-layout fitting table.
 
+Reproducing Table 10 (external scopes). `python exp/m6_scopes.py` reads the five
+timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
+`e1_sdud.json`, `e1_sdud_expanded.json`, `e1_sdud_fresh.json`) and writes
+`exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
+DME in-sample refit, and the 12-scope fresh set). `python exp/p2_1_loo_refit.py`
+recomputes the leave-one-process-out column of Table 9 from the 23 replay logs.
+
 Table numbers. Everything below is referenced to the submitted PDF (r73):
 Table 8 is the criterion net time by scope size (tail buckets, 13,800
 leave-one-process-out decisions; `exp/out/p2_r6_tail.json`), Table 9 the
