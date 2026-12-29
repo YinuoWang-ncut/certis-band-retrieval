@@ -17,7 +17,7 @@ The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
 (`exp/out/engine_refit.json`), and the seven-layout fitting table.
 
-Table numbers. Everything below is referenced to the submitted PDF (r72):
+Table numbers. Everything below is referenced to the submitted PDF (r73):
 Table 8 is the criterion net time by scope size (tail buckets, 13,800
 leave-one-process-out decisions; `exp/out/p2_r6_tail.json`), Table 9 the
 three baselines per calibration set, Table 10 the 25 external scopes

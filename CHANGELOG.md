@@ -1,3 +1,29 @@
+## r73 (2026-12-29) — isolated cold-read r72 (72.0/100, PA2, F-1, FM-1..3)
+
+* F-1 (path A, narrowed scope): §1.2 and §6.4 are rewritten on one frozen
+  tuple. On the 25 external scopes (4 DME, 21 SDUD) the frozen inequality
+  (kappa 0.21433, dp 127.397, Table 7 record 2) is right on 20/25 against
+  21/25 for cutoff 0.25; mean excess 1.29% vs 1.34%; 5 intervals span 1, on
+  the 20 non-ambiguous scopes both rules are 18/20. Scope bootstrap acc diff
+  [-16,+8] points, regret saving [-1.5,+1.9]%; 11-cluster bootstrap
+  [-16,+11] and [-1.4,+2.3]% (exp/out/m6_scopes.json). The DME scopes are an
+  in-sample illustration (their own fitted tuple, 17/21 SDUD).
+* P2-1: independent fresh set exp/out/e1_sdud_fresh.json (3 new SDUD NDCs x
+  4 densities, 12 scopes): both rules 12/12, mean excess 0.00%, 1 ambiguous.
+* FM-1: leave-one-process-out refits are now recomputed in
+  exp/p2_1_loo_refit.py from the 23 replay logs (exp/out): 82.3% over 13,800
+  decisions, 2,437 errors, regret 5.571%, net time +0.42%, 95% CI 81.0-83.7
+  (process bootstrap), per-fold 77.8-88.7; the pooled refit gives 82.35% and
+  2,436 errors. Table 9's last column is labelled leave-one-process-out.
+* FM-2: 25-scope table regenerated from the portable exp/m6_scopes.py; per
+  cell 95% interval added (3-process range for DME, shape envelope for SDUD),
+  dagger marks an interval spanning 1; legacy hard-coded exp/out scope
+  scripts removed from the tree; all inputs committed.
+* Ties: exact ties (t_B=t_R, both correct) 1/5,400 and 4/13,800, replacing
+  the earlier 7/15,600.
+* §1.2, §6.4, §6.5, §7 and Conclusion aligned to 25/20/21 and to the fresh
+  12/12; prose compressed in eleven passes to keep 13 pages.
+* Abstract unchanged. 13 pages, references on p13, no overfull box.
 ## r72 (2026-12-29) — isolated cold-read R6–R10 (P2)
 
 * R6: `exp/p2_r6_tail.py` -> `exp/out/p2_r6_tail.json`, 13,800 leave-one-
