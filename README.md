@@ -23,6 +23,8 @@ timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
 `exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
 DME in-sample refit, and the 12-scope fresh set). `python exp/p2_1_loo_refit.py`
 recomputes the leave-one-process-out column of Table 9 from the 23 replay logs;`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 10 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
+One-key reconciliation of Tables 8-10: `python exp/reconcile_tables.py` re-runs `exp/p2_r6_tail.py`, `exp/m6_scopes.py` and `exp/m6_ndc_ledger.py`, recomputes the four size buckets, the four baselines on the three calibration sets (5,400 / 1,800 / 13,800, ties 1 / 3 / 4) and all 25 external scopes from the shipped replay logs, and compares every printed cell (n, k/n, B/R, 95% interval, check / cross / dagger symbols, the five dagger scopes, 20-21 of 25, 18 / 18 scored, mean excess 1.29% / 1.34%, 11 clusters, the 7-NDC ledger) with `exp/out/paper_tables.json`, the transcription of the submitted PDF. Any moved number is listed and the exit status is 1. It is also a step of `reproduce.py --no-data`.
+
 
 Table numbers. Everything below is referenced to the submitted PDF (r73):
 Table 8 is the criterion net time by scope size (tail buckets, 13,800
@@ -45,6 +47,7 @@ and "Tab. 9 / second programme" as "Appendix Table A1".
 python -m pip install -r requirements.txt
 python reproduce.py --synthetic   # <1 s: the five stages on the shipped corpus
 python reproduce.py --no-data     # 94 s: every corpus-independent number
+python exp/reconcile_tables.py   # ~7 s: Tables 8-10 cell by cell
 python data/fetch.py              # 27 files, ~250 MB, verifies SHA-256
 python reproduce.py               # everything, the corpus blocks included
 ```

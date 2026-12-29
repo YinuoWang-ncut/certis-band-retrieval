@@ -309,6 +309,17 @@ def main():
     ok &= run("store_size", [PY, os.path.join("exp", "store_size.py"),
                              "--out", os.path.join("exp", "out", "_repro_store_size.json")], ROOT)
 
+    # Tables 8-10, one key.  Recomputes the four scope-size buckets (Table 8),
+    # the four baselines on the three calibration sets (Table 9) and the 25
+    # external scopes with m6_scopes.json (Table 10) from the shipped replay
+    # logs, and checks every printed cell against exp/out/paper_tables.json
+    # (the transcription of the submitted PDF).  No timing and no corpus, so it
+    # runs in both modes; the two producers it re-runs are deterministic.
+    print("\n" + "=" * 72)
+    print("Tables 8-10 and m6_scopes.json, one key -- no corpus needed")
+    print("=" * 72)
+    ok &= run("reconcile_tables", [PY, os.path.join("exp", "reconcile_tables.py")], ROOT)
+
     print("\n" + "=" * 72)
     print("Sect. V-D, the 600 corrections under both protocols -- no corpus needed")
     print("=" * 72)
