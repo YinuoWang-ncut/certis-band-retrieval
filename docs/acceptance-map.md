@@ -396,7 +396,7 @@ python exp/table7_ci.py        # 95% process bootstrap over the 23 LOO processes
 
 Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file).
 
-## Table 8 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
+## Table 9 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
 
 **Grade.** corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json
 
@@ -425,7 +425,7 @@ python exp/reconcile_tables.py
 
 The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Table 8.
 
-## Table 9 - the six scalars at 412,875 rows (Sect. 6.6)
+## Table 10 - the six scalars at 412,875 rows (Sect. 6.6)
 
 **Grade.** measured on the task; the second host T9 and the repeat host R-host
 

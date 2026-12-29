@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r80.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r80`; archive =
-`certis_v1.0-pvldb20-r80.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r81.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r81`; archive =
+`certis_v1.0-pvldb20-r81.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,7 +12,7 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` and `v1.0-pvldb20-r77`. If
+`v1.0-pvldb20-r76` through `v1.0-pvldb20-r80`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20/25, cutoff 21/25, each rule 18/20 scored and both
 17/20, 12/12 fresh,
@@ -33,15 +33,15 @@ The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
 (`exp/out/engine_refit.json`), and the seven-layout fitting table; Tables A7-A11 add the dev/test grid-search refit, the leave-one-process-out margin bins, calibration and regret CDF, and the seven-NDC SDUD ledger (`exp/m6_ndc_ledger.py` -> `exp/out/m6_ndc_ledger.json`).
 
-Reproducing Table 8 (external scopes). `python exp/m6_scopes.py` reads the five
+Reproducing Table 9 (external scopes). `python exp/m6_scopes.py` reads the five
 timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
 `e1_sdud.json`, `e1_sdud_expanded.json`, `e1_sdud_fresh.json`) and writes
 `exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
-DME in-sample refit, the 12-scope fresh set, and the fit column of Table 8:
+DME in-sample refit, the 12-scope fresh set, and the fit column of Table 9:
 `fit_sets` / `in_fit` per scope, `n_in_fit` = 15 in the summary). `python exp/p2_1_loo_refit.py`
 recomputes the leave-one-process-out column of Table 9 from the 23 replay logs; `python exp/table7_ci.py`
 rebuilds the 95% process-bootstrap brackets of Table 7 (2,000 resamples over the 23 processes) and
-the 2,940-cell paired difference interval of Sect. 6.4 (`exp/out/table7_ci.json`);`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/table480_cutoff.py`` rebuilds the 480-cell calibration grid behind the cutoff s = 0.25 (artifact Table A16, `exp/out/grid480.json`). ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 10 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
+the 2,940-cell paired difference interval of Sect. 6.4 (`exp/out/table7_ci.json`);`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/table480_cutoff.py`` rebuilds the 480-cell calibration grid behind the cutoff s = 0.25 (artifact Table A16, `exp/out/grid480.json`). ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 9 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
 Two accounting notes (r78). *Net time* in Sect. 6.4 charges the probe only on
 decisions the criterion routes to the band: sum T_chosen - sum T_R as a share of
 sum T_R is +1.1% on calibration (+0.9% held-out, +0.4% LOO). Deployment routers
@@ -51,6 +51,18 @@ held-out quarter (`exp/out/heldout_cms.json`, median of runs, summed over
 processes). Table 7's leave-one-out counts are those of `exp/out/table7_ci.json`;
 the pass logged in `exp/out/p2_1_lopo_calibration.json` prints the criterion at
 82.333% (2,438 misroutes, one more than the printed 2,437) and is not the source.
+
+What r81 changed (r80 cold read). FM-1 adds Table 8: the two held-out populations
+(2,940 cells vs 13,800 decisions) reconcile cutoff 0.25 at 88.0% and 52.8%, with the
+three evaluation objects named in its lower panel (exp/heldout_reconcile.py ->
+exp/out/heldout_reconcile.json). FM-2 corrects the 401-row router claim; FM-3 explains
+why the two-parameter inequality is a replay-instrument model; FM-4 adds paired
+process-cluster regret differences to the last row of Table 7 (exp/table7_ci.py ->
+exp/out/table7_ci.json); FM-5 adds a roadmap, plain definitions of n, k, dp, n0 and a
+two-population paragraph; 11 minor items (kappa 0.2143318, 0.90x verification-only,
+Table A9 Platt in-sample, Theorem 4.7(c) cross-reference, deduplicated r61/r63 refs,
+split |D| range, 16.7-million-row store, mean wording, 394-row antecedent) are landed.
+Body remains 13 pages with references on p.13, Overfull 0; appendix 9 pages, Overfull 0.
 
 What r80 changed (B1). The full 12-cell SQLite durability-on counterfactual (journal DELETE,
 synchronous FULL; 3 processes x 30 paired repetitions per cell, random arm order, checks
@@ -759,14 +771,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20-r80` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r81` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20-r80 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r81 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

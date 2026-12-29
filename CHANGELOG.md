@@ -1,3 +1,22 @@
+## r81 (2026-12-29) - r80 cold read
+
+* FM-1: Table 8 reconciles the 2,940-cell grid (cutoff 88.0%) and 13,800 replay
+  decisions (52.8%) by scope-size weighting; lower panel names the three evaluation
+  objects; new exp/heldout_reconcile.py -> exp/out/heldout_reconcile.json.
+* FM-2: 401-row sentence separates Table 4 (+14.1%), probe-inclusive router (25.0 vs
+  14.1 us) and rule (9) coinciding with scope (Table A14, net 0.00%).
+* FM-3: engine section states the two-parameter inequality is a replay-instrument
+  model (B-tree probe, shared COMMIT, set-based UPDATE) with Table A12 stage clocks.
+* FM-4: Table 7 last row reports paired process-cluster regret differences and 95%
+  CIs for calibration, held-out and 23-process LOO (+1.09 [0.91,1.26], +0.93
+  [0.82,1.18], +0.42 [0.22,0.64] points of sum T_R); exp/table7_ci.py regenerates.
+* FM-5: roadmap in 1.1, plain definitions of n/k/dp/n0, two-population paragraph,
+  shorter dense passages; body 13 pages, refs p.13, Overfull 0; appendix 9 pages.
+* Minors: external-scopes caption tag r80; 0.90x verification-only; Table 10 caption
+  kappa 0.2143318; Theorem 4.7(c) in appendix; Table A9 Platt in-sample; r61/r63
+  removed and citations remapped; |D| split; 16.7-million-row store; mean wording;
+  394-row equation antecedent; y_r unified to v_r.
+
 ## r80 (2026-12-29) - B1: all 12 SQLite durability-on cells surfaced
 
 * B1 closed with the existing full counterfactual `exp/sqlite_durability.py` ->

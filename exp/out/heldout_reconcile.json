@@ -1,0 +1,51 @@
+{
+ "cells_2940": {
+  "n": 2940,
+  "n_median": 1024.0,
+  "n_q25": 256.0,
+  "n_q75": 8192.0,
+  "n_min": 64.0,
+  "n_max": 65536.0,
+  "share_n_lt594": 0.4387755102040816,
+  "k_over_n_median": 0.365234375,
+  "k_over_n_q25": 0.03125,
+  "k_over_n_q75": 3.75,
+  "share_k_over_n_lt025": 0.4326530612244898,
+  "band_win_pct": 46.29251700680272,
+  "cutoff_right_pct": 87.99319727891157,
+  "criterion_right_pct": 89.21768707482994,
+  "small": {
+   "n": 1290,
+   "share": 0.4387755102040816,
+   "share_k_over_n_lt025": 0.19534883720930232,
+   "band_win_pct": 22.945736434108525,
+   "cutoff_right_pct": 87.13178294573643,
+   "criterion_right_pct": 86.89922480620154
+  }
+ },
+ "replay_13800": {
+  "n": 13800,
+  "n_median": 401.0,
+  "n_q25": 300.0,
+  "n_q75": 3566.0,
+  "n_min": 272.0,
+  "n_max": 5731.0,
+  "share_n_lt594": 0.6683333333333333,
+  "k_over_n_median": 0.30312126804907175,
+  "k_over_n_q25": 0.023712992361763986,
+  "k_over_n_q75": 0.33901750248262164,
+  "share_k_over_n_lt025": 0.4533333333333333,
+  "band_win_pct": 14.21014492753623,
+  "cutoff_right_pct": 52.77536231884058,
+  "criterion_right_pct": 82.33333333333334,
+  "small": {
+   "n": 9223,
+   "share": 0.6683333333333333,
+   "share_k_over_n_lt025": 0.486284289276808,
+   "band_win_pct": 6.212729046947848,
+   "cutoff_right_pct": 50.298167624417225,
+   "criterion_right_pct": 93.78727095305214
+  }
+ },
+ "note": "cells: 2,940 (n,k) points from H1-H3 of the held-out generator, 6 bare layouts, each scored with the layout's fit on instance F; replay: 23 process logs x 600 decisions, criterion scored with the leave-one-process-out fold tuple, cutoff k/n < 0.25 on both."
+}

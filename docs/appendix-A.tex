@@ -314,7 +314,7 @@ $\geq0.08$ & 1{,}384 & 597 & 43.1\,[40.5, 45.8] & 100.0 \\
 % ---- Table A9: calibration ----
 \begin{table}[h]
 \centering
-\caption{Leave-one-process-out calibration of the margin score $x=m/n$ (label $y=1[t_B<t_R]$, base rate 14.21\%). Top: fit quality. Bottom: the ten isotonic bins (mean predicted probability vs observed rate, Wilson 95\% interval). Platt: $\mathrm{sigmoid}(a+bx)$, $a=-1.140$, $b=3.159$, fitted on all 13,800 decisions.}
+\caption{Leave-one-process-out calibration of the margin score $x=m/n$ (label $y=1[t_B<t_R]$, base rate 14.21\%). Top: fit quality. Bottom: the ten isotonic bins (mean predicted probability vs observed rate, Wilson 95\% interval). Platt: $\mathrm{sigmoid}(a+bx)$, $a=-1.140$, $b=3.159$, an in-sample fit on all 13,800 decisions (not leave-one-process-out); isotonic is the leave-one-process-out row.}
 \label{tab:A9}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -532,7 +532,7 @@ java int & 80 & 69 & 95.0\% & 0.500 (98.8\%) \\
 \end{tabular}
 \end{table}
 
-\subsection*{Moment relaxation behind Theorem 4.4(c)}
+\subsection*{Moment relaxation behind Theorem 4.7(c)}
 Fixing the candidate population $A_r$ and its mean $\bar v$ gives a linear program with two moment constraints, so an optimum is an extreme point: three atoms would admit a mass shift preserving both. With $a$ in the band and $b$ outside, $\bar v=pa+(1-p)b$ for $pM$ rows on $a$, so $p=(b-\bar v)/(b-a)$ is maximal when $a$ is the band edge nearest $\bar v$ and $b$ the support end beyond it; for $\bar v$ in the band the degenerate atom gives $k=M$. The half-open convention costs one atom on the upper side: a supremum, not a maximum. The largest candidate count of a fixed finite instance and this moment relaxation are different problems, and only the second is solved in the main text.
 
 \subsection*{Batch means and half-widths behind Table 4}

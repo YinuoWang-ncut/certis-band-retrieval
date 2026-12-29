@@ -31,6 +31,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 SEED = 20261229
 NREP = 2000
+FROZEN = (0.21433178912801265, 127.39693895502255)
 
 
 def load(pat):
@@ -68,6 +69,28 @@ def per_process(runs, folds, policy):
     return np.array(rows)
 
 
+def paired_regret(runs, folds, S=None):
+    """Process-cluster paired bootstrap of criterion minus always-R regret (% of sum T_R)."""
+    rc = per_process(runs, folds, "criterion")
+    rr = per_process(runs, folds, "always-R")
+    R = len(runs)
+    rng = np.random.default_rng(SEED + 7)
+    S = np.stack([rng.integers(0, R, R) for _ in range(NREP)])
+    reg_c = rc[:, 2].sum() / rc[:, 3].sum() * 100
+    reg_r = rr[:, 2].sum() / rr[:, 3].sum() * 100
+    diffs = []
+    for s in S:
+        dc = rc[s, 2].sum() / rc[s, 3].sum() * 100
+        dr = rr[s, 2].sum() / rr[s, 3].sum() * 100
+        diffs.append(dc - dr)
+    diffs = np.asarray(diffs)
+    return dict(criterion_reg=float(reg_c), always_r_reg=float(reg_r),
+                diff=float(reg_c - reg_r),
+                diff_ci95=[float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))],
+                n_processes=R,
+                seed=SEED + 7, n_resamples=NREP)
+
+
 def pred(r, fold, policy):
     if policy == "always-R":
         return np.zeros(len(r["tR"]), bool)
@@ -103,6 +126,18 @@ def main():
             reg=float(reg0), reg_ci95=[float(np.percentile(Rs, 2.5)), float(np.percentile(Rs, 97.5))])
         print("%-11s acc %5.1f [%.1f, %.1f]  reg %5.2f [%.2f, %.2f]" % (
             policy, acc0, *out["loo"][policy]["acc_ci95"], reg0, *out["loo"][policy]["reg_ci95"]))
+
+    cal = load("veto_duel_rot_*.json")
+    held = load("heldout_rot_*.json")
+    out["paired_regret"] = dict(
+        calibration=paired_regret(cal, [FROZEN] * len(cal), S_reg),
+        heldout=paired_regret(held, [FROZEN] * len(held), S_reg),
+        loo=paired_regret(allr, folds, S_reg),
+    )
+    for k, v in out["paired_regret"].items():
+        print("paired regret %-11s crit %.2f minus always-R %.2f = %+.2f [%.2f, %.2f]" % (
+            k, v["criterion_reg"], v["always_r_reg"], v["diff"],
+            v["diff_ci95"][0], v["diff_ci95"][1]))
 
     # ---- held-out cells: criterion vs constant cutoff -------------------
     J = json.load(io.open(os.path.join(HERE, "n0_holdout", "n0_holdout.json"), encoding="utf-8"))

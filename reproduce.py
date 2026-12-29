@@ -319,6 +319,10 @@ def main():
     print("Tables 8-10 and m6_scopes.json, one key -- no corpus needed")
     print("=" * 72)
     ok &= run("reconcile_tables", [PY, os.path.join("exp", "reconcile_tables.py")], ROOT)
+    # r81 adds Table 8 (two held-out populations) and the paired regret row of
+    # Table 7; both are deterministic readers of the shipped records.
+    ok &= run("heldout_reconcile", [PY, os.path.join("exp", "heldout_reconcile.py")], ROOT)
+    ok &= run("table7_ci", [PY, os.path.join("exp", "table7_ci.py")], ROOT)
 
     print("\n" + "=" * 72)
     print("Sect. V-D, the 600 corrections under both protocols -- no corpus needed")
