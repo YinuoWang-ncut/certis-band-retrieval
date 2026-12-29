@@ -1,13 +1,13 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r80.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r80
-commit       c5556680cb9ba82f45c325962b86886f0dcd307b
-tree         499339cc46e9b5e36429035119a6c1d43c3e71e7
-subject      r80: B1 full 12-cell SQLite durability-on counterfactual in Sect. 6.6 and Table A17
-archive      certis_v1.0-pvldb20-r80.zip
-archive bytes 4845487
-archive sha256 44249b32b2d840bacfd2f779407c02ea790dfa78850e79f9f7f5d1e6ebc561b0
+paper        PVLDB20_EAB_BandRetrieval_r81.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r81
+commit       c47dd3a46f103535a2a78aa28c16b391982c64d6
+tree         eb2cb93f63b75d20cde73bb4ca2bddde1dd70690
+subject      r81: r80 cold-read revision (held-out reconciliation table, paired regret CIs, engine model fit, readability, 11 minors)
+archive      certis_v1.0-pvldb20-r81.zip
+archive bytes 4849901
+archive sha256 1b38b15daff44b6f433c246ee97b053bda38017f621a63f8207b87ec7a793920
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
