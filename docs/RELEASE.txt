@@ -1,23 +1,23 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r90.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r90
-commit       b78abc1ebd72d5cd3e098deb80babaf380b12f8a
-tree         d8b080e83869fa3ed3ae5bdec8ec08f4fa36f0b4
-subject      r90: abstract host-qualified; Table 5 process-cluster CI; Q_R sensitivity; captions
-archive      certis_v1.0-pvldb20-r90.zip
-archive bytes 4968010
-archive sha256 d91dbf59953e2e9358ebf976f9d54ee421c0611b49417f71b07f739ac940d3c1
+paper        PVLDB20_EAB_BandRetrieval_r91.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r91
+commit       2a87bbd7d5e0e6d2cea55a6f59df76d25c6d8fab
+tree         22acdf293ef1cce6186af199816e777279cbac47
+subject      r91: SNAP QC second public workload (Table 4); scope and compression; artifacts
+archive      certis_v1.0-pvldb20-r91.zip
+archive bytes 4983639
+archive sha256 ae27261447a10d258c44549e86612b5c017135842ea2e06502ca131ec7632af4
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
-  main.log: Overfull 0, 13 pages, references start p.13, abstract host-qualified
+  main.log: Overfull 0, 13 pages, references start p.13, abstract frozen; SNAP QC Table 4
   pdflatex appendix-A.tex (twice) in docs/          (12 pages, Tables A1-A24 + Sect. A.25 notes)
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data
   python exp/reconcile_tables.py
-  python tools/acceptance_map.py                    (21 items, 0 missing files)
+  python tools/acceptance_map.py                    (22 items, 0 missing files)
 
 The commit that carries this file is one commit after the tag; its only change is
 this file, so tag tree + docs/RELEASE.txt = the record commit's tree.
