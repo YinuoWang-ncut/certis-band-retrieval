@@ -2,12 +2,12 @@ Release record (one object, three views)
 
 paper        PVLDB20_EAB_BandRetrieval_r92.pdf, 13 pages, references start p.13
 tag          v1.0-pvldb20-r92
-commit       f3934fe50065b1775077cd1ed39cad631f43d5c3
-tree         7f6e4a5499287b88e8f7edb79e990ba28695c9a7
-subject      r92: free cutoff 0.25 baseline (8/12 per engine), term table and running example, per-ledger rates
+commit       f8747f2c044071f533860d3aac9524d9f082e6a1
+tree         1218acba2eb976117eeebe41b79bee575dc2fe28
+subject      r92 artifact: register all scripts, add claim rows, fix Table A11 totals
 archive      certis_v1.0-pvldb20-r92.zip
-archive bytes 4986666
-archive sha256 0089d98f6f2d20c837cc10c1e69a5453304f0ced4420c5da93b7a5045ec74226
+archive bytes 4989146
+archive sha256 379f6dad6ee9a6bd62337cd0c484d3d28b5e3a96112843f9f0dd5bb4f0aa6a07
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
