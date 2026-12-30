@@ -200,6 +200,89 @@ ROWS = {
         (H, "the same upload over HTTP; not part of reproduction"),
     "tools/acceptance_map.py":
         (H, "regenerates docs/acceptance-map.md: paper item -> input (sha256) -> command -> output"),
+    # ---- audit closure for r92: rows were absent from the manifest -------
+    "exp/heldout_reconcile.py":
+        (E, "Table 8 reconciliation of the 2,940 held-out cells and 13,800 replay decisions; asserted"),
+    "exp/reconcile_tables.py":
+        (E, "one-key reconciliation of Tables 8-10 and Appendix Table A11 against the printed PDF"),
+    "exp/table7_ci.py":
+        (E, "95% process bootstrap over the 23 leave-one-process-out processes for Table 7; asserted"),
+    "exp/engine_cutoff_agreement.py":
+        (H, "free cutoff 0.25 agreement 8/12 per engine; standalone check, not on the reproduce.py entry point"),
+    "exp/engine_loo.py":
+        (H, "leave-one-cell-out over the 12 engine cells per engine; standalone check, not on the entry point"),
+    "exp/stage_split.py":
+        (H, "stage split inside SQLite; standalone producer, not on the entry point"),
+    "exp/e1_sdud.py":
+        (H, "three-NDC SDUD whole-obligation timing block; standalone producer, not on the entry point"),
+    "exp/e1_sdud_fresh.py":
+        (H, "fresh SDUD scopes for the never-fit block; standalone producer, not on the entry point"),
+    "exp/e2_all_mue.py":
+        (H, "all-MUE timing producer retained for the appendix; not on the entry point"),
+    "exp/e2_all_mue_pos.py":
+        (H, "positive-only all-MUE timing producer retained for the appendix; not on the entry point"),
+    "exp/index_build_cost.py":
+        (H, "index build time and space producer; standalone check, not on the entry point"),
+    "exp/m6_ndc_ledger.py":
+        (H, "Table A11 per-NDC ledger producer; re-run by reconcile_tables.py, not directly by reproduce.py"),
+    "exp/m6_scopes.py":
+        (H, "25-scope external table producer; re-run by reconcile_tables.py, not directly by reproduce.py"),
+    "exp/p1_1_path_b.py":
+        (H, "path-B dev/test grid-search refit producer; standalone, not on the entry point"),
+    "exp/p1_4_sgen_boot.py":
+        (H, "second-generator bootstrap producer; standalone, not on the entry point"),
+    "exp/p2_1_calibration.py":
+        (H, "margin calibration producer; standalone, not on the entry point"),
+    "exp/p2_1_loo_refit.py":
+        (H, "leave-one-process-out refit producer; standalone, not on the entry point"),
+    "exp/p2_1_probe.py":
+        (H, "calibration exploratory probe; standalone, not on the entry point"),
+    "exp/p2_1_probe2.py":
+        (H, "calibration exploratory probe 2; standalone, not on the entry point"),
+    "exp/p2_1_tables.py":
+        (H, "Tables A8-A10 producer; standalone, not on the entry point"),
+    "exp/p2_2_dme_A4238.py":
+        (H, "DME A4238 transition producer; standalone, not on the entry point"),
+    "exp/p2_2_sdud_expand.py":
+        (H, "SDUD 4-NDC expanded pull producer; standalone, not on the entry point"),
+    "exp/p2_2_sdud_screen.py":
+        (H, "SDUD screening producer; standalone, not on the entry point"),
+    "exp/p2_2_sdud_secondpass.py":
+        (H, "SDUD second-pass producer; standalone, not on the entry point"),
+    "exp/p2_r6_tail.py":
+        (H, "Table 8 scope-size bucket producer; re-run by reconcile_tables.py, not directly by reproduce.py"),
+    "exp/qr_sensitivity.py":
+        (H, "Q_R sensitivity producer; standalone, not on the entry point"),
+    "exp/r85_units.py":
+        (H, "worker-level refit and leave-one-batch-out producer; standalone, not on the entry point"),
+    "exp/snapqc_pilot_bbce.py":
+        (H, "SNAP QC second public workload pilot; stored outputs kept, not on the entry point"),
+    "exp/table480_cutoff.py":
+        (H, "480-cell cutoff calibration grid producer; standalone, not on the entry point"),
+    "exp/table5_cluster.py":
+        (H, "Table 5 per-process cluster interval producer; standalone, not on the entry point"),
+    "exp/w12_ci.py":
+        (H, "W12 interval producer; standalone, not on the entry point"),
+    "exp/w12_full_ci.py":
+        (H, "W12 full interval producer; standalone, not on the entry point"),
+    "tests/test_dos_unit.py":
+        (H, "standalone unit test kept beside the suite; not called by reproduce.py"),
+    "tools/release_record.py":
+        (H, "writes docs/RELEASE.txt and the tag archive hash; not part of reproduction"),
+    "exp/_r75_amap.py":
+        (L, "r75 acceptance-map editing scratch; superseded, kept only for the audit trail"),
+    "exp/_r75_compress1.py":
+        (L, "r75 compression editing scratch; superseded, kept only for the audit trail"),
+    "exp/_r75_compress2.py":
+        (L, "r75 compression editing scratch; superseded, kept only for the audit trail"),
+    "exp/_r75_compress3.py":
+        (L, "r75 compression editing scratch; superseded, kept only for the audit trail"),
+    "exp/_r75_compress4.py":
+        (L, "r75 compression editing scratch; superseded, kept only for the audit trail"),
+    "exp/_r75_docs.py":
+        (L, "r75 documentation editing scratch; superseded, kept only for the audit trail"),
+    "exp/_r75_edits.py":
+        (L, "r75 manuscript editing scratch; superseded, kept only for the audit trail"),
 }
 
 disk = audit.disk_scripts()

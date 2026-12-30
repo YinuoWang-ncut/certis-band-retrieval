@@ -3,6 +3,13 @@
 # entry/corpus must be reachable from reproduce.py; provenance means a
 # stored run whose numbers expected.json pins; legacy is superseded.
 # prototype/ is excluded: a vendored driver tree, not part of the claim.
+exp/_r75_amap.py	legacy	r75 acceptance-map editing scratch; superseded, kept only for the audit trail
+exp/_r75_compress1.py	legacy	r75 compression editing scratch; superseded, kept only for the audit trail
+exp/_r75_compress2.py	legacy	r75 compression editing scratch; superseded, kept only for the audit trail
+exp/_r75_compress3.py	legacy	r75 compression editing scratch; superseded, kept only for the audit trail
+exp/_r75_compress4.py	legacy	r75 compression editing scratch; superseded, kept only for the audit trail
+exp/_r75_docs.py	legacy	r75 documentation editing scratch; superseded, kept only for the audit trail
+exp/_r75_edits.py	legacy	r75 manuscript editing scratch; superseded, kept only for the audit trail
 exp/alt600.py	entry	the 600-correction replay under both protocols; asserted, not re-timed
 exp/bigscope.py	provenance	bare paths at five scope sizes; its stored run is what V-D quotes
 exp/bootstrap_kappa.py	legacy	superseded as the paper's error bar; the paired interval replaced it
@@ -21,10 +28,16 @@ exp/cross_machine.py	provenance	the second box; needs a second machine, so store
 exp/degree.py	corpus	degree of the real edit set; needs data/mue and data/cms
 exp/delta.py	corpus	the published delta and the four things it does not determine
 exp/e1_dme_boundary.py	provenance	Table 9 and Sect. VI-F second-programme timing: DME Supplier Services MUE 4->6 move on three scopes, aggregate-derived claim lines, 3 processes x 60 paired reps; stored, needs the DME releases under CERTIS_DME
+exp/e1_sdud.py	helper	three-NDC SDUD whole-obligation timing block; standalone producer, not on the entry point
+exp/e1_sdud_fresh.py	helper	fresh SDUD scopes for the never-fit block; standalone producer, not on the entry point
+exp/e2_all_mue.py	helper	all-MUE timing producer retained for the appendix; not on the entry point
+exp/e2_all_mue_pos.py	helper	positive-only all-MUE timing producer retained for the appendix; not on the entry point
 exp/e2e_breakeven.py	entry	end-to-end break-even: R / fixed B / probe-first / veto-first and four stage clocks on 28 cells, one value edit rekeyed on both layouts
 exp/e2e_repro.py	provenance	whether the end-to-end pipeline is runnable today; a one-off probe
 exp/ellipse.py	provenance	the box of marginal ranges against the 95% ellipse: the two (kappa, dp) records, no timing
 exp/empty_cases.py	corpus	one line per certified-empty move; the slack a reader can recount
+exp/engine_cutoff_agreement.py	helper	free cutoff 0.25 agreement 8/12 per engine; standalone check, not on the reproduce.py entry point
+exp/engine_loo.py	helper	leave-one-cell-out over the 12 engine cells per engine; standalone check, not on the entry point
 exp/fig_decision.py	provenance	the decision map (Fig. 1): 2,940 held-out (n, k) cells, measured winner against k + dp < kappa n, counts only
 exp/fig_grid.py	provenance	the two panels of Fig. 1, from the stored records
 exp/fig_ratio.py	entry	Fig. 2: the ratio against scope, with paired bootstrap intervals
@@ -37,11 +50,15 @@ exp/grid_calibration.py	legacy	the first 80-cell grid, whose stores grew with th
 exp/grid_fixedD.py	provenance	the 70-cell grid at fixed |D|; supersedes the calibration confound
 exp/grid_regret.py	entry	the 24-cell and 70-cell grids scored apart, with regret per cell
 exp/heldout_cms.py	corpus	Sect. VI-F held-out quarter: the frozen order-controlled tuple on 2026 Q3 practitioner PTP plus the 2026 Q1 MUE season; needs those five CMS files under CERTIS_DATA
+exp/heldout_reconcile.py	entry	Table 8 reconciliation of the 2,940 held-out cells and 13,800 replay decisions; asserted
+exp/index_build_cost.py	helper	index build time and space producer; standalone check, not on the entry point
 exp/ivm.py	provenance	the IVM baseline; needs differential dataflow, so stored
 exp/ivm_h2h/aggregate.py	provenance	folds three harness runs into the table the paper prints
 exp/ivm_h2h/mkdata.py	provenance	dumps the instance for the Rust harness; a build step, not a run
 exp/layout_sensitivity.py	entry	six value/id width pairs, standing in for a third machine
 exp/lopo.py	entry	leave-one-process-out over the 23 recorded series; reads, does not re-time
+exp/m6_ndc_ledger.py	helper	Table A11 per-NDC ledger producer; re-run by reconcile_tables.py, not directly by reproduce.py
+exp/m6_scopes.py	helper	25-scope external table producer; re-run by reconcile_tables.py, not directly by reproduce.py
 exp/masked_pipeline.py	entry	the pipeline at the four published scopes under eight builds
 exp/n0_holdout/analyze.py	entry	reduces the six-layout stores to Table VI; reads, does not re-time
 exp/n0_holdout/n0_holdout.py	provenance	out-of-grid holdout for the cost model; needs a JDK, so stored
@@ -54,13 +71,28 @@ exp/n0_robust/fig_n0.py	provenance	two panels for the robustness section; reads 
 exp/n0_robust/fix_boot.py	provenance	re-does one bootstrap with the correct estimator; recorded as a fix
 exp/n0_robust/n0_robust.py	provenance	n_0 across six backends; needs the JVM and sqlite builds, stored
 exp/n0_robust/probe_rows.py	entry	the rank probe re-expressed in the units of eq. (6)
+exp/p1_1_path_b.py	helper	path-B dev/test grid-search refit producer; standalone, not on the entry point
+exp/p1_4_sgen_boot.py	helper	second-generator bootstrap producer; standalone, not on the entry point
+exp/p2_1_calibration.py	helper	margin calibration producer; standalone, not on the entry point
+exp/p2_1_loo_refit.py	helper	leave-one-process-out refit producer; standalone, not on the entry point
+exp/p2_1_probe.py	helper	calibration exploratory probe; standalone, not on the entry point
+exp/p2_1_probe2.py	helper	calibration exploratory probe 2; standalone, not on the entry point
+exp/p2_1_tables.py	helper	Tables A8-A10 producer; standalone, not on the entry point
+exp/p2_2_dme_A4238.py	helper	DME A4238 transition producer; standalone, not on the entry point
+exp/p2_2_sdud_expand.py	helper	SDUD 4-NDC expanded pull producer; standalone, not on the entry point
+exp/p2_2_sdud_screen.py	helper	SDUD screening producer; standalone, not on the entry point
+exp/p2_2_sdud_secondpass.py	helper	SDUD second-pass producer; standalone, not on the entry point
+exp/p2_r6_tail.py	helper	Table 8 scope-size bucket producer; re-run by reconcile_tables.py, not directly by reproduce.py
 exp/path_r_h2h/path_r_h2h.py	provenance	path R on the instance Table V uses; needs the Rust harness
 exp/pg_obligation.py	provenance	Table 10: whole obligation in PostgreSQL 16.4 on the same 3,253,957-row store, 12 cells x 3 processes x 10 paired reps, synchronous_commit=off; stored, needs the generated store and a PostgreSQL cluster
 exp/policy600.py	entry	the three routing policies over the 600 corrections, composed from recorded arms; asserted
 exp/prim_cost.py	entry	the two primitives and their crossover, on a synthetic array
+exp/qr_sensitivity.py	helper	Q_R sensitivity producer; standalone, not on the entry point
 exp/r46_analyses.py	provenance	r46 derived summaries: cross-implementation transfer matrix, McNemar comparison, obligation exits, robustness
+exp/r85_units.py	helper	worker-level refit and leave-one-batch-out producer; standalone, not on the entry point
 exp/rank_probe.py	provenance	what it costs to learn k; the source of the rank-probe term
 exp/realband.py	provenance	the band-density ceiling from published aggregates; stored
+exp/reconcile_tables.py	entry	one-key reconciliation of Tables 8-10 and Appendix Table A11 against the printed PDF
 exp/regime_bc.py	corpus	regimes (b) and (c) on the real threshold distribution; corpus
 exp/run_duel_big.py	provenance	the duel at larger N, seven runs; stored under exp/duel_big
 exp/run_duel_repeat.py	provenance	the duel re-measured with repeated sweeps; the data behind kappa
@@ -70,25 +102,34 @@ exp/scope_vs_D.py	entry	Sect. V-A's four scopes at five store sizes; the |D| sen
 exp/second_generator.py	provenance	Table 9 bottom: relative-score second generator timing block on 4 scopes x 3 shapes x 2 densities plus empty cells, 3 processes x 60 paired reps; stored
 exp/second_generator_criterion.py	provenance	Eq. (9) hit rate on the relative-score generator: fit on one instance, score 3 held-out instances over 10 n x 12 k = 340 cells; 328 vs 265 for the cutoff; stored
 exp/sigma_selfpay.py	entry	Prop. 4 measured in nesting order: mask, then update, then both
+exp/snapqc_pilot_bbce.py	helper	SNAP QC second public workload pilot; stored outputs kept, not on the entry point
 exp/sql_same_instance.py	entry	DuckDB and SQLite on one instance, to price the candidate list
 exp/sqlite_durability.py	provenance	Table 10 durability-on counterfactual: SQLite journal_mode=DELETE, synchronous=FULL on all 12 Table 10 cells (4 scopes x 3 shapes, flip dense), 3 processes x 30 paired reps; stored, needs the 3,253,957-row store
 exp/sqlite_obligation.py	provenance	Table 10: whole obligation on a real SQLite 3.53.1 B-tree, 12 cells x 3 processes x 30 paired reps; stored, needs the generated 3,253,957-row store
+exp/stage_split.py	helper	stage split inside SQLite; standalone producer, not on the entry point
 exp/store_size.py	entry	one cell held fixed while the store grows; the |D| confound
 exp/synpuf_gate.py	provenance	the DE-SynPUF feasibility gate; it killed that branch, and it is why
 exp/synth_e2e.py	entry	five stages on data/synth; every flip checked, no CMS tables
 exp/tab2_main.py	entry	Table 2 end-to-end: reads exp/prototype/w12 record, asserts 7260/28.7/23.6/27.0, archive 42,116 and printed 42,111
 exp/tab2_rerun.py	provenance	re-measures the Table 2 cell on the reader's machine (counts host-free, timings not); writes exp/out/tab2_rerun.json
+exp/table480_cutoff.py	helper	480-cell cutoff calibration grid producer; standalone, not on the entry point
+exp/table5_cluster.py	helper	Table 5 per-process cluster interval producer; standalone, not on the entry point
+exp/table7_ci.py	entry	95% process bootstrap over the 23 leave-one-process-out processes for Table 7; asserted
 exp/third_host.py	provenance	the third host (two-vCPU Linux cloud guest); run there, records stored, refit here
 exp/units_bound.py	entry	line-level band ceiling against the day count; every certificate recomputed
 exp/utilization.py	corpus	the CY2024 aggregate behind the emptiness certificate; corpus
 exp/veto_duel_rot.py	provenance	the duel with arm order rotated inside each correction; 9 runs
+exp/w12_ci.py	helper	W12 interval producer; standalone, not on the entry point
+exp/w12_full_ci.py	helper	W12 full interval producer; standalone, not on the entry point
 exp/zero_output.py	entry	empty band against a nonempty fully masked band, one store
 tests/test_cap_endpoint.py	entry	cap endpoints: units at C and C+1, both paths, plus the theta=C counterfactual
 tests/test_cross_batch.py	entry	cross-batch support state: X1a/X1b two batches in a row, X2 in-batch cancel, X3 endpoints, X4 effective range
+tests/test_dos_unit.py	helper	standalone unit test kept beside the suite; not called by reproduce.py
 tests/test_theorems.py	entry	eleven theorem witnesses; run first, and a failure stops the run
 tools/acceptance_map.py	helper	regenerates docs/acceptance-map.md: paper item -> input (sha256) -> command -> output
 tools/audit.py	helper	this ledger: three-way consistency, exits non-zero on a regression
 tools/manifest_src.py	helper	the editable source of manifest.tsv; edit ROWS here and re-run it
 tools/push.py	helper	upload helper for the release archive; not part of reproduction
 tools/push_api.py	helper	the same upload over HTTP; not part of reproduction
+tools/release_record.py	helper	writes docs/RELEASE.txt and the tag archive hash; not part of reproduction
 tools/set_url.py	helper	fills the artifact URL into README, CITATION and .zenodo.json

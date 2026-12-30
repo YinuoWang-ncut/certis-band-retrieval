@@ -214,13 +214,15 @@ def main():
 
     # ---- artifact Table A11 (7-NDC ledger) -------------------------------
     led = json.load(io.open(os.path.join(OUT, "m6_ndc_ledger.json"), encoding="utf-8"))
-    if len(led["rows"]) != 7 or led["totals"] != {"crit": 18, "cut": 20}:
-        diffs.append("Table A11: %d rows, totals %r vs 7 rows / 18 / 20" % (len(led["rows"]), led["totals"]))
+    if (len(led["rows"]) != 7
+            or led["totals"] != {"crit": 16, "cut": 17, "scored": 17}):
+        diffs.append("Table A11: %d rows, totals %r vs 7 rows / 16 / 17 / 17 scored"
+                     % (len(led["rows"]), led["totals"]))
     else:
         prefix = {r["ndc"]: r["a5"] for r in led["rows"]}
         if not (prefix["70010001101"] == "n1" and prefix["43547040650"] == "n2" and prefix["00228306111"] == "n3"):
             diffs.append("Table A11: A5 prefixes %r" % prefix)
-    ok_blocks.append("Table A11 7 NDCs, SDUD crit 18 / cut 20")
+    ok_blocks.append("Table A11 7 NDCs, SDUD 17 scored crit 16 / cut 17")
 
     print("=" * 72)
     print("reconcile Tables 8-10 and m6_scopes.json against paper_tables.json")

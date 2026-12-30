@@ -22,6 +22,12 @@
 * Table numbering unchanged (baselines Table 5, six scalars Table 6,
   instrument Table 7, obligations Table 8). Abstract identical to r91; body
   13 pages, references p.13, Overfull 0.
+* Artifact audit closure: `tools/manifest.tsv` now registers every shipped
+  script (130 rows, including `exp/engine_cutoff_agreement.py`), and
+  `docs/claim-to-code.md` carries rows for `exp/reconcile_tables.py` and
+  `exp/heldout_reconcile.py`; `exp/reconcile_tables.py` checks the Appendix
+  Table A11 scored-only totals (17 scored: crit 16, cut 17). `tools/audit.py`
+  reaches 0 discrepancies and `reproduce.py --no-data` exits 0.
 
 ## r91 (2026-12-30) - r90 cold read, P0-1 second public rule workload (abstract frozen)
 
