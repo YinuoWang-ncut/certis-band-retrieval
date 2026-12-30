@@ -1,13 +1,13 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r81.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r81
-commit       c47dd3a46f103535a2a78aa28c16b391982c64d6
-tree         eb2cb93f63b75d20cde73bb4ca2bddde1dd70690
-subject      r81: r80 cold-read revision (held-out reconciliation table, paired regret CIs, engine model fit, readability, 11 minors)
-archive      certis_v1.0-pvldb20-r81.zip
-archive bytes 4849901
-archive sha256 1b38b15daff44b6f433c246ee97b053bda38017f621a63f8207b87ec7a793920
+paper        PVLDB20_EAB_BandRetrieval_r82.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r82
+commit       adbe8ebdc7fb297da4106acd2fdcdb1abb51057e
+tree         d08f4641b3df533e4175fce06039715e2f6f8fa7
+subject      r82: r81 cold-read fixes (positioning, engine 401 table, per-layout CI, counts, density)
+archive      certis_v1.0-pvldb20-r82.zip
+archive bytes 4851596
+archive sha256 e62d103d8ac484fc99b5c8d3c53ab67de8a3bfe31fae9792521de8bbd5b2b477
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
