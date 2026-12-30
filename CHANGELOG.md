@@ -1,3 +1,26 @@
+## r90 (2026-12-30) - r89 cold read, user-scoped four fixes
+
+* FM-2 (abstract): the 412,875-row sentence is restricted to replay host T9
+  and states that a repeat host reverses the three dense cells.
+* FM-3 / m2 (Table 5): prints 95% t intervals over the three per-process
+  medians (cluster=process, 60 reps within process, df=2); all six upper
+  bounds are below 1 (max 0.926) and the max process-median range is 0.023.
+  New `exp/table5_cluster.py` -> `exp/out/table5_cluster.json`; Table 5
+  caption names the cluster unit and the five-process repeat host as
+  direction only.
+* FM-4 (Q_R): Eq. (8) adds scope discovery Q_R; the text gives Q_R=0 for
+  per-code CSR and the +Q_R/c_B term in the criterion; Table 7 gains the
+  discovery row. Section 6.6 reports the 401-row flip thresholds (2.48-2.75
+  us), the dense 6,969-row thresholds (8.46-19.52 us), and the 6/6 band side
+  at 1.5 ms and 2,000 us. New `exp/qr_sensitivity.py` ->
+  `exp/out/qr_sensitivity.json`.
+* m3 / m4 (Table 4): cells are stated as pooled, the parenthetical
+  calibration/held-out accuracy as the median of three replays, and the
+  bottom row is labelled "net time" with its denominator in the caption.
+* Body 13 pages, references p.13, Overfull 0. Abstract is no longer frozen:
+  it carries the host qualification requested in this round. Appendix
+  unchanged (12 pages).
+
 ## r89 (2026-12-30) - r88 cold read, FZ-b target (shared FM-1 + FM-2 to zero)
 
 * FM-1 (readability): new Table 7 "who pays for what" (probe, scan/gather,

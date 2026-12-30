@@ -2,17 +2,17 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r89.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r89`; archive =
-`certis_v1.0-pvldb20-r89.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r90.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r90`; archive =
+`certis_v1.0-pvldb20-r90.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
 `docs/claim-to-code.md`; `python reproduce.py --no-data` re-derives the corpus-free ones.
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
-`v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` through `v1.0-pvldb20-r88`. If
+`v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74` through
+`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r89`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
@@ -20,7 +20,7 @@ acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 `docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
 can be compared without running anything.
 
-What r85 changed (r84 cold read: readability surgery, accuracy intervals, unit naming). Section 1.1 is rewritten into a task framing, three deliverables with one number each, and one takeaway; Section 1.2 restates three findings in place; Section 2.4 adds a six-row name table (T9, T9-bot, T10, H1--H3, PF, VF). Table 4 adds paired accuracy intervals and defines the 5,400 and 1,800 units; Section 6.4 adds the worker-level interval caveat and a leave-one-batch-out refit (82.35%, 11,364/13,800; `exp/r85_units.py` -> `exp/out/r85_units.json`), and renames leave-one-process-out to leave-one-worker-out; Section 6.6 and the Table 6 caption state the three engine shapes and the two unrun dense shapes. Minor wording fixes: evaluation sets, T9 tuple order, DuckDB archived labels, $|D|$ units for overlay, self-reference in Section 6.4, tuple list.
+What r90 changed (r89 cold read, user-scoped four fixes; abstract host-qualified). Abstract: the 412,875-row sentence is restricted to replay host T9 and states that a repeat host reverses the three dense cells. Table 5: prints 95% t intervals over the three per-process medians (cluster=process, 60 reps within process; `exp/table5_cluster.py` -> `exp/out/table5_cluster.json`), with all six upper bounds below 1 (max 0.926) and max process-median range 0.023. Eq. (8) adds scope discovery Q_R; Sect. 6.6 adds the Q_R sensitivity on the 401-row and 6,969-row cells (401 flips at 2.48-2.75 us, dense 6,969 at 8.46-19.52 us; `exp/qr_sensitivity.py` -> `exp/out/qr_sensitivity.json`). Table 4 caption states pooled vs median-of-three replay, and its bottom row is labelled net time vs always-R; Table 5 caption prints endpoint/cluster units. Table 7 gains the discovery row. Body 13 pages, references p.13, Overfull 0.
 
 What r89 changed (r88 cold read, FZ-b target: shared FM-1 and FM-2 to zero; abstract frozen). Reads down: Table 7 "who pays for what" (probe, scan/gather, mask, write-back/COMMIT, build, re-key across the two paths and three obligations); Section 6.1-6.6 each open with a conclusion sentence; Section 1.1 split into a contribution paragraph ordered (i) cost protocol, (ii) empty-band certificate, (iii) criterion-as-diagnostic, followed by a separate diagnostic-evidence paragraph, and Section 1.2 split into three one-finding paragraphs. Contribution ordering is cost protocol first and empty-band certificate second; Section 9 opens with the three conditions for choosing the band (n >= n0, k + dp < kappa n under the host-refitted order-controlled tuple, and not inside an engine). Table numbering is unchanged (the new table is Table 7). Abstract unchanged; body 13 pages, references p.13, Overfull 0.
 
@@ -28,6 +28,8 @@ What r88 changed (r87 FZ-d target: FM-3 + FM-4 + m1-m8 text fixes; abstract froz
 What r87 changed (r86 cold read, FZ-b target: shared FM-1 to zero; abstract frozen). Section 1.1 and Section 9 split the anchor sentence so the Table 4 claim carries its own evidence (criterion 86.0 vs always-R 91.0 on calibration), and the 2,940-cell comparison is anchored to Figure 1 and Appendix A.25; both passages and Section 6.5 replace "statistically indistinguishable" with "not statistically distinguishable at this grid size" and state the 6-layout cluster 95% CI -6.7 to +8.7 points and that no equivalence margin was pre-specified. Other fixed-major/minor items (FM-3, FM-4, FM-5, m1-m8) are left for the next round; abstract unchanged.
 
 What r86 changed (r85 cold read, Plan B: abstract frozen). Shared fixable-major cleared in text: FM-1 (same 600 corrections in all 23 workers; 60-batch cluster bootstrap for all LOO intervals; LOO refit-stability; out-of-sample via leave-one-batch-out; A9 14.21% reconciled as 9 workers 485/5,400=9.0% + 14 series 1,476/8,400=17.6%); FM-3 contribution recast as measurement protocol + cost accounting, criterion as diagnostic; FM-4 removed cross-host exact multipliers (only ~16x order of magnitude); FM-5 removed McNemar p, cites cluster intervals; FM-6 defined criterion at first use, split stage-clock sentence, one name table. Abstract unchanged, so FM-2 remains the single residual shared FM (Plan B).
+
+What r85 changed (r84 cold read: readability surgery, accuracy intervals, unit naming). Section 1.1 is rewritten into a task framing, three deliverables with one number each, and one takeaway; Section 1.2 restates three findings in place; Section 2.4 adds a six-row name table (T9, T9-bot, T10, H1--H3, PF, VF). Table 4 adds paired accuracy intervals and defines the 5,400 and 1,800 units; Section 6.4 adds the worker-level interval caveat and a leave-one-batch-out refit (82.35%, 11,364/13,800; `exp/r85_units.py` -> `exp/out/r85_units.json`), and renames leave-one-process-out to leave-one-worker-out; Section 6.6 and the Table 6 caption state the three engine shapes and the two unrun dense shapes. Minor wording fixes: evaluation sets, T9 tuple order, DuckDB archived labels, $|D|$ units for overlay, self-reference in Section 6.4, tuple list.
 
 One row per
 claim, with the script and the output it is checked against:

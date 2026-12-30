@@ -1,0 +1,136 @@
+{
+  "source": "exp/out/e2e_breakeven.json",
+  "method": "3 processes x 60 reps; bracket is a 95% t interval over the three per-process paired median ratios (df=2); point is the pooled paired median over 180 pairs",
+  "tcrit_df2": 4.302653,
+  "cells": [
+    {
+      "cell": "q3/masked/sparse",
+      "n": 412875,
+      "k": 17341,
+      "paired_median_180": 0.513809,
+      "process_medians": [
+        0.514335,
+        0.513408,
+        0.512741
+      ],
+      "cluster_mean": 0.513495,
+      "cluster_sd": 0.000801,
+      "t_ci95": [
+        0.511506,
+        0.515484
+      ],
+      "min": 0.512741,
+      "median": 0.513408,
+      "max": 0.514335,
+      "range": 0.001594
+    },
+    {
+      "cell": "q3/masked/dense",
+      "n": 412875,
+      "k": 165563,
+      "paired_median_180": 0.800198,
+      "process_medians": [
+        0.796307,
+        0.808985,
+        0.796475
+      ],
+      "cluster_mean": 0.800589,
+      "cluster_sd": 0.007271,
+      "t_ci95": [
+        0.782526,
+        0.818652
+      ],
+      "min": 0.796307,
+      "median": 0.796475,
+      "max": 0.808985,
+      "range": 0.012678
+    },
+    {
+      "cell": "q3/flip/sparse",
+      "n": 412875,
+      "k": 17341,
+      "paired_median_180": 0.597815,
+      "process_medians": [
+        0.584274,
+        0.597013,
+        0.606974
+      ],
+      "cluster_mean": 0.596087,
+      "cluster_sd": 0.011378,
+      "t_ci95": [
+        0.567822,
+        0.624352
+      ],
+      "min": 0.584274,
+      "median": 0.597013,
+      "max": 0.606974,
+      "range": 0.0227
+    },
+    {
+      "cell": "q3/flip/dense",
+      "n": 412875,
+      "k": 165563,
+      "paired_median_180": 0.861167,
+      "process_medians": [
+        0.85983,
+        0.860486,
+        0.863399
+      ],
+      "cluster_mean": 0.861239,
+      "cluster_sd": 0.0019,
+      "t_ci95": [
+        0.856519,
+        0.865958
+      ],
+      "min": 0.85983,
+      "median": 0.860486,
+      "max": 0.863399,
+      "range": 0.003569
+    },
+    {
+      "cell": "q3/mixed/sparse",
+      "n": 412875,
+      "k": 17341,
+      "paired_median_180": 0.525048,
+      "process_medians": [
+        0.518493,
+        0.534281,
+        0.524799
+      ],
+      "cluster_mean": 0.525857,
+      "cluster_sd": 0.007947,
+      "t_ci95": [
+        0.506115,
+        0.545599
+      ],
+      "min": 0.518493,
+      "median": 0.524799,
+      "max": 0.534281,
+      "range": 0.015788
+    },
+    {
+      "cell": "q3/mixed/dense",
+      "n": 412875,
+      "k": 165563,
+      "paired_median_180": 0.92318,
+      "process_medians": [
+        0.922757,
+        0.924503,
+        0.923514
+      ],
+      "cluster_mean": 0.923591,
+      "cluster_sd": 0.000875,
+      "t_ci95": [
+        0.921417,
+        0.925766
+      ],
+      "min": 0.922757,
+      "median": 0.923514,
+      "max": 0.924503,
+      "range": 0.001746
+    }
+  ],
+  "max_range": 0.0227,
+  "max_upper": 0.925766,
+  "min_lower": 0.506115
+}

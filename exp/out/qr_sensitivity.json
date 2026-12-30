@@ -1,0 +1,176 @@
+{
+  "source": "exp/out/e2e_breakeven.json",
+  "definition": "Q_R added to path R only; threshold = paired median T_B - T_R(0). A cell flips to band when Q_R exceeds its threshold; negative threshold means already band-favored at Q_R=0.",
+  "by_n": {
+    "401": {
+      "cells": [
+        {
+          "cell": "s401/masked/sparse",
+          "n": 401,
+          "k": 17,
+          "ratio_med": 1.2271,
+          "threshold_qr_us": 2.714,
+          "threshold_ci_us": [
+            2.639,
+            2.799
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "s401/masked/dense",
+          "n": 401,
+          "k": 161,
+          "ratio_med": 1.1858,
+          "threshold_qr_us": 2.534,
+          "threshold_ci_us": [
+            2.479,
+            2.605
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "s401/flip/sparse",
+          "n": 401,
+          "k": 17,
+          "ratio_med": 1.1538,
+          "threshold_qr_us": 2.749,
+          "threshold_ci_us": [
+            2.579,
+            2.93
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "s401/flip/dense",
+          "n": 401,
+          "k": 161,
+          "ratio_med": 1.12,
+          "threshold_qr_us": 2.489,
+          "threshold_ci_us": [
+            2.395,
+            2.594
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "s401/mixed/sparse",
+          "n": 401,
+          "k": 17,
+          "ratio_med": 1.1522,
+          "threshold_qr_us": 2.714,
+          "threshold_ci_us": [
+            2.614,
+            2.855
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "s401/mixed/dense",
+          "n": 401,
+          "k": 161,
+          "ratio_med": 1.1222,
+          "threshold_qr_us": 2.479,
+          "threshold_ci_us": [
+            2.394,
+            2.589
+          ],
+          "already_band_favored_at_qr0": false
+        }
+      ],
+      "all_cells": 6,
+      "already_band_favored_at_qr0": 0,
+      "flip_threshold_us_min": 2.479,
+      "flip_threshold_us_max": 2.749
+    },
+    "6969": {
+      "cells": [
+        {
+          "cell": "q1/masked/sparse",
+          "n": 6969,
+          "k": 293,
+          "ratio_med": 0.9279,
+          "threshold_qr_us": -1.361,
+          "threshold_ci_us": [
+            -1.412,
+            -1.281
+          ],
+          "already_band_favored_at_qr0": true
+        },
+        {
+          "cell": "q1/masked/dense",
+          "n": 6969,
+          "k": 2795,
+          "ratio_med": 1.172,
+          "threshold_qr_us": 8.457,
+          "threshold_ci_us": [
+            7.591,
+            8.983
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "q1/flip/sparse",
+          "n": 6969,
+          "k": 293,
+          "ratio_med": 0.9451,
+          "threshold_qr_us": -1.472,
+          "threshold_ci_us": [
+            -1.727,
+            -1.292
+          ],
+          "already_band_favored_at_qr0": true
+        },
+        {
+          "cell": "q1/flip/dense",
+          "n": 6969,
+          "k": 2795,
+          "ratio_med": 1.2707,
+          "threshold_qr_us": 19.524,
+          "threshold_ci_us": [
+            18.713,
+            20.585
+          ],
+          "already_band_favored_at_qr0": false
+        },
+        {
+          "cell": "q1/mixed/sparse",
+          "n": 6969,
+          "k": 293,
+          "ratio_med": 0.9368,
+          "threshold_qr_us": -1.652,
+          "threshold_ci_us": [
+            -1.863,
+            -1.547
+          ],
+          "already_band_favored_at_qr0": true
+        },
+        {
+          "cell": "q1/mixed/dense",
+          "n": 6969,
+          "k": 2795,
+          "ratio_med": 1.257,
+          "threshold_qr_us": 17.16,
+          "threshold_ci_us": [
+            16.144,
+            17.946
+          ],
+          "already_band_favored_at_qr0": false
+        }
+      ],
+      "all_cells": 6,
+      "already_band_favored_at_qr0": 3,
+      "flip_threshold_us_min": 8.457,
+      "flip_threshold_us_max": 19.524
+    }
+  },
+  "at_qr_us": {
+    "1500": {
+      "401_band_favored": 6,
+      "6969_band_favored": 6
+    },
+    "2000": {
+      "401_band_favored": 6,
+      "6969_band_favored": 6
+    }
+  }
+}

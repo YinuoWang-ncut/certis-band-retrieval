@@ -418,7 +418,7 @@ python exp/table7_ci.py        # 95% process bootstrap over the 23 LOO processes
 
 **Check.** assert: reconcile_tables.py; the three baselines are fixed before the later quarter is read
 
-Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file).
+Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file). Since r90 the caption states that table cells are pooled, the parenthetical calibration/held-out accuracy is the median of three replays, and the bottom delta row is net time vs always-R (not accuracy).
 
 ## Appendix Table A24 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
 
@@ -460,20 +460,46 @@ The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; 
 - `exp/out/e2e_breakeven_p2.json`  sha256 `97fb36fceb907550cab00301aaa54580219b6832573ab109c5fda1d2125b0bea`  319,302 B
 - `exp/out/e2e_breakeven_p3.json`  sha256 `0cc5600092d744bdd1261f01e8f194ece07af94d2924e0009e39eae1e2206f6c`  319,195 B
 - `exp/e2e_breakeven.py`  sha256 `3c7442280533c637b23e1463e37e0ef481ad8d11099c8a509f58190d133430c9`  33,861 B
+- `exp/table5_cluster.py`  sha256 `4f2021bc775fe4f17bdc2ad251e7cff5f0f6e82b223c981b33870eaee9c3480d`  2,321 B
 
 **Command**
 
 ```
 python exp/e2e_breakeven.py all --processes 3 --reps 60 --stage-reps 40
+python exp/table5_cluster.py   # process-cluster t intervals over the 3 per-process medians
 ```
 
 **Output**
 
 - `exp/out/e2e_breakeven.json`  sha256 `7b487808af9b422c02907a7e7ff4e6f2362df4db6339281f5476e78b25ab411b`  272,878 B
+- `exp/out/table5_cluster.json`  sha256 `5ce15c76a5ab008e0b27c1efbc6f2aa1e136230cdcba32ee561f16d82d22c9f3`  3,032 B
 
-**Check.** record (re-times); the stored JSON is what the caption quotes
+**Check.** record (re-times); assert (exp/out/table5_cluster.json: six point ratios 0.514/0.525/0.598/0.800/0.861/0.923; all six t-CI upper bounds below 1, max 0.925766; max process-median range 0.0227)
 
-Every cell is one ratio of the store-wide scan on the named host; the caption names T9 and R-host so the ceil column can be compared across hosts.
+Every cell is one ratio of the store-wide scan on the named host; the caption names T9 and R-host, states cluster=process with 60 reps within process, and prints the 95% t interval over the three process medians. The repeat host has five processes and is shown as direction only.
+
+## Section 6.6 - Q_R discovery sensitivity (401 and 6,969 rows)
+
+**Grade.** derived from the stored T9 replay cells; no new timing
+
+**Input**
+
+- `exp/out/e2e_breakeven.json`  sha256 `7b487808af9b422c02907a7e7ff4e6f2362df4db6339281f5476e78b25ab411b`  272,878 B
+- `exp/qr_sensitivity.py`  sha256 `cf0b3b76d9fe69dc446578cbd5a50b9eb0c717704a844278a879ebc246a41951`  2,511 B
+
+**Command**
+
+```
+python exp/qr_sensitivity.py   # paired median T_B - T_R(0) thresholds
+```
+
+**Output**
+
+- `exp/out/qr_sensitivity.json`  sha256 `42e7a28f23925244675ee5aca32157e8e5d05d00eae84bd2bda19397ca64afe4`  4,507 B
+
+**Check.** assert: 401-row thresholds 2.479-2.749 us; dense 6,969-row thresholds 8.457-19.524 us; six 6,969-row cells (three sparse already at Q_R=0) and six 401-row cells are band-favored at Q_R=1,500 and 2,000 us
+
+Q_R is added to path R only; the T9 band path is held fixed. The engine's 1,566 vs 1,018 us discovery costs are the motivating scale, not an input to the replay sensitivity.
 
 ## Table 6 - instrument x crossing and engine leave-one-out (Sect. 6.6)
 
