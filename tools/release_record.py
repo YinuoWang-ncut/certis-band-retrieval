@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Pin one release record: tag -> commit -> archive bytes -> SHA-256 -> build command.
 
-Run after tagging:  python tools/release_record.py v1.0-pvldb20-r82
+Run after tagging:  python tools/release_record.py v1.0-pvldb20-r83
 It writes docs/RELEASE.txt. The archive it hashes is the one `git archive` makes
 from that tag, so the record, the tree and the ZIP the release page serves are
 three views of one object; if they disagree, the release page is stale.
@@ -22,7 +22,7 @@ def git(*args):
 
 
 def main():
-    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r82'
+    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r83'
     commit = git('rev-parse', tag + '^{commit}')
     tree = git('rev-parse', tag + '^{tree}')
     subject = git('log', '-1', '--format=%s', commit)
@@ -34,7 +34,7 @@ def main():
     sha = hashlib.sha256(data).hexdigest()
     txt = """Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r82.pdf, 13 pages, references start p.13
+paper        PVLDB20_EAB_BandRetrieval_r83.pdf, 13 pages, references start p.13
 tag          %s
 commit       %s
 tree         %s
@@ -51,7 +51,7 @@ Build the paper against this tree:
 Verify the tree without the CMS data:
   python reproduce.py --no-data
   python exp/reconcile_tables.py
-  python tools/acceptance_map.py                    (18 items, 0 missing files)
+  python tools/acceptance_map.py                    (19 items, 0 missing files)
 
 The commit that carries this file is one commit after the tag; its only change is
 this file, so tag tree + docs/RELEASE.txt = the record commit's tree.

@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r82.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r82`; archive =
-`certis_v1.0-pvldb20-r82.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r83.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r83`; archive =
+`certis_v1.0-pvldb20-r83.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,7 +12,7 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` through `v1.0-pvldb20-r81`. If
+`v1.0-pvldb20-r76` through `v1.0-pvldb20-r82`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
@@ -51,6 +51,19 @@ held-out quarter (`exp/out/heldout_cms.json`, median of runs, summed over
 processes). Table 7's leave-one-out counts are those of `exp/out/table7_ci.json`;
 the pass logged in `exp/out/p2_1_lopo_calibration.json` prints the criterion at
 82.333% (2,438 misroutes, one more than the printed 2,437) and is not the source.
+
+What r83 changed (final acceptance check). Table 11's engine columns now use one
+statistic: p50 B/R, the same p50 B/R as Table A17 and the engine paragraph.
+The PostgreSQL off column had been read from the paired-median field while the
+SQLite columns were p50, so the table mixed two estimators; it now reads 0.669 /
+0.825 / 0.559, and the caption states replay T9: paired median, engines: p50 B/R.
+The text range follows: 0.51-0.83x off (SQLite 0.508-0.799, PostgreSQL 0.559-0.825)
+and 0.96-0.97x on. Documentation only beyond that: the acceptance map headings
+for the external-scope table and the six-cell table are back to Table 9 and
+Table 10 (they had slipped to 8 and 9), its printed-count note says 18/20, and a
+new Table 11 row records the four JSON files and the asserted cells (19 items,
+0 missing). Paper unchanged in length: 13 pages, references p.13, Overfull 0;
+abstract byte-identical. No new timing was run.
 
 What r82 changed (r81 cold read). FM1: Sect. 1.1 states the deliverable is a
 planning boundary and diagnostic, not a routing rule; the positioning paragraph
@@ -787,14 +800,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20-r82` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r83` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20-r82 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r83 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

@@ -1,3 +1,16 @@
+## r83 (2026-12-30) - final acceptance check
+
+* Final check caught Table 11 mixing estimators: replay T9 and PostgreSQL off
+  were paired medians, SQLite off/on were p50 B/R. Engine columns now all use
+  p50 B/R: PostgreSQL off 0.669 / 0.825 / 0.559 (was 0.630 / 0.809 / 0.564);
+  SQLite off/on and replay T9 unchanged. Caption names the statistic per column.
+* 6.6 text range corrected from 0.51-0.84x off to 0.51-0.83x off (off p50 range
+  over SQLite and PostgreSQL is 0.508-0.825); 0.96-0.97x on unchanged.
+* docs/acceptance-map.md: external-scope heading back to Table 9 and six-cell
+  heading back to Table 10; count note 18/20; new Table 11 entry (19 items,
+  0 missing files). No change to paper page count (13, refs p.13, Overfull 0),
+  abstract unchanged, no new timing.
+
 ## r82 (2026-12-30) - r81 cold read
 
 * FM1: Sect. 1.1 first paragraph names the deliverable (planning boundary and
