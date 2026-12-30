@@ -1,21 +1,23 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r91.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r91
-commit       2a87bbd7d5e0e6d2cea55a6f59df76d25c6d8fab
-tree         22acdf293ef1cce6186af199816e777279cbac47
-subject      r91: SNAP QC second public workload (Table 4); scope and compression; artifacts
-archive      certis_v1.0-pvldb20-r91.zip
-archive bytes 4983639
-archive sha256 ae27261447a10d258c44549e86612b5c017135842ea2e06502ca131ec7632af4
+paper        PVLDB20_EAB_BandRetrieval_r92.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r92
+commit       f3934fe50065b1775077cd1ed39cad631f43d5c3
+tree         7f6e4a5499287b88e8f7edb79e990ba28695c9a7
+subject      r92: free cutoff 0.25 baseline (8/12 per engine), term table and running example, per-ledger rates
+archive      certis_v1.0-pvldb20-r92.zip
+archive bytes 4986666
+archive sha256 0089d98f6f2d20c837cc10c1e69a5453304f0ced4420c5da93b7a5045ec74226
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
-  main.log: Overfull 0, 13 pages, references start p.13, abstract frozen; SNAP QC Table 4
+  main.log: Overfull 0, 13 pages, references start p.13, abstract frozen; Table 7 cutoff 0.25 row
   pdflatex appendix-A.tex (twice) in docs/          (12 pages, Tables A1-A24 + Sect. A.25 notes)
+  Appendix A.10 cap: 60-batch cluster CI and 23-process cluster 0.22-0.64%
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data
+  python exp/engine_cutoff_agreement.py            (cutoff 0.25 agreement 8/12 per engine)
   python exp/reconcile_tables.py
   python tools/acceptance_map.py                    (22 items, 0 missing files)
 
