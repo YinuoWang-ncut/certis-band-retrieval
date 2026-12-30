@@ -1,13 +1,13 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r92.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r92
-commit       f8747f2c044071f533860d3aac9524d9f082e6a1
-tree         1218acba2eb976117eeebe41b79bee575dc2fe28
-subject      r92 artifact: register all scripts, add claim rows, fix Table A11 totals
-archive      certis_v1.0-pvldb20-r92.zip
-archive bytes 4989146
-archive sha256 379f6dad6ee9a6bd62337cd0c484d3d28b5e3a96112843f9f0dd5bb4f0aa6a07
+paper        PVLDB20_EAB_BandRetrieval_r93.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r93
+commit       411305fd33700123b72d45f2b37178df4b5276c4
+tree         9ec79381cf017157381f66a560a63811df8455c2
+subject      r93 artifact: release record and FM-1/FM-2 paper changes
+archive      certis_v1.0-pvldb20-r93.zip
+archive bytes 4990371
+archive sha256 e8a13112a3a89b83d570c3dcc14baf199b307da3030b5f98c4b5cd280a382151
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
