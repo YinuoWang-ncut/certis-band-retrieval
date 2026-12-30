@@ -314,7 +314,7 @@ $\geq0.08$ & 1{,}384 & 597 & 43.1\,[40.5, 45.8] & 100.0 \\
 % ---- Table A9: calibration ----
 \begin{table}[h]
 \centering
-\caption{Leave-one-process-out calibration of the margin score $x=m/n$ (label $y=1[t_B<t_R]$, base rate 14.21\%). Top: fit quality. Bottom: the ten isotonic bins (mean predicted probability vs observed rate, Wilson 95\% interval). Platt: $\mathrm{sigmoid}(a+bx)$, $a=-1.140$, $b=3.159$, an in-sample fit on all 13,800 decisions (not leave-one-process-out); isotonic is the leave-one-process-out row.}
+\caption{Leave-one-worker-out calibration of the margin score $x=m/n$ (label $y=1[t_B<t_R]$, base rate 14.21\%). Top: fit quality. Bottom: the ten isotonic bins (mean predicted probability vs observed rate, Wilson 95\% interval). Platt: $\mathrm{sigmoid}(a+bx)$, $a=-1.140$, $b=3.159$, an in-sample fit on all 13,800 decisions (not leave-one-process-out); isotonic is the leave-one-process-out row.}
 \label{tab:A9}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -618,7 +618,7 @@ $n_0$ & verification floor, $\Delta p/\kappa$ & $n_0^{+Q}$ & adds $Q/c_R$ probe 
 $k$, $n$ & band count, scope rows & band & rows whose judged quantity lies between the thresholds \\
 masked band & band after the verdict mask, Eq. (7), main & scope recompute & path R: re-evaluate the moved rule over the affected scope \\
 controlled replay & probe-to-write-back timing, resident index, second host & grid24 & 24-cell calibration grid (4 scopes $\times$ 6 densities) \\
-T9 / T10 & artifact Table~A1 blocks: replay / second generator / engine & PF / VF & probe-first / veto-first routing \\
+T9 / T9-bot / T10 & hosts: replay / second generator / engine blocks of Table~A1 & PF / VF & probe-first / veto-first routing (see \S2.4) \\
 masked / flip / mixed & outcome classes of artifact Table~A1 & $\Delta R$ & verdict-change count of one correction \\
 \bottomrule
 \end{tabular}
@@ -692,7 +692,7 @@ object & unit & $n$ & tuple \\
 \end{table}
 
 \begin{table}[h]
-\caption{{\normalfont\textit{(measured on the task)}} The 25 external scopes: DME (4) and Medicaid SDUD (21: seven NDCs $\times$ zero/sparse/dense). $n$ scope rows, $k/n$ density, $B/R$ band-to-scope ratio with the interval as printed (3-process range for DME, shape envelope over the three timings of a density for SDUD; touching 1 is not a tie); $^{\dagger}$ not scored. fit: \textit{in} = in-sample for the DME programme refit (A6534, also dev; A6533; A6530), \textit{dev} = dev set of the path-B grid-search refit (Table~\ref{tab:A7}), -- = in no fit. crit, cut: frozen tuple (Table~\ref{tab:A21}, record 2) and cutoff $k/n<0.25$ against the measured winner ($\checkmark$ right, $\times$ wrong, $^{\dagger}$ not scored). \texttt{exp/m6\_scopes.py} at tag \texttt{v1.0-pvldb20-r85} $\to$ \texttt{exp/out/m6\_scopes.json}.}
+\caption{{\normalfont\textit{(measured on the task)}} The 25 external scopes: DME (4) and Medicaid SDUD (21: seven NDCs $\times$ zero/sparse/dense). $n$ scope rows, $k/n$ density, $B/R$ band-to-scope ratio with the interval as printed (3-process range for DME, shape envelope over the three timings of a density for SDUD; touching 1 is not a tie); $^{\dagger}$ not scored. fit: \textit{in} = in-sample for the DME programme refit (A6534, also dev; A6533; A6530), \textit{dev} = dev set of the path-B grid-search refit (Table~\ref{tab:A7}), -- = in no fit. crit, cut: frozen tuple (Table~\ref{tab:A21}, record 2) and cutoff $k/n<0.25$ against the measured winner ($\checkmark$ right, $\times$ wrong, $^{\dagger}$ not scored). \texttt{exp/m6\_scopes.py} at tag \texttt{v1.0-pvldb20-r86} $\to$ \texttt{exp/out/m6\_scopes.json}.}
 \label{tab:A24}
 \centering
 \tiny

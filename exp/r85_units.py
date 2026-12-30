@@ -127,6 +127,7 @@ def main():
     # leave-one-batch-out: 60 folds over 23 workers
     ok_all = []
     fold_acc = []
+    lobo_counts = np.zeros((len(allr), 60))
     for b in range(60):
         train = []
         for r in allr:
@@ -134,10 +135,12 @@ def main():
             train.append(dict(n=r["n"][m], k=r["k"][m], tR=r["tR"][m], tB=r["tB"][m]))
         K, DP = fit(train)
         ok_b = []
-        for r in allr:
+        for i, r in enumerate(allr):
             m = r["batch"] == b
             rr = dict(n=r["n"][m], k=r["k"][m], tR=r["tR"][m], tB=r["tB"][m])
-            ok_b.append(right(rr, pred(rr, K, DP, "criterion")))
+            ok_i = right(rr, pred(rr, K, DP, "criterion"))
+            ok_b.append(ok_i)
+            lobo_counts[i, b] = ok_i.sum()
         ok_b = np.concatenate(ok_b)
         ok_all.append(ok_b)
         fold_acc.append(float(ok_b.mean() * 100))
@@ -149,6 +152,11 @@ def main():
     print("leave-one-batch-out acc %.2f (%d/%d) fold range %.1f--%.1f" % (
         out["leave_one_batch_out"]["acc"], int(ok_all.sum()), len(ok_all),
         min(fold_acc), max(fold_acc)))
+    lobo_ok = lobo_counts.sum(0)
+    lobo_n = np.array([sum((r["batch"] == b).sum() for r in allr) for b in range(60)])
+    out["leave_one_batch_out"]["cluster_ci95"] = [
+        float(np.percentile([lobo_ok[s].sum() / lobo_n[s].sum() * 100 for s in boot], 2.5)),
+        float(np.percentile([lobo_ok[s].sum() / lobo_n[s].sum() * 100 for s in boot], 97.5))]
 
     # LOO paired accuracy difference: criterion (per-worker refit) minus always-R
     R = len(allr)
@@ -166,6 +174,56 @@ def main():
                                       diff=float(diff),
                                       ci95=[float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))])
     print("loo paired acc diff %+.2f [%.2f, %.2f]" % (diff, *out["loo_paired_acc_diff"]["ci95"]))
+
+    # 60-batch cluster bootstrap for the LOO column (same 60 corrections in all 23 workers)
+    R = len(allr)
+    pols = ("always-R", "always-B", "cutoff 0.25", "criterion")
+    errs = {p: np.zeros((R, 60)) for p in pols}
+    regs = {p: np.zeros((R, 60)) for p in pols}
+    trs = np.zeros((R, 60))
+    for i, r in enumerate(allr):
+        for p in pols:
+            if p == "criterion":
+                pr = pred(r, *folds[i], "criterion")
+            elif p == "cutoff 0.25":
+                pr = pred(r, *FROZEN, "cutoff 0.25")
+            else:
+                pr = pred(r, *FROZEN, p)
+            chosen = np.where(pr, r["tB"], r["tR"])
+            exc = chosen - np.minimum(r["tR"], r["tB"])
+            bad = (~right(r, pr)).astype(float)
+            for b in range(60):
+                m = r["batch"] == b
+                errs[p][i, b] = bad[m].sum()
+                regs[p][i, b] = exc[m].sum()
+                trs[i, b] = r["tR"][m].sum()
+    lc = dict()
+    for p in pols:
+        e = errs[p].sum(0); rg = regs[p].sum(0); tt = trs.sum(0)
+        va = [(13800 - e[s].sum()) / 13800 * 100 for s in boot]
+        vr = [100 * rg[s].sum() / tt[s].sum() for s in boot]
+        lc[p] = dict(acc=float((13800 - e.sum()) / 13800 * 100),
+                     acc_cluster_ci95=[float(np.percentile(va, 2.5)), float(np.percentile(va, 97.5))],
+                     reg=float(100 * rg.sum() / tt.sum()),
+                     reg_cluster_ci95=[float(np.percentile(vr, 2.5)), float(np.percentile(vr, 97.5))])
+    # paired differences (criterion minus always-R) under batch resampling
+    pc = errs["criterion"].sum(0); pr_ = errs["always-R"].sum(0)
+    gc = regs["criterion"].sum(0); gr = regs["always-R"].sum(0); tt = trs.sum(0)
+    da = [(pr_.sum() - pc.sum()) / 13800 * 100]
+    da_vals = [((pr_[s].sum() - pc[s].sum()) / 13800 * 100) for s in boot]
+    dg_vals = [100 * (gc[s].sum() - gr[s].sum()) / tt[s].sum() for s in boot]
+    lc["criterion_minus_always_r"] = dict(
+        dacc=float(da[0]),
+        dacc_cluster_ci95=[float(np.percentile(da_vals, 2.5)), float(np.percentile(da_vals, 97.5))],
+        dreg=float(100 * (gc.sum() - gr.sum()) / tt.sum()),
+        dreg_cluster_ci95=[float(np.percentile(dg_vals, 2.5)), float(np.percentile(dg_vals, 97.5))])
+    out["loo_cluster"] = lc
+    for p in pols:
+        print("LOO cluster %-11s acc %5.1f [%.1f,%.1f] reg %5.2f [%.2f,%.2f]" % (
+            p, lc[p]["acc"], *lc[p]["acc_cluster_ci95"], lc[p]["reg"], *lc[p]["reg_cluster_ci95"]))
+    print("LOO cluster dacc %+.2f [%.2f,%.2f] dreg %+.2f [%.2f,%.2f]" % (
+        lc["criterion_minus_always_r"]["dacc"], *lc["criterion_minus_always_r"]["dacc_cluster_ci95"],
+        lc["criterion_minus_always_r"]["dreg"], *lc["criterion_minus_always_r"]["dreg_cluster_ci95"]))
 
     with io.open(os.path.join(OUT, "r85_units.json"), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(out, fh, indent=1)

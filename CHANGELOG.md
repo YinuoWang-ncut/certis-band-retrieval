@@ -1,3 +1,23 @@
+## r86 (2026-12-30) - r85 cold read, Plan B (abstract frozen)
+
+* FM-1: 23 workers replay the same 600 corrections (identical n,k in all 23
+  logs); 13,800 decisions are worker-replicated; LOO intervals recomputed by
+  60-batch cluster bootstrap (criterion Acc 82.3 [80.0,84.6], dAcc -3.5
+  [-5.8,-1.2], dReg +0.42 [-0.10,0.94]); leave-one-worker-out is refit
+  stability, out-of-sample via leave-one-batch-out 82.35% [80.0,84.6];
+  A9 14.21% reconciled as 485/5,400=9.0% plus 1,476/8,400=17.6%.
+* FM-3: contribution recast as measurement protocol + cost accounting;
+  criterion treated as diagnostic; certificate sentence notes effective n=3.
+* FM-4: removed 225,000 / 317x / 4.4M cross-host multipliers; keeps ~16x
+  order of magnitude with cross-host qualifier.
+* FM-5: McNemar p removed; cites cell / instance-layout / layout cluster
+  intervals (all span zero).
+* FM-6: criterion defined at first use; stage-clock sentence split; main text
+  keeps one name table in Section 2.4, A20 row aligned.
+* FM-2 not done (abstract frozen, Plan B): remains the single residual shared
+  FM; m-2 not done. Body 13 pages, refs p.13, Overfull 0, abstract unchanged;
+  appendix 12 pages, 0 errors, 0 Overfull.
+
 ## r85 (2026-12-30) - r84 cold read (readability surgery + unit checks)
 
 * AL1-AL4: rewritten Section 1.1 (task/two paths, three deliverables, takeaway),
