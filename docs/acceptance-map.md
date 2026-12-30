@@ -376,7 +376,7 @@ Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-
 
 - `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
 - `exp/out/heldout_cms.json`  sha256 `c6f8284d0a79b1eed5fbbddcf8fd1e36edaf8920a046a23b0a20cc3613f37044`  5,914 B
-- `exp/out/table7_ci.json`  sha256 `eab08aa7b9807e10ea267dd188391ce345094aaee5e5cc6acf9bf0da3c115ba7`  1,349 B
+- `exp/out/table7_ci.json`  sha256 `268aadbef548a00cbaef90d36e16b4516def21a10b8856999c4a4b29e7da878b`  3,246 B
 
 **Command**
 
@@ -390,13 +390,13 @@ python exp/table7_ci.py        # 95% process bootstrap over the 23 LOO processes
 
 - `exp/out/paper_tables.json`  sha256 `187bcf8489cc1430b432ff8c8de70c0294d08debdc1a684a5d3a0c2577f13dd3`  6,571 B
 - `exp/out/heldout_cms.json`  sha256 `c6f8284d0a79b1eed5fbbddcf8fd1e36edaf8920a046a23b0a20cc3613f37044`  5,914 B
-- `exp/out/table7_ci.json`  sha256 `eab08aa7b9807e10ea267dd188391ce345094aaee5e5cc6acf9bf0da3c115ba7`  1,349 B
+- `exp/out/table7_ci.json`  sha256 `268aadbef548a00cbaef90d36e16b4516def21a10b8856999c4a4b29e7da878b`  3,246 B
 
 **Check.** assert: reconcile_tables.py; the three baselines are fixed before the later quarter is read
 
 Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file).
 
-## Table 9 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
+## Table 8 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
 
 **Grade.** corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json
 
@@ -421,11 +421,11 @@ python exp/reconcile_tables.py
 - `exp/out/m6_scopes.json`  sha256 `c745a088de4b99235508a5ce7a5b741d35783ed191303ab3f7fda38730c094b8`  23,227 B
 - `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
 
-**Check.** assert: exp/out/m6_scopes.json summary (criterion 20/25, cutoff 21/25, unambiguous 18/20 each and 17/20 both, fit column in_fit/n_in_fit = 15, fresh block 12/12) and reconcile_tables.py exit 0
+**Check.** assert: exp/out/m6_scopes.json summary (20 scored: criterion 18/20 and cutoff 18/20; raw all-scope counters 20/25 and 21/25 include ambiguous cells; fit column in_fit/n_in_fit = 15, fresh block 12/12) and reconcile_tables.py exit 0
 
 The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 20/25, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Table 8.
 
-## Table 10 - the six scalars at 412,875 rows (Sect. 6.6)
+## Table 9 - the six scalars at 412,875 rows (Sect. 6.6)
 
 **Grade.** measured on the task; the second host T9 and the repeat host R-host
 

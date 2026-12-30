@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r81.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r81`; archive =
-`certis_v1.0-pvldb20-r81.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r82.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r82`; archive =
+`certis_v1.0-pvldb20-r82.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,10 +12,10 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` through `v1.0-pvldb20-r80`. If
+`v1.0-pvldb20-r76` through `v1.0-pvldb20-r81`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
-than the paper's 25-scope table (20/25, cutoff 21/25, each rule 18/20 scored and both
-17/20, 12/12 fresh,
+than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
+12/12 fresh,
 acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 `docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
 can be compared without running anything.
@@ -39,7 +39,7 @@ timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
 `exp/out/m6_scopes.json` (25 frozen-tuple scopes with per-cell 95% intervals,
 DME in-sample refit, the 12-scope fresh set, and the fit column of Table 9:
 `fit_sets` / `in_fit` per scope, `n_in_fit` = 15 in the summary). `python exp/p2_1_loo_refit.py`
-recomputes the leave-one-process-out column of Table 9 from the 23 replay logs; `python exp/table7_ci.py`
+recomputes the leave-one-process-out column of Table 7 from the 23 replay logs; `python exp/table7_ci.py`
 rebuilds the 95% process-bootstrap brackets of Table 7 (2,000 resamples over the 23 processes) and
 the 2,940-cell paired difference interval of Sect. 6.4 (`exp/out/table7_ci.json`);`python exp/p1_1_path_b.py` rebuilds the dev/test grid-search refit reported as artifact Table A7. ``python exp/p2_1_calibration.py`` and ``python exp/p2_1_tables.py`` rebuild artifact Tables A8-A10 (margin bins, calibration, regret CDF); ``python exp/p1_4_sgen_boot.py`` rebuilds the 340-cell bootstrap of the second generator. ``python exp/table480_cutoff.py`` rebuilds the 480-cell calibration grid behind the cutoff s = 0.25 (artifact Table A16, `exp/out/grid480.json`). ``python exp/m6_ndc_ledger.py`` rebuilds artifact Table A11, the per-NDC ledger that maps the seven SDUD NDCs of Table 9 onto the 21 cells of Table A5 and the 28 cells of the wider pull.
 Two accounting notes (r78). *Net time* in Sect. 6.4 charges the probe only on
@@ -51,6 +51,22 @@ held-out quarter (`exp/out/heldout_cms.json`, median of runs, summed over
 processes). Table 7's leave-one-out counts are those of `exp/out/table7_ci.json`;
 the pass logged in `exp/out/p2_1_lopo_calibration.json` prints the criterion at
 82.333% (2,438 misroutes, one more than the printed 2,437) and is not the source.
+
+What r82 changed (r81 cold read). FM1: Sect. 1.1 states the deliverable is a
+planning boundary and diagnostic, not a routing rule; the positioning paragraph
+now carries the three paired differences and the n>=2,000 bucket (criterion net
++0.23% vs always-B +18.5%). FM2: Figure 1 caption points to the engine boundary,
+1.1 and 6.6 state the engine 401-row contrast, and a new Table 11 sets the three
+matched 401-row shapes beside SQLite (off/on) and PostgreSQL (off). FM3: the unreproducible 20/25 vs 21/25 is gone; Table 9 and the text now agree on
+18/20 scored for the frozen tuple and 18/20 for cutoff 0.25. A6534 stays ticked:
+the stored row is n=441, k=37, so k+dp=164 > kappa*n=94 predicts scope, and the
+measured ratio 1.18 also picks scope. FM4: the external-scope paragraph opens with the transfer-not-separation
+scope. FM5: six per-layout held-out accuracies, the 18-cluster and 6-layout
+intervals, and in-sample wording for the engine refits. D5: the two dense
+passages and the m1 cutoff sentence are rewritten. Minors m1-m10: tag r81,
+direction of the paired row, always-scope after 14.1 us, 2.9e5 wording,
+(threshold, epsilon) placements. Body 13 pages, refs p.13, Overfull 0;
+appendix 9 pages, Overfull 0.
 
 What r81 changed (r80 cold read). FM-1 adds Table 8: the two held-out populations
 (2,940 cells vs 13,800 decisions) reconcile cutoff 0.25 at 88.0% and 52.8%, with the
@@ -771,14 +787,14 @@ about the corresponding access model's worst case.
 
 ## Which tree this is
 
-This is the `v1.0-pvldb20-r81` tree, the artifact for the PVLDB Vol.20 Experiment,
+This is the `v1.0-pvldb20-r82` tree, the artifact for the PVLDB Vol.20 Experiment,
 Analysis & Benchmark submission. The default branch of the repository holds the
 earlier tree (no `data/synth`, no `exp/zero_output.py`,
 `exp/lopo.py`, `exp/grid_regret.py`, `exp/units_bound.py`, `exp/fig_ratio.py`
 save path); pin the tag when you clone:
 
 ```
-git clone --branch v1.0-pvldb20-r81 https://github.com/YinuoWang-ncut/certis-band-retrieval
+git clone --branch v1.0-pvldb20-r82 https://github.com/YinuoWang-ncut/certis-band-retrieval
 ```
 
 If the tag is missing, the released zip attached to the submission is the artifact

@@ -171,6 +171,16 @@ def main():
         s = rng.integers(0, len(cl_keys), len(cl_keys))
         cbs.append((cl[s] * cln[s]).sum() / cln[s].sum() * 100)
     cbs = np.array(cbs)
+    names = np.array([x[1] for x in cs])
+    lay_keys = sorted(set(names))
+    lcl = np.array([d[names == nm].mean() for nm in lay_keys])
+    lcln = np.array([(names == nm).sum() for nm in lay_keys])
+    rng_l = np.random.default_rng(SEED + 2)
+    lbs = []
+    for _ in range(NREP):
+        s = rng_l.integers(0, len(lay_keys), len(lay_keys))
+        lbs.append((lcl[s] * lcln[s]).sum() / lcln[s].sum() * 100)
+    lbs = np.array(lbs)
     out["cells"] = dict(
         pairs=N,
         acc_criterion=float((pc == meas).mean() * 100), acc_cutoff=float((pk == meas).mean() * 100),
@@ -178,6 +188,12 @@ def main():
         cell_ci95=[float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))],
         n_clusters=len(cl_keys),
         cluster_ci95=[float(np.percentile(cbs, 2.5)), float(np.percentile(cbs, 97.5))],
+        n_layout_clusters=len(lay_keys),
+        layout_cluster_ci95=[float(np.percentile(lbs, 2.5)), float(np.percentile(lbs, 97.5))],
+        per_layout=[dict(layout=nm, n=int((names == nm).sum()),
+                         acc_criterion=float((pc[names == nm] == meas[names == nm]).mean() * 100),
+                         acc_cutoff=float((pk[names == nm] == meas[names == nm]).mean() * 100),
+                         delta_pp=float(d[names == nm].mean() * 100)) for nm in lay_keys],
         discordant_criterion_only=b, discordant_cutoff_only=c,
         mcnemar_exact_p=float(p_two))
     print("cells %d criterion %.1f cutoff %.1f delta %+.2f pp" % (

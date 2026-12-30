@@ -55,6 +55,7 @@ def summarize(n, k, win, cut_ok, crit_ok):
 def cells():
     doc = json.load(io.open(os.path.join(HERE, "n0_holdout", "n0_holdout.json"), encoding="utf-8"))
     n, k, win, cut_ok, crit_ok = [], [], [], [], []
+    by = {t: [[], [], []] for t in ORDER}
     for target in ORDER:
         c0 = doc["instances"][0]["backends"][target]["coef"]
         for hold in doc["instances"][1:]:
@@ -64,11 +65,22 @@ def cells():
             for nn in sorted(tR):
                 for kk in sorted(tB):
                     w = tB[kk] < tR[nn]
+                    co = (kk / nn < 0.25) == w
+                    cr = ((c0["dp"] + kk) < c0["kappa"] * nn) == w
                     n.append(nn); k.append(kk); win.append(w)
-                    cut_ok.append((kk / nn < 0.25) == w)
-                    crit_ok.append(((c0["dp"] + kk) < c0["kappa"] * nn) == w)
-    return summarize(np.asarray(n, float), np.asarray(k, float),
-                     np.asarray(win, bool), np.asarray(cut_ok, bool), np.asarray(crit_ok, bool))
+                    cut_ok.append(co); crit_ok.append(cr)
+                    by[target][0].append(co); by[target][1].append(cr); by[target][2].append(w)
+    out = summarize(np.asarray(n, float), np.asarray(k, float),
+                    np.asarray(win, bool), np.asarray(cut_ok, bool), np.asarray(crit_ok, bool))
+    out["per_layout"] = []
+    for t in ORDER:
+        co = np.asarray(by[t][0], bool); cr = np.asarray(by[t][1], bool)
+        out["per_layout"].append(dict(
+            layout=t, n=int(len(co)),
+            cutoff_right_pct=float(100.0 * co.mean()),
+            criterion_right_pct=float(100.0 * cr.mean()),
+            delta_pp=float(100.0 * (cr.mean() - co.mean()))))
+    return out
 
 
 def replay():

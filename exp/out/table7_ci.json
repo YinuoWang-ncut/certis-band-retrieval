@@ -104,6 +104,55 @@
    -3.3946938932867274,
    6.090004995370145
   ],
+  "n_layout_clusters": 6,
+  "layout_cluster_ci95": [
+   -6.667517006802721,
+   8.707482993197278
+  ],
+  "per_layout": [
+   {
+    "layout": "java c1",
+    "n": 490,
+    "acc_criterion": 85.10204081632654,
+    "acc_cutoff": 90.0,
+    "delta_pp": -4.8979591836734695
+   },
+   {
+    "layout": "java c2",
+    "n": 490,
+    "acc_criterion": 77.75510204081633,
+    "acc_cutoff": 92.04081632653062,
+    "delta_pp": -14.285714285714285
+   },
+   {
+    "layout": "java int",
+    "n": 490,
+    "acc_criterion": 98.77551020408163,
+    "acc_cutoff": 85.51020408163265,
+    "delta_pp": 13.26530612244898
+   },
+   {
+    "layout": "numpy",
+    "n": 490,
+    "acc_criterion": 91.02040816326532,
+    "acc_cutoff": 78.9795918367347,
+    "delta_pp": 12.040816326530612
+   },
+   {
+    "layout": "pyloop",
+    "n": 490,
+    "acc_criterion": 94.6938775510204,
+    "acc_cutoff": 88.16326530612245,
+    "delta_pp": 6.530612244897959
+   },
+   {
+    "layout": "sqlite",
+    "n": 490,
+    "acc_criterion": 87.95918367346938,
+    "acc_cutoff": 93.26530612244898,
+    "delta_pp": -5.3061224489795915
+   }
+  ],
   "discordant_criterion_only": 286,
   "discordant_cutoff_only": 250,
   "mcnemar_exact_p": 0.1305155887947063

@@ -1,3 +1,20 @@
+## r82 (2026-12-30) - r81 cold read
+
+* FM1: Sect. 1.1 first paragraph names the deliverable (planning boundary and
+  diagnostic); positioning paragraph gives all three paired regret differences and
+  the n>=2,000 bucket (+0.23% vs always-B +18.5%).
+* FM2: Figure 1 caption and 1.1 carry the engine contrast; new Table 11 lists the
+  three matched 401-row shapes for replay T9, SQLite off/on and PostgreSQL off.
+* FM3: 20/25 vs 21/25 removed; scored counts 18/20 each in 6.4 and 1.2. Table 9
+  A6534 tick stays correct (stored n=441, k=37: k+dp=164 > kappa*n=94 -> scope,
+  matching measured 1.18); the r81 reviewer used n=4,410, a digit slip.
+* FM4: external-scope paragraph names transfer of form, not separation.
+* FM5: six per-layout held-out accuracies (77.8-98.8 criterion, 79.0-93.3 cutoff),
+  18-cluster CI [-3.4,6.1], six-layout CI [-6.7,8.7]; engine refits marked in-sample.
+* Minors m1-m10: cutoff sentence direction, caption tag r81, paired-row direction,
+  14.1 us always-scope, 2.9e5, (threshold, epsilon) placements, repeat-host range.
+* Body remains 13 pages with references on p.13, Overfull 0; appendix 9 pages.
+
 ## r81 (2026-12-29) - r80 cold read
 
 * FM-1: Table 8 reconciles the 2,940-cell grid (cutoff 88.0%) and 13,800 replay
