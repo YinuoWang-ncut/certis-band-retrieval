@@ -1,3 +1,22 @@
+## r89 (2026-12-30) - r88 cold read, FZ-b target (shared FM-1 + FM-2 to zero)
+
+* FM-1 (readability): new Table 7 "who pays for what" (probe, scan/gather,
+  mask, write-back/COMMIT, build, re-key; path R vs path B; the three nested
+  obligations); Sections 6.1-6.6 each open with a conclusion sentence;
+  Section 1.1 is split into a contribution paragraph and a separate
+  diagnostic-evidence paragraph; Section 1.2 is split into three
+  one-finding paragraphs. Table numbers 1-6 are unchanged.
+* FM-2 (contribution positioning): Section 1.1 orders the outputs as
+  (i) cost protocol, (ii) empty-band certificate, (iii) criterion as
+  diagnostic; Section 9 opens with the three conditions for choosing the
+  band (n >= n0, k + dp < kappa n under the host-refitted order-controlled
+  tuple, and on the fitted per-element instrument, not inside an engine).
+* Folded into the rewritten sentences: Section 1.2(i) now reads "142
+  undecided, 68 inside, 2 forced overtake and 137 unobserved (Table A15)";
+  Section 1.1 names "the criterion and cutoff 0.25" instead of "the two rules".
+* Abstract frozen and byte-identical to r85; body 13 pages, references p.13,
+  Overfull 0. Appendix unchanged (12 pages, 0 errors, 0 Overfull).
+
 ## r88 (2026-12-30) - r87 FZ-d target (FM-3 + FM-4 + m1-m8 text fixes)
 
 * FM-3: Sections 1.2, 6.4 and 9 attribute the stopwatch agreement to the form

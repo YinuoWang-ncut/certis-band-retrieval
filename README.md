@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r88.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r88`; archive =
-`certis_v1.0-pvldb20-r88.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r89.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r89`; archive =
+`certis_v1.0-pvldb20-r89.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,7 +12,7 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` through `v1.0-pvldb20-r87`. If
+`v1.0-pvldb20-r76` through `v1.0-pvldb20-r88`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
@@ -21,6 +21,8 @@ acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 can be compared without running anything.
 
 What r85 changed (r84 cold read: readability surgery, accuracy intervals, unit naming). Section 1.1 is rewritten into a task framing, three deliverables with one number each, and one takeaway; Section 1.2 restates three findings in place; Section 2.4 adds a six-row name table (T9, T9-bot, T10, H1--H3, PF, VF). Table 4 adds paired accuracy intervals and defines the 5,400 and 1,800 units; Section 6.4 adds the worker-level interval caveat and a leave-one-batch-out refit (82.35%, 11,364/13,800; `exp/r85_units.py` -> `exp/out/r85_units.json`), and renames leave-one-process-out to leave-one-worker-out; Section 6.6 and the Table 6 caption state the three engine shapes and the two unrun dense shapes. Minor wording fixes: evaluation sets, T9 tuple order, DuckDB archived labels, $|D|$ units for overlay, self-reference in Section 6.4, tuple list.
+
+What r89 changed (r88 cold read, FZ-b target: shared FM-1 and FM-2 to zero; abstract frozen). Reads down: Table 7 "who pays for what" (probe, scan/gather, mask, write-back/COMMIT, build, re-key across the two paths and three obligations); Section 6.1-6.6 each open with a conclusion sentence; Section 1.1 split into a contribution paragraph ordered (i) cost protocol, (ii) empty-band certificate, (iii) criterion-as-diagnostic, followed by a separate diagnostic-evidence paragraph, and Section 1.2 split into three one-finding paragraphs. Contribution ordering is cost protocol first and empty-band certificate second; Section 9 opens with the three conditions for choosing the band (n >= n0, k + dp < kappa n under the host-refitted order-controlled tuple, and not inside an engine). Table numbering is unchanged (the new table is Table 7). Abstract unchanged; body 13 pages, references p.13, Overfull 0.
 
 What r88 changed (r87 FZ-d target: FM-3 + FM-4 + m1-m8 text fixes; abstract frozen). FM-3: Sections 1.2, 6.4 and 9 now attribute the stopwatch agreement to the form (9), with each object's own fitted tuple (Table A23), and mark the 2,940-cell fit as per-layout, verification-only, measured off the task; n0=594 is restricted to the CERTIS order-controlled tuple. FM-4: Table 4 caption states that the frozen tuple is the 23-run order-controlled record fit on these same 23 workers and 600 calibration corrections, so calibration is in-sample, held-out is the later quarter, and LOO refits on the other 22. m1-m8: Table 6 SQLite off 0.51-0.80; 42,111 shipped flips (42,116 archived record); Table 1 5.8-7.4 ns/row; 2.6 us probe labeled replay host T9 and 3.0 us probe labeled order-controlled record; n0=594 qualified to CERTIS tuple; three baseline policies; cache-line admission wording; A24 fit:in gloss. Abstract unchanged; body 13 pages, references p.13, Overfull 0.
 What r87 changed (r86 cold read, FZ-b target: shared FM-1 to zero; abstract frozen). Section 1.1 and Section 9 split the anchor sentence so the Table 4 claim carries its own evidence (criterion 86.0 vs always-R 91.0 on calibration), and the 2,940-cell comparison is anchored to Figure 1 and Appendix A.25; both passages and Section 6.5 replace "statistically indistinguishable" with "not statistically distinguishable at this grid size" and state the 6-layout cluster 95% CI -6.7 to +8.7 points and that no equivalence margin was pre-specified. Other fixed-major/minor items (FM-3, FM-4, FM-5, m1-m8) are left for the next round; abstract unchanged.
