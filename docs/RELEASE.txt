@@ -1,13 +1,13 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r82.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r82
-commit       adbe8ebdc7fb297da4106acd2fdcdb1abb51057e
-tree         d08f4641b3df533e4175fce06039715e2f6f8fa7
-subject      r82: r81 cold-read fixes (positioning, engine 401 table, per-layout CI, counts, density)
-archive      certis_v1.0-pvldb20-r82.zip
-archive bytes 4851596
-archive sha256 e62d103d8ac484fc99b5c8d3c53ab67de8a3bfe31fae9792521de8bbd5b2b477
+paper        PVLDB20_EAB_BandRetrieval_r83.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r83
+commit       9ed88ba61fa669d3da3e47f92d515000e286ca71
+tree         618979e8bf5ae1ce2fb67d84cf6fc3a511c54672
+subject      r83: final-check fixes (Table 11 engine p50 column, 0.51-0.83 range, acceptance map headings + Table 11 entry)
+archive      certis_v1.0-pvldb20-r83.zip
+archive bytes 4853064
+archive sha256 cc39aa6c9eaec33c3312568f2b8f58698e857a5cc11e55843110371cb52a38c0
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
@@ -17,7 +17,7 @@ Build the paper against this tree:
 Verify the tree without the CMS data:
   python reproduce.py --no-data
   python exp/reconcile_tables.py
-  python tools/acceptance_map.py                    (18 items, 0 missing files)
+  python tools/acceptance_map.py                    (19 items, 0 missing files)
 
 The commit that carries this file is one commit after the tag; its only change is
 this file, so tag tree + docs/RELEASE.txt = the record commit's tree.
