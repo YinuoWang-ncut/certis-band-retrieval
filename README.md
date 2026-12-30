@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r91.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r91`; archive =
-`certis_v1.0-pvldb20-r91.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r92.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r92`; archive =
+`certis_v1.0-pvldb20-r92.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,13 +12,15 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74` through
-`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r90`. If
+`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r91`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
 acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 `docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
 can be compared without running anything.
+
+What r92 changed (r91 cold read, FZ-b: shared FM-1 and FM-4; abstract frozen). FM-1: Table 7 now includes the free cutoff 0.25 baseline (`band iff k/n < 0.25`; p50, durability off), which agrees on 8/12 cells per engine against 6/12 for the frozen tuple; Sect. 6.6 states that none of the fitted rules exceeds the free cutoff and Sect. 7 records 8/12. New `exp/engine_cutoff_agreement.py` -> `exp/out/engine_cutoff.json` scores both obligation records (SQLite 8/12, PostgreSQL 8/12). FM-4: the name/term table moves to the opening of Sect. 2 and absorbs the process/quarter/path/regret terms; a 401-row, k=17 running example threads Sect. 3.3 -> Sect. 6.4 with the second worked cell removed; Sect. 1 is rewritten to lower number density. FM-3: Sect. 6.5 reports per-ledger rates 13/98, 20/253 and 1/32 and labels the pooled 34/383 descriptive, with no interval; Sect. 1 and Conclusion use the per-ledger rates. FM-2 (appendix): Appendix Table A10 caption replaces the unlabelled (0.22-0.66%) with the 60-batch cluster interval [-0.10, 0.94] and notes the 23-process cluster 0.22-0.64% (appendix PDF rebuilt, 12 pages). Abstract unchanged; body 13 pages, references p.13, Overfull 0.
 
 What r91 changed (r90 cold read, P0-1: second independent public rule workload; abstract frozen). New Table 4 adds USDA FNS SNAP QC FY2024 active cases: 44,891 rows, 490 natural state x household-size scopes, uniform 200% FPL cap, counterfactual BBCE withdrawal to the federal 130% gross-income screen. Frozen definition: main flips require FSGRTEST=0, PURE_PA=0 and CAT_ELIG in {1,2,3}; 4,020 in-band rows, 1,693 flips (3.77% unweighted, 4.12% FYWGT), CAT_ELIG=2-only lower bound 1,451 flips (3.50% FYWGT), 334 above-cap candidates outside the band; natural scopes with n>=50 have 15/189 empty and 34/189 zero-flip; deterministic row-count-matched 401/6,969 subsamples give 8/410 flips (1.78%/6.80% FYWGT). Sect. 3.1, Sect. 6.3 and Sect. 7 (Scope) integrate the workload; to hold 13 pages, equivalent wording was compressed in Sect. 6.3/6.4, Related Work and Conclusion, and table-caption font set to scriptsize. All later tables shift by one: baselines Table 5, six scalars Table 6, instrument Table 7, obligations Table 8. Source: `exp/snapqc_pilot_bbce.py` -> `exp/out/snapqc_pilot_bbce_results.json` and `snapqc_pilot_bbce_scopes.csv` (raw SNAP QC CSV not redistributed). Body 13 pages, references p.13, Overfull 0.
 

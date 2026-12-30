@@ -537,6 +537,8 @@ Q_R is added to path R only; the T9 band path is held fixed. The engine's 1,566 
 - `exp/out/pg_obligation.json`  sha256 `19310ad051941c65b178801c13573b023100103495353288c70e9af9c94f2905`  5,978 B
 - `exp/engine_loo.py`  sha256 `cb472a5dd7e87faad92c4cfe71b84fcf08c63e8bbf10c2ab4b13e62056d4e333`  3,006 B
 - `exp/out/engine_loo.json`  sha256 `205d5771f1c59196657e0ecdacb7c136495a982f42970da13656b46fc2a8db62`  5,553 B
+- `exp/engine_cutoff_agreement.py`  sha256 `1af9f8ce58d37310485a6253a7f7e5bb9a3b2bac4d04af586d53a83438578986`  1,916 B
+- `exp/out/engine_cutoff.json`  sha256 `d43f27b6c39c0e6450faf1e72855366fb5796a79fa71f9551443f4ab7210e36b`  5,028 B
 
 **Command**
 
@@ -546,6 +548,7 @@ python exp/sqlite_obligation.py all --processes 3 --reps 30
 python exp/sqlite_durability.py --processes 3 --reps 30
 python exp/pg_obligation.py all --processes 3 --reps 30
 python exp/engine_loo.py      # leave-one-cell-out over the 12 cells per engine
+python exp/engine_cutoff_agreement.py   # free cutoff 0.25: band iff k/n < 0.25
 ```
 
 **Output**
@@ -555,10 +558,11 @@ python exp/engine_loo.py      # leave-one-cell-out over the 12 cells per engine
 - `exp/out/sqlite_durability.json`  sha256 `57d615915c85ae652d5431a1881888f411370b928a1e09132223d24fdb0d9bf2`  8,449 B
 - `exp/out/pg_obligation.json`  sha256 `19310ad051941c65b178801c13573b023100103495353288c70e9af9c94f2905`  5,978 B
 - `exp/out/engine_loo.json`  sha256 `205d5771f1c59196657e0ecdacb7c136495a982f42970da13656b46fc2a8db62`  5,553 B
+- `exp/out/engine_cutoff.json`  sha256 `d43f27b6c39c0e6450faf1e72855366fb5796a79fa71f9551443f4ab7210e36b`  5,028 B
 
-**Check.** assert: replay paired medians 1.227 / 1.120 / 1.152; SQLite off p50 0.536 / 0.799 / 0.508; SQLite on p50 0.962 / 0.972 / 0.958; PostgreSQL off p50 0.669 / 0.825 / 0.559; frozen 6/12 each; LOO 4/12 SQLite, 6/12 PostgreSQL
+**Check.** assert: replay paired medians 1.227 / 1.120 / 1.152; SQLite off p50 0.536 / 0.799 / 0.508; SQLite on p50 0.962 / 0.972 / 0.958; PostgreSQL off p50 0.669 / 0.825 / 0.559; frozen 6/12 each; cutoff 0.25 8/12 each (p50, durability off); LOO 4/12 SQLite, 6/12 PostgreSQL
 
-Replay column read from e2e_breakeven.json (paired median TB/TR as in Table A1); engine columns read from the rows_data ratio_p50 fields (the same p50 B/R statistic as Table A17). The leave-one-cell-out columns are exp/out/engine_loo.json: 4/12 SQLite and 6/12 PostgreSQL, both at or below 6/12.
+Replay column read from e2e_breakeven.json (paired median TB/TR as in Table A1); engine columns read from the rows_data ratio_p50 fields (the same p50 B/R statistic as Table A17). The leave-one-cell-out columns are exp/out/engine_loo.json: 4/12 SQLite and 6/12 PostgreSQL, both at or below 6/12. The free cutoff 0.25 agreement is exp/out/engine_cutoff.json (band iff k/n < 0.25; 8/12 per engine, same verdicts under p50 and paired median).
 
 ## Fig. 2 - the five stages of one correction (Sect. 5)
 

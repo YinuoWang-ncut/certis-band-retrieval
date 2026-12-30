@@ -1,3 +1,28 @@
+## r92 (2026-12-30) - r91 cold read, FZ-b shared FM-1 and FM-4 (abstract frozen)
+
+* FM-1: Table 7 adds the free cutoff 0.25 baseline (`band iff k/n < 0.25`; p50,
+  durability off): 8/12 cells per engine (SQLite and PostgreSQL), against
+  6/12 frozen, 5/12 and 6/12 refits, 4/12 and 6/12 LOO. New
+  `exp/engine_cutoff_agreement.py` -> `exp/out/engine_cutoff.json` records
+  the per-cell k/n verdicts (SQLite 8/12, PostgreSQL 8/12). Sect. 6.6 and
+  Sect. 7 state that no fitted rule exceeds the free cutoff.
+* FM-4: the name/term table moves to the opening of Sect. 2 and absorbs the
+  process / quarter / path R,B / regret terms; a 401-row, k=17 running
+  example threads Sect. 3.3 -> Sect. 6.4, and the 44,606-row second worked
+  cell is removed (remaining cells point to Appendix Table A1); Sect. 1 is
+  rewritten at lower number density.
+* FM-3: Sect. 6.5 reports the three ledgers separately (MUE 13/98, PTP
+  20/253, DME 1/32); the pooled 34/383 (8.9%) is marked descriptive with no
+  cross-release estimate or interval. Sect. 1 and Conclusion use the
+  per-ledger rates.
+* FM-2 (appendix): Appendix Table A10 caption replaces the unlabelled
+  (0.22-0.66%) with the 95% 60-batch cluster interval [-0.10, 0.94] and
+  notes the 23-process cluster over the same decisions gives 0.22-0.64%;
+  `docs/appendix-A.pdf` rebuilt at 12 pages, Overfull 0.
+* Table numbering unchanged (baselines Table 5, six scalars Table 6,
+  instrument Table 7, obligations Table 8). Abstract identical to r91; body
+  13 pages, references p.13, Overfull 0.
+
 ## r91 (2026-12-30) - r90 cold read, P0-1 second public rule workload (abstract frozen)
 
 * New Table 4: USDA FNS SNAP QC FY2024 as a second non-CMS public rule

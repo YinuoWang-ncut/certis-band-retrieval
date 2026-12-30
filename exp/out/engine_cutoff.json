@@ -1,0 +1,239 @@
+{
+ "rule": "predict band iff k/n < 0.25",
+ "cutoff": 0.25,
+ "metric": "agreement with recorded band_wins (p50 B/R; paired median agrees on every cell)",
+ "engines": {
+  "SQLite": {
+   "engine": "SQLite 3.53.1",
+   "cells": 12,
+   "agree": 8,
+   "misses": 4,
+   "answers": [
+    {
+     "tag": "s401/masked/sparse",
+     "n": 401,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "s401/flip/dense",
+     "n": 401,
+     "k": 123,
+     "k_over_n": 0.306733,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "s401/mixed/sparse",
+     "n": 401,
+     "k": 5,
+     "k_over_n": 0.012469,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q1/masked/sparse",
+     "n": 6969,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q1/flip/dense",
+     "n": 6969,
+     "k": 2274,
+     "k_over_n": 0.326302,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "q1/mixed/sparse",
+     "n": 6969,
+     "k": 117,
+     "k_over_n": 0.016789,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "med/masked/sparse",
+     "n": 44606,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "med/flip/dense",
+     "n": 44606,
+     "k": 14658,
+     "k_over_n": 0.328611,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "med/mixed/sparse",
+     "n": 44606,
+     "k": 763,
+     "k_over_n": 0.017105,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q3/masked/sparse",
+     "n": 412875,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q3/flip/dense",
+     "n": 412875,
+     "k": 135551,
+     "k_over_n": 0.32831,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "q3/mixed/sparse",
+     "n": 412875,
+     "k": 7061,
+     "k_over_n": 0.017102,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    }
+   ]
+  },
+  "PostgreSQL": {
+   "engine": "PostgreSQL 16.4",
+   "cells": 12,
+   "agree": 8,
+   "misses": 4,
+   "answers": [
+    {
+     "tag": "s401/masked/sparse",
+     "n": 401,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "s401/flip/dense",
+     "n": 401,
+     "k": 123,
+     "k_over_n": 0.306733,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "s401/mixed/sparse",
+     "n": 401,
+     "k": 5,
+     "k_over_n": 0.012469,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q1/masked/sparse",
+     "n": 6969,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q1/flip/dense",
+     "n": 6969,
+     "k": 2274,
+     "k_over_n": 0.326302,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "q1/mixed/sparse",
+     "n": 6969,
+     "k": 117,
+     "k_over_n": 0.016789,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "med/masked/sparse",
+     "n": 44606,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "med/flip/dense",
+     "n": 44606,
+     "k": 14658,
+     "k_over_n": 0.328611,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "med/mixed/sparse",
+     "n": 44606,
+     "k": 763,
+     "k_over_n": 0.017105,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q3/masked/sparse",
+     "n": 412875,
+     "k": 0,
+     "k_over_n": 0.0,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    },
+    {
+     "tag": "q3/flip/dense",
+     "n": 412875,
+     "k": 135551,
+     "k_over_n": 0.32831,
+     "predicted_band": false,
+     "measured_band_wins": true,
+     "agree": false
+    },
+    {
+     "tag": "q3/mixed/sparse",
+     "n": 412875,
+     "k": 7061,
+     "k_over_n": 0.017102,
+     "predicted_band": true,
+     "measured_band_wins": true,
+     "agree": true
+    }
+   ]
+  }
+ }
+}
