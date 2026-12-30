@@ -1,3 +1,16 @@
+## r87 (2026-12-30) - r86 cold read, FZ-b target (shared FM-1 to zero)
+
+* FM-1: Section 1.1 and Section 9 split the "(Table 4)" anchor: the Table 4
+  claim now carries criterion 86.0 vs always-R 91.0 on calibration; the
+  2,940-cell comparison is tied to Figure 1 and Appendix A.25.
+* FM-2 wording: "statistically indistinguishable" replaced by "not
+  statistically distinguishable at this grid size" in Section 1.1, Section 9
+  and Section 6.5, with the 6-layout cluster 95% CI -6.7 to +8.7 points and
+  the statement that no equivalence margin was pre-specified.
+* Not changed this round: FM-3, FM-4, FM-5, m1-m8 (not shared; report says
+  they do not block acceptance); abstract frozen and byte-identical to r85.
+  Body 13 pages, references start p.13, Overfull 0.
+
 ## r86 (2026-12-30) - r85 cold read, Plan B (abstract frozen)
 
 * FM-1: 23 workers replay the same 600 corrections (identical n,k in all 23
