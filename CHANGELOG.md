@@ -1,3 +1,27 @@
+## r88 (2026-12-30) - r87 FZ-d target (FM-3 + FM-4 + m1-m8 text fixes)
+
+* FM-3: Sections 1.2, 6.4 and 9 attribute the stopwatch agreement to the form
+  (9), each object with its own fitted tuple (Table A23); the 2,940-cell fit
+  is marked per-layout, verification-only, measured off the task, and n0=594
+  is restricted to the CERTIS order-controlled tuple. Section 6.4 title kept.
+* FM-4: Table 4 caption states the frozen tuple is the 23-run order-controlled
+  record fit on these same 23 workers and 600 calibration corrections, so the
+  calibration criterion column is in-sample; held-out is the later quarter;
+  LOO refits on the other 22.
+* m1: Table 6 SQLite off 401-row B/R 0.51-0.83 -> 0.51-0.80.
+* m2: 42,111 shipped flips led in Section 1.2 and Section 6.1, 42,116 kept as
+  archived record.
+* m3: Table 1 5.8-7.3 -> 5.8-7.4 ns/row.
+* m4: 2.6 us probe labeled replay host T9; 3.0 us probe labeled
+  order-controlled record.
+* m5: n0=594 qualified to the CERTIS order-controlled tuple.
+* m6: "three zero-threshold policies" -> "three baseline policies".
+* m7: Section 4.4 admission test on cache lines, not on latency.
+* m8: Section 6.4 25 external scopes adds the A24 fit:in gloss (DME programme
+  refit, not the scored tuple or cutoff).
+* Abstract frozen and byte-identical to r85; body 13 pages, references p.13,
+  Overfull 0. Appendix unchanged (12 pages, 0 errors, 0 Overfull).
+
 ## r87 (2026-12-30) - r86 cold read, FZ-b target (shared FM-1 to zero)
 
 * FM-1: Section 1.1 and Section 9 split the "(Table 4)" anchor: the Table 4

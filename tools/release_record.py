@@ -22,7 +22,7 @@ def git(*args):
 
 
 def main():
-    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r87'
+    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r88'
     commit = git('rev-parse', tag + '^{commit}')
     tree = git('rev-parse', tag + '^{tree}')
     subject = git('log', '-1', '--format=%s', commit)
@@ -34,7 +34,7 @@ def main():
     sha = hashlib.sha256(data).hexdigest()
     txt = """Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r87.pdf, 13 pages, references start p.13
+paper        PVLDB20_EAB_BandRetrieval_r88.pdf, 13 pages, references start p.13
 tag          %s
 commit       %s
 tree         %s
