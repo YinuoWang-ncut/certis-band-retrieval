@@ -101,7 +101,7 @@ ROWS = [
       "python exp/n0_holdout/n0_holdout.py  # re-times all six layouts, needs a JDK, ~90 s"],
      ["exp/n0_holdout/n0_holdout_summary.json"],
      "assert: exp/n0_holdout/n0_holdout_summary.json",
-     "kappa spans 0.030 to 1.723 across the six layouts; the CERTIS row is Table 5's order-controlled tuple (0.214)."),
+     "kappa spans 0.030 to 1.723 across the six layouts; the CERTIS row is Table 6's order-controlled tuple (0.214)."),
 
     ("Fig. 1 - the decision map on held-out instances (Sect. I)",
      "measured off the task; counts only, no timing",
@@ -154,7 +154,7 @@ ROWS = [
       "cd exp/path_r_h2h && python path_r_h2h.py"],
      ["exp/ivm_h2h/ivm_h2h.json", "exp/path_r_h2h/path_r_h2h.json"],
      "record (shipped); needs a Rust toolchain to re-time",
-     "The oracle row is the headroom bound of a candidate index, not a system; the second microarchitecture is the three-run repeat on both machines behind the direction reported in Table 5."),
+     "The oracle row is the headroom bound of a candidate index, not a system; the second microarchitecture is the three-run repeat on both machines behind the direction reported in Table 6."),
 
     ("Appendix Table A20 - notation (Sect. 2)",
      "ledger: no measured value in the table",
@@ -173,7 +173,16 @@ ROWS = [
      "assert: python exp/reconcile_tables.py exits 0 on the r73 PDF",
      "Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-2,000 bucket are the two rows quoted in Sect. 6.4 and in the minor m5 sentence."),
 
-    ("Table 4 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)",
+    ("Table 4 - SNAP QC FY2024, second public rule workload (Sect. 6.3)",
+     "external public-use records: USDA FNS SNAP Quality Control FY2024 public-use CSV, not redistributed",
+     ["external:https://www.fna.usda.gov/ (SNAP QC public-use FY2024 CSV, qc_pub_fy2024.csv)",
+      "exp/snapqc_pilot_bbce.py"],
+     ["python exp/snapqc_pilot_bbce.py <qc_pub_fy2024.csv>  # writes exp/out/snapqc_pilot_bbce_results.json and scopes CSV"],
+     ["exp/out/snapqc_pilot_bbce_results.json", "exp/out/snapqc_pilot_bbce_scopes.csv"],
+     "assert: results global_counts n 44891, band_k_130_to_200 4020, in_band_flips 1693, in_band_flips_FYWGT_pct 4.12, conservative_CAT_ELIG2_only_flips 1451 (3.496% FYWGT), outside_uniform_200pct_band 334; scope_summary n_scopes 490, by_min_n['50'] k0 15 of 189",
+     "Frozen setting: natural state x size scopes, uniform 200% FPL cap (GROSSCRN, 2*NETSCRN], federal 130% screen after BBCE withdrawal, CAT_ELIG in {1,2,3} main and CAT_ELIG=2-only lower bound. Deterministic row-count-matched 401/6,969 subsamples match the 405-row Virginia x size-1 scope and 7,078-row size-2 scope; the table prints the natural scopes and puts the subsamples in the caption."),
+
+    ("Table 5 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)",
      "measured on the task, derived from the same 23 stored logs",
      ["exp/out/paper_tables.json", "exp/out/heldout_cms.json", "exp/out/table7_ci.json"],
      ["python exp/reconcile_tables.py",
@@ -195,7 +204,7 @@ ROWS = [
      "assert: exp/out/m6_scopes.json summary (20 scored: criterion 18/20 and cutoff 18/20; raw all-scope counters 20/25 and 21/25 include ambiguous cells; fit column in_fit/n_in_fit = 15, fresh block 12/12) and reconcile_tables.py exit 0",
      "The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 18/20, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Appendix Table A24."),
 
-    ("Table 5 - the six scalars at 412,875 rows (Sect. 6.6)",
+    ("Table 6 - the six scalars at 412,875 rows (Sect. 6.6)",
      "measured on the task; the second host T9 and the repeat host R-host",
      ["exp/out/e2e_breakeven.json", "exp/out/e2e_breakeven_p1.json",
       "exp/out/e2e_breakeven_p2.json", "exp/out/e2e_breakeven_p3.json",
@@ -214,7 +223,7 @@ ROWS = [
      "assert: 401-row thresholds 2.479-2.749 us; dense 6,969-row thresholds 8.457-19.524 us; six 6,969-row cells (three sparse already at Q_R=0) and six 401-row cells are band-favored at Q_R=1,500 and 2,000 us",
      "Q_R is added to path R only; the T9 band path is held fixed. The engine's 1,566 vs 1,018 us discovery costs are the motivating scale, not an input to the replay sensitivity."),
 
-    ("Table 6 - instrument x crossing and engine leave-one-out (Sect. 6.6)",
+    ("Table 7 - instrument x crossing and engine leave-one-out (Sect. 6.6)",
      "measured on the task; replay T9 paired medians (Table A1), engine p50 B/R (Tables A1 and A17); no new timing",
      ["exp/out/e2e_breakeven.json", "exp/out/sqlite_obligation.json",
       "exp/out/sqlite_durability.json", "exp/out/pg_obligation.json",

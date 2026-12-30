@@ -203,7 +203,7 @@ python exp/n0_holdout/n0_holdout.py  # re-times all six layouts, needs a JDK, ~9
 
 **Check.** assert: exp/n0_holdout/n0_holdout_summary.json
 
-kappa spans 0.030 to 1.723 across the six layouts; the CERTIS row is Table 5's order-controlled tuple (0.214).
+kappa spans 0.030 to 1.723 across the six layouts; the CERTIS row is Table 6's order-controlled tuple (0.214).
 
 ## Fig. 1 - the decision map on held-out instances (Sect. I)
 
@@ -345,7 +345,7 @@ cd exp/path_r_h2h && python path_r_h2h.py
 
 **Check.** record (shipped); needs a Rust toolchain to re-time
 
-The oracle row is the headroom bound of a candidate index, not a system; the second microarchitecture is the three-run repeat on both machines behind the direction reported in Table 5.
+The oracle row is the headroom bound of a candidate index, not a system; the second microarchitecture is the three-run repeat on both machines behind the direction reported in Table 6.
 
 ## Appendix Table A20 - notation (Sect. 2)
 
@@ -392,7 +392,31 @@ python exp/reconcile_tables.py  # survives only if Tables 7, 9 and A14 match the
 
 Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-2,000 bucket are the two rows quoted in Sect. 6.4 and in the minor m5 sentence.
 
-## Table 4 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
+## Table 4 - SNAP QC FY2024, second public rule workload (Sect. 6.3)
+
+**Grade.** external public-use records: USDA FNS SNAP Quality Control FY2024 public-use CSV, not redistributed
+
+**Input**
+
+- external:https://www.fna.usda.gov/ (SNAP QC public-use FY2024 CSV, qc_pub_fy2024.csv)
+- `exp/snapqc_pilot_bbce.py`  sha256 `b6ebbe4175d02c949d753ab6f479c165bbdc3bae8c74d3e19125070e5b7baca1`  8,867 B
+
+**Command**
+
+```
+python exp/snapqc_pilot_bbce.py <qc_pub_fy2024.csv>  # writes exp/out/snapqc_pilot_bbce_results.json and scopes CSV
+```
+
+**Output**
+
+- `exp/out/snapqc_pilot_bbce_results.json`  sha256 `d99e8e738e0f7094552f812bcf40e028dece6ba970f14413df1d83ff40e11b8f`  6,424 B
+- `exp/out/snapqc_pilot_bbce_scopes.csv`  sha256 `b4038254dea440e8d10894f6f9932409af582a6362713cdd2a8a307fb3f407dc`  21,313 B
+
+**Check.** assert: results global_counts n 44891, band_k_130_to_200 4020, in_band_flips 1693, in_band_flips_FYWGT_pct 4.12, conservative_CAT_ELIG2_only_flips 1451 (3.496% FYWGT), outside_uniform_200pct_band 334; scope_summary n_scopes 490, by_min_n['50'] k0 15 of 189
+
+Frozen setting: natural state x size scopes, uniform 200% FPL cap (GROSSCRN, 2*NETSCRN], federal 130% screen after BBCE withdrawal, CAT_ELIG in {1,2,3} main and CAT_ELIG=2-only lower bound. Deterministic row-count-matched 401/6,969 subsamples match the 405-row Virginia x size-1 scope and 7,078-row size-2 scope; the table prints the natural scopes and puts the subsamples in the caption.
+
+## Table 5 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
 
 **Grade.** measured on the task, derived from the same 23 stored logs
 
@@ -449,7 +473,7 @@ python exp/reconcile_tables.py
 
 The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 18/20, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Appendix Table A24.
 
-## Table 5 - the six scalars at 412,875 rows (Sect. 6.6)
+## Table 6 - the six scalars at 412,875 rows (Sect. 6.6)
 
 **Grade.** measured on the task; the second host T9 and the repeat host R-host
 
@@ -501,7 +525,7 @@ python exp/qr_sensitivity.py   # paired median T_B - T_R(0) thresholds
 
 Q_R is added to path R only; the T9 band path is held fixed. The engine's 1,566 vs 1,018 us discovery costs are the motivating scale, not an input to the replay sensitivity.
 
-## Table 6 - instrument x crossing and engine leave-one-out (Sect. 6.6)
+## Table 7 - instrument x crossing and engine leave-one-out (Sect. 6.6)
 
 **Grade.** measured on the task; replay T9 paired medians (Table A1), engine p50 B/R (Tables A1 and A17); no new timing
 

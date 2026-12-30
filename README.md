@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r90.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r90`; archive =
-`certis_v1.0-pvldb20-r90.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r91.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r91`; archive =
+`certis_v1.0-pvldb20-r91.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,7 +12,7 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74` through
-`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r89`. If
+`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r90`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
@@ -20,7 +20,9 @@ acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 `docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
 can be compared without running anything.
 
-What r90 changed (r89 cold read, user-scoped four fixes; abstract host-qualified). Abstract: the 412,875-row sentence is restricted to replay host T9 and states that a repeat host reverses the three dense cells. Table 5: prints 95% t intervals over the three per-process medians (cluster=process, 60 reps within process; `exp/table5_cluster.py` -> `exp/out/table5_cluster.json`), with all six upper bounds below 1 (max 0.926) and max process-median range 0.023. Eq. (8) adds scope discovery Q_R; Sect. 6.6 adds the Q_R sensitivity on the 401-row and 6,969-row cells (401 flips at 2.48-2.75 us, dense 6,969 at 8.46-19.52 us; `exp/qr_sensitivity.py` -> `exp/out/qr_sensitivity.json`). Table 4 caption states pooled vs median-of-three replay, and its bottom row is labelled net time vs always-R; Table 5 caption prints endpoint/cluster units. Table 7 gains the discovery row. Body 13 pages, references p.13, Overfull 0.
+What r91 changed (r90 cold read, P0-1: second independent public rule workload; abstract frozen). New Table 4 adds USDA FNS SNAP QC FY2024 active cases: 44,891 rows, 490 natural state x household-size scopes, uniform 200% FPL cap, counterfactual BBCE withdrawal to the federal 130% gross-income screen. Frozen definition: main flips require FSGRTEST=0, PURE_PA=0 and CAT_ELIG in {1,2,3}; 4,020 in-band rows, 1,693 flips (3.77% unweighted, 4.12% FYWGT), CAT_ELIG=2-only lower bound 1,451 flips (3.50% FYWGT), 334 above-cap candidates outside the band; natural scopes with n>=50 have 15/189 empty and 34/189 zero-flip; deterministic row-count-matched 401/6,969 subsamples give 8/410 flips (1.78%/6.80% FYWGT). Sect. 3.1, Sect. 6.3 and Sect. 7 (Scope) integrate the workload; to hold 13 pages, equivalent wording was compressed in Sect. 6.3/6.4, Related Work and Conclusion, and table-caption font set to scriptsize. All later tables shift by one: baselines Table 5, six scalars Table 6, instrument Table 7, obligations Table 8. Source: `exp/snapqc_pilot_bbce.py` -> `exp/out/snapqc_pilot_bbce_results.json` and `snapqc_pilot_bbce_scopes.csv` (raw SNAP QC CSV not redistributed). Body 13 pages, references p.13, Overfull 0.
+
+What r90 changed (r89 cold read, user-scoped four fixes; abstract host-qualified). Abstract: the 412,875-row sentence is restricted to replay host T9 and states that a repeat host reverses the three dense cells. Table 5: prints 95% t intervals over the three per-process medians (cluster=process, 60 reps within process; `exp/table5_cluster.py` -> `exp/out/table5_cluster.json`), with all six upper bounds below 1 (max 0.926) and max process-median range 0.023. Eq. (8) adds scope discovery Q_R; Sect. 6.6 adds the Q_R sensitivity on the 401-row and 6,969-row cells (401 flips at 2.48-2.75 us, dense 6,969 at 8.46-19.52 us; `exp/qr_sensitivity.py` -> `exp/out/qr_sensitivity.json`). Table 4 caption states pooled vs median-of-three replay, and its bottom row is labelled net time vs always-R; Table 5 caption prints endpoint/cluster units. Table 7 gains the discovery row. Body 13 pages, references p.13, Overfull 0. (Table numbers in this paragraph predate the r91 insert.)
 
 What r89 changed (r88 cold read, FZ-b target: shared FM-1 and FM-2 to zero; abstract frozen). Reads down: Table 7 "who pays for what" (probe, scan/gather, mask, write-back/COMMIT, build, re-key across the two paths and three obligations); Section 6.1-6.6 each open with a conclusion sentence; Section 1.1 split into a contribution paragraph ordered (i) cost protocol, (ii) empty-band certificate, (iii) criterion-as-diagnostic, followed by a separate diagnostic-evidence paragraph, and Section 1.2 split into three one-finding paragraphs. Contribution ordering is cost protocol first and empty-band certificate second; Section 9 opens with the three conditions for choosing the band (n >= n0, k + dp < kappa n under the host-refitted order-controlled tuple, and not inside an engine). Table numbering is unchanged (the new table is Table 7). Abstract unchanged; body 13 pages, references p.13, Overfull 0.
 

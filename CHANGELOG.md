@@ -1,3 +1,29 @@
+## r91 (2026-12-30) - r90 cold read, P0-1 second public rule workload (abstract frozen)
+
+* New Table 4: USDA FNS SNAP QC FY2024 as a second non-CMS public rule
+  workload. 44,891 active cases in 490 natural state x household-size
+  scopes; uniform 200% FPL cap band (GROSSCRN, 2*NETSCRN]; counterfactual
+  state BBCE withdrawal to the federal 130% gross-income screen. Main flip
+  requires FSGRTEST=0, PURE_PA=0, CAT_ELIG in {1,2,3}: 4,020 in-band rows,
+  1,693 flips (3.77% unweighted, 4.12% FYWGT); CAT_ELIG=2-only lower bound
+  1,451 flips (3.50% FYWGT); 334 above-cap candidates outside the band;
+  n>=50 natural scopes: 15/189 empty, 34/189 zero-flip; deterministic
+  row-count-matched 401/6,969 subsamples: 8/410 flips (1.78%/6.80% FYWGT).
+* Section 3.1 adds the fiscal-year gross-income screen and active-case
+  sample month to the time-axes paragraph. Section 6.3 hosts the table.
+  Section 7 Scope integrates SNAP QC while retaining the original scope
+  facts (the T10 index build point is written as the third host's SQLite
+  cross-host comparison); baseline, six-scalar, instrument and obligation
+  tables shift to Tables 5-8.
+* To hold the 13-page limit, equivalent wording was compressed in Sect. 6.3
+  (Families A/B and release-delta paragraphs), Sect. 6.4, Related Work and
+  the Conclusion; all numbers and scope facts are retained. SNAP table
+  caption is scriptsize so the table and caption fit the column.
+* New `exp/snapqc_pilot_bbce.py` -> `exp/out/snapqc_pilot_bbce_results.json`
+  and `exp/out/snapqc_pilot_bbce_scopes.csv`; the 92 MB raw FNS CSV is not
+  redistributed, and the script accepts its path as argv[1] or SNAPQC_CSV.
+* Body 13 pages, references p.13, Overfull 0; abstract unchanged.
+
 ## r90 (2026-12-30) - r89 cold read, user-scoped four fixes
 
 * FM-2 (abstract): the 412,875-row sentence is restricted to replay host T9

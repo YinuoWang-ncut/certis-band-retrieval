@@ -1,0 +1,228 @@
+{
+  "data_path": "E:\\datasets\\snapqc\\fy2024\\qc_pub_fy2024.csv",
+  "rule": {
+    "counterfactual": "state withdraws BBCE; gross limit returns from uniform 200% FPL cap to Federal 130% FPL gross screen",
+    "baseline_verdict": "active SNAP unit eligible (categorical/BBCE support among supports)",
+    "post_edit_verdict": "ineligible if FSGRTEST==0 and PURE_PA==0; otherwise eligible",
+    "band": "(GROSSCRN, 2*NETSCRN]",
+    "flip_set": "in band AND FSGRTEST==0 AND PURE_PA==0 AND CAT_ELIG in {1,2,3}",
+    "caveat": "counterfactual active-case workload; not an observed administrative panel; 200% uniform cap used; 334 BBCE-exit candidates above the uniform 200% band are counted separately in bbce_exit_candidates_all"
+  },
+  "field_checks": {
+    "FSGRINC": {
+      "missing": 0,
+      "dtype": "int64",
+      "min": 0.0,
+      "median": 963.0,
+      "max": 20831.0
+    },
+    "FSUSIZE": {
+      "missing": 0,
+      "dtype": "int64"
+    },
+    "GROSSCRN": {
+      "missing": 0,
+      "dtype": "int64"
+    },
+    "NETSCRN": {
+      "missing": 0,
+      "dtype": "int64"
+    },
+    "HWGT": {
+      "missing": 0,
+      "dtype": "float64",
+      "sum": 259135039.47
+    },
+    "FYWGT": {
+      "missing": 0,
+      "dtype": "float64",
+      "sum": 21594586.62
+    },
+    "FSGRTEST": {
+      "missing": 0,
+      "dtype": "int64"
+    },
+    "FSELDER": {
+      "missing": 0,
+      "dtype": "int64"
+    },
+    "CAT_ELIG": {
+      "missing": 0,
+      "dtype": "int64"
+    },
+    "PURE_PA": {
+      "missing": 0,
+      "dtype": "int64"
+    }
+  },
+  "global_counts": {
+    "n": 44891,
+    "fywgt_total": 21594586.62,
+    "federal_gross_test_fail_FSGRTEST0": 2062,
+    "of_those_pure_PA": 35,
+    "bbce_exit_candidates_all": 2027,
+    "bbce_exit_candidates_all_FYWGT": 1106047.28,
+    "bbce_exit_candidates_all_FYWGT_pct": 5.122,
+    "band_k_130_to_200": 4020,
+    "in_band_flips": 1693,
+    "in_band_flips_pct_unweighted": 3.771,
+    "in_band_flips_FYWGT": 889623.31,
+    "in_band_flips_FYWGT_pct": 4.12,
+    "outside_uniform_200pct_band": 334,
+    "flip_by_CAT_ELIG": {
+      "1": 234,
+      "2": 1451,
+      "3": 8
+    },
+    "flip_by_FSELDER": {
+      "0": 1693
+    },
+    "conservative_CAT_ELIG2_only_flips": 1451,
+    "conservative_CAT_ELIG2_only_FYWGT": 755046.4,
+    "conservative_CAT_ELIG2_only_FYWGT_pct": 3.496
+  },
+  "scope_summary": {
+    "n_scopes": 490,
+    "k0_scopes": 187,
+    "flip0_scopes": 216,
+    "k0_pct": 38.16,
+    "flip0_pct": 44.08,
+    "scopes_with_flips": 274,
+    "median_n_scopes_with_flips": 63.0,
+    "median_flip_pct_scopes_with_flips": 9.09,
+    "by_min_n": {
+      "0": {
+        "scopes": 490,
+        "k0": 187,
+        "k0_pct": 38.16,
+        "flip0": 216,
+        "flip0_pct": 44.08,
+        "median_n": 30.0,
+        "median_flips": 1.0
+      },
+      "30": {
+        "scopes": 245,
+        "k0": 26,
+        "k0_pct": 10.61,
+        "flip0": 49,
+        "flip0_pct": 20.0,
+        "median_n": 97.0,
+        "median_flips": 5.0
+      },
+      "50": {
+        "scopes": 189,
+        "k0": 15,
+        "k0_pct": 7.94,
+        "flip0": 34,
+        "flip0_pct": 17.99,
+        "median_n": 127.0,
+        "median_flips": 6.0
+      },
+      "100": {
+        "scopes": 119,
+        "k0": 7,
+        "k0_pct": 5.88,
+        "flip0": 23,
+        "flip0_pct": 19.33,
+        "median_n": 161.0,
+        "median_flips": 7.0
+      },
+      "200": {
+        "scopes": 50,
+        "k0": 0,
+        "k0_pct": 0.0,
+        "flip0": 10,
+        "flip0_pct": 20.0,
+        "median_n": 539.5,
+        "median_flips": 6.5
+      },
+      "400": {
+        "scopes": 44,
+        "k0": 0,
+        "k0_pct": 0.0,
+        "flip0": 8,
+        "flip0_pct": 18.18,
+        "median_n": 544.5,
+        "median_flips": 8.0
+      }
+    }
+  },
+  "cells": {
+    "natural_va_405": {
+      "cell": "va_405_natural",
+      "role": "main natural scope nearest 401",
+      "source_scope": "Virginia x FSUSIZE=1",
+      "source_n": 405,
+      "sampling": "full scope",
+      "n": 405,
+      "k_band": 45,
+      "flips": 8,
+      "flip_pct_unweighted": 1.98,
+      "flips_FYWGT": 3972.1,
+      "FYWGT_sum": 224959.5,
+      "flip_pct_FYWGT": 1.77,
+      "empty_band_k0": 0,
+      "flip0": 0,
+      "baseline_fail_gross_130": 12,
+      "conservative_CAT_ELIG2_only_flips": 8,
+      "conservative_CAT_ELIG2_only_FYWGT": 3972.1
+    },
+    "natural_size2_7078": {
+      "cell": "size2_7078_natural",
+      "role": "main natural scope nearest 6,969",
+      "source_scope": "FSUSIZE=2 all 53 jurisdictions",
+      "source_n": 7078,
+      "sampling": "full scope",
+      "n": 7078,
+      "k_band": 881,
+      "flips": 416,
+      "flip_pct_unweighted": 5.88,
+      "flips_FYWGT": 245260.57,
+      "FYWGT_sum": 3586633.24,
+      "flip_pct_FYWGT": 6.84,
+      "empty_band_k0": 0,
+      "flip0": 0,
+      "baseline_fail_gross_130": 534,
+      "conservative_CAT_ELIG2_only_flips": 350,
+      "conservative_CAT_ELIG2_only_FYWGT": 202206.34
+    },
+    "exact_401_robustness": {
+      "cell": "snap_401_exact",
+      "role": "row-count-matched robustness",
+      "source_scope": "Virginia x FSUSIZE=1 (n=405)",
+      "source_n": 405,
+      "sampling": "numpy default_rng(20261230) choice without replacement n=401",
+      "n": 401,
+      "k_band": 43,
+      "flips": 8,
+      "flip_pct_unweighted": 2.0,
+      "flips_FYWGT": 3972.1,
+      "FYWGT_sum": 222882.71,
+      "flip_pct_FYWGT": 1.78,
+      "empty_band_k0": 0,
+      "flip0": 0,
+      "baseline_fail_gross_130": 12,
+      "conservative_CAT_ELIG2_only_flips": 8,
+      "conservative_CAT_ELIG2_only_FYWGT": 3972.1
+    },
+    "exact_6969_robustness": {
+      "cell": "snap_6969_exact",
+      "role": "row-count-matched robustness",
+      "source_scope": "FSUSIZE=2 (n=7,078)",
+      "source_n": 7078,
+      "sampling": "numpy default_rng(20261230) choice without replacement n=6,969",
+      "n": 6969,
+      "k_band": 861,
+      "flips": 410,
+      "flip_pct_unweighted": 5.88,
+      "flips_FYWGT": 239974.02,
+      "FYWGT_sum": 3529156.9,
+      "flip_pct_FYWGT": 6.8,
+      "empty_band_k0": 0,
+      "flip0": 0,
+      "baseline_fail_gross_130": 527,
+      "conservative_CAT_ELIG2_only_flips": 345,
+      "conservative_CAT_ELIG2_only_FYWGT": 197126.25
+    }
+  }
+}
