@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r84.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r84`; archive =
-`certis_v1.0-pvldb20-r84.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r85.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r85`; archive =
+`certis_v1.0-pvldb20-r85.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,13 +12,15 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` through `v1.0-pvldb20-r83`. If
+`v1.0-pvldb20-r76` through `v1.0-pvldb20-r84`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
 acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 `docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
 can be compared without running anything.
+
+What r85 changed (r84 cold read: readability surgery, accuracy intervals, unit naming). Section 1.1 is rewritten into a task framing, three deliverables with one number each, and one takeaway; Section 1.2 restates three findings in place; Section 2.4 adds a six-row name table (T9, T9-bot, T10, H1--H3, PF, VF). Table 4 adds paired accuracy intervals and defines the 5,400 and 1,800 units; Section 6.4 adds the worker-level interval caveat and a leave-one-batch-out refit (82.35%, 11,364/13,800; `exp/r85_units.py` -> `exp/out/r85_units.json`), and renames leave-one-process-out to leave-one-worker-out; Section 6.6 and the Table 6 caption state the three engine shapes and the two unrun dense shapes. Minor wording fixes: evaluation sets, T9 tuple order, DuckDB archived labels, $|D|$ units for overlay, self-reference in Section 6.4, tuple list.
 
 One row per
 claim, with the script and the output it is checked against:

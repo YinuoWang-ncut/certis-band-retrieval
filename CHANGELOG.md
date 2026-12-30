@@ -1,3 +1,30 @@
+## r85 (2026-12-30) - r84 cold read (readability surgery + unit checks)
+
+* AL1-AL4: rewritten Section 1.1 (task/two paths, three deliverables, takeaway),
+  three short findings in Section 1.2 in place, positive main clauses in
+  Section 6 opening and Section 9; number load cut in Section 1.1.
+* FM-1/FM-2: Section 2.4 six-row name table (T9, T9-bot, T10, H1-H3, PF, VF);
+  T10 is the third host, T9-bot the second generator; Section 1.2 heading and
+  content start in the same column.
+* FM-3: Table 4 caption defines cal 5,400 = 9 workers x 600 and held-out
+  1,800 = 3 workers x the same 600; paired accuracy intervals from a 60-batch
+  bootstrap (cal always-R 91.0 [89.6,92.5], criterion 86.0 [83.8,88.3],
+  diff -5.0 [-7.2,-2.9]; held-out 87.3 [84.8,89.7], 84.3 [81.4,87.1],
+  diff -3.0 [-5.4,-0.7]); LOO diff -3.5 [-4.1,-2.8].
+* FM-4: Section 6.4 states 13,800 = 600 corrections x 23 workers and that the
+  bracket is worker-level replicate variability; renamed leave-one-worker-out;
+  leave-one-batch-out refit over 60 batches agrees on 82.35% (11,364/13,800).
+  exp/r85_units.py -> exp/out/r85_units.json.
+* FM-5: Section 6.6 and Table 6 caption name the three engine shapes
+  (masked/sparse, flip/dense, mixed/sparse) and the two dense shapes not run
+  inside either engine.
+* M1-M7: evaluation sets; T9 tuple order; DuckDB archived labels; overlay |D|
+  units; certificate premises at first mention; "where that form stops agreeing
+  inside two engines (6/12)"; order-controlled tuple reference to Section 2.4 /
+  Appendix Table A21; list of four fitted pairs.
+* Body 13 pages, refs p.13, Overfull 0, abstract byte-identical; appendix
+  12 pages, 0 errors, 0 Overfull.
+
 ## r84 (2026-12-30) - r83 cold read
 
 * FM-1/P0-1/P0-2: always-scope dominance stated first; deliverable reset to
