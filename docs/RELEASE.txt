@@ -1,13 +1,13 @@
 Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r87.pdf, 13 pages, references start p.13
-tag          v1.0-pvldb20-r87
-commit       eacc90de521e31494558011bbb91a6668d473e30
-tree         19a4356134693c60fdf027bc230732b3d1d65fa1
-subject      r87: r86 cold read FZ-b (FM-1 anchor split, FM-2 wording; abstract frozen)
-archive      certis_v1.0-pvldb20-r87.zip
-archive bytes 4960712
-archive sha256 aef6232de49101550ad650127ba2d0ee20abad2b7603b625ca75c3c09b132fcc
+paper        PVLDB20_EAB_BandRetrieval_r88.pdf, 13 pages, references start p.13
+tag          v1.0-pvldb20-r88
+commit       c7b7d257ff82706f95a954703cd8c7bda529054c
+tree         529eea2b1471ac22776f03c4e58046e1699eba49
+subject      r88: FZ-d text fixes (FM-3, FM-4, m1-m8; abstract frozen)
+archive      certis_v1.0-pvldb20-r88.zip
+archive bytes 4961441
+archive sha256 64a8b9714ce540f5fe629d43ee7a7d61fbb0f4e24390c7f0d11a3eb1c1e5861a
 
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
