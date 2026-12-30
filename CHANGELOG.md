@@ -1,3 +1,34 @@
+## r93 (2026-12-31) - r92 cold read, FZ-b shared FM-1 and FM-2 (abstract frozen)
+
+* FM-1: all "always-scope remains the stronger default" statements are
+  qualified to the replay decision sets (Table 5). The Conclusion now states
+  the fitted form is per-element replay only (n >= 594, k + dp < kappa n;
+  Table 7), that both engines give the band all 12 cells (8/8 nonempty,
+  4/4 zero-candidate, including 401-row cells) and that the boundary is not
+  an engine law; on the replay decision sets always-scope is more accurate
+  and lower-regret. Sect. 6.6 adds that the 12-cell engine grid is a
+  transfer check at p50 with durability off on one store, not a workload
+  distribution.
+* FM-2: Table 1 caption prints the order-controlled tuple (c_R = 7.3 ns/row,
+  c_B = 34.1 ns/candidate, F_R = 12.2 us, F_B = 16.5 us, kappa = 0.214,
+  dp = 127; Appendix Table A21) and the row labels 11.3 ns/row as the
+  recorded protocol. Sect. 4 Path R uses c_R = 7.3 ns/row (11.3 recorded).
+  Table 6 adds pred B/R (0.197 sparse, 1.872 dense) beside meas B/R and
+  states the criterion is a sign/winner classifier, not a latency
+  predictor. Sect. 6.4 replaces "matches the stopwatch" by sign/winner
+  agreement on 89.2% of 2,940 verification-only off-task bare-layout kernel
+  cells (sign agreement, not a ratio match) and expands the 401-row worked
+  example (predicted 1.68 vs measured 1.23; F_R/c_B = 358 candidates;
+  fixed costs negligible at 412,875 rows; slope gap is an out-of-domain
+  extrapolation from n <= 65,536, a diagnostic not a routing rule).
+* Conclusion qualifies the 89.2% sentence with verification-only, off-task
+  bare-layout kernel cells. To hold 13 pages, non-target paragraphs in
+  Related Work, Sect. 6.4-6.6 and Sect. 7 were compressed by equivalent
+  wording (net -59 words); no new experiment, data, or uncomputed number.
+* Artifact code, datasets and Appendix A are unchanged from r92; this
+  release adds the r93 record only. Body 13 pages, references p.13,
+  Overfull 0, abstract identical to r92.
+
 ## r92 (2026-12-30) - r91 cold read, FZ-b shared FM-1 and FM-4 (abstract frozen)
 
 * FM-1: Table 7 adds the free cutoff 0.25 baseline (`band iff k/n < 0.25`; p50,

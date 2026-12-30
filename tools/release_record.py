@@ -12,7 +12,7 @@ import os
 import subprocess
 import sys
 
-GIT = r'C:\Users\Admin\.workbuddy\binaries\PortableGit\versions\1.2.0\cmd\git.exe'
+GIT = r'C:\Users\Admin\.qwenworkcn\bin\git.staging\cmd\git.exe'
 ROOT = r'D:\tmp\pvl_repo_r7'
 
 
@@ -22,7 +22,8 @@ def git(*args):
 
 
 def main():
-    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r92'
+    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r93'
+    rev = tag.rsplit('-', 1)[-1]
     commit = git('rev-parse', tag + '^{commit}')
     tree = git('rev-parse', tag + '^{tree}')
     subject = git('log', '-1', '--format=%s', commit)
@@ -34,7 +35,7 @@ def main():
     sha = hashlib.sha256(data).hexdigest()
     txt = """Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r92.pdf, 13 pages, references start p.13
+paper        PVLDB20_EAB_BandRetrieval_%s.pdf, 13 pages, references start p.13
 tag          %s
 commit       %s
 tree         %s
@@ -57,7 +58,7 @@ Verify the tree without the CMS data:
 
 The commit that carries this file is one commit after the tag; its only change is
 this file, so tag tree + docs/RELEASE.txt = the record commit's tree.
-""" % (tag, commit, tree, subject, tag, len(data), sha)
+""" % (rev, tag, commit, tree, subject, tag, len(data), sha)
     out = os.path.join(ROOT, 'docs', 'RELEASE.txt')
     io.open(out, 'w', encoding='utf-8', newline='\n').write(txt)
     print(txt)

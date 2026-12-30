@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r92.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r92`; archive =
-`certis_v1.0-pvldb20-r92.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r93.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r93`; archive =
+`certis_v1.0-pvldb20-r93.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,13 +12,15 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74` through
-`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r91`. If
+`v1.0-pvldb20-r76`, and `v1.0-pvldb20-r77` through `v1.0-pvldb20-r92`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
 acc. diff CI [-0.16, +0.08]), that copy predates r71 and is not this release;
 `docs/acceptance-map.md` prints the sha256 of the file in this tree so the two
 can be compared without running anything.
+
+What r93 changed (r92 cold read, FZ-b: shared FM-1 and FM-2; abstract frozen). FM-1: every "always-scope remains the stronger default" is qualified to the replay decision sets (Table 5); the Conclusion states the fitted form is per-element replay only (n >= 594, k + dp < kappa n; Table 7), that both engines give the band all 12 cells (8/8 nonempty, 4/4 zero-candidate, including 401-row cells) so the boundary is not an engine law, and that always-scope is more accurate and lower-regret on the replay decision sets; Sect. 6.6 adds that the 12-cell engine grid is a transfer check at p50 with durability off on one store, not a workload distribution. FM-2: Table 1 caption prints the order-controlled tuple (c_R = 7.3 ns/row, c_B = 34.1 ns/candidate, F_R = 12.2 us, F_B = 16.5 us, kappa = 0.214, dp = 127; Appendix Table A21) and labels 11.3 ns/row as the recorded protocol; Sect. 4 Path R uses c_R = 7.3 ns/row (11.3 recorded); Table 6 adds pred B/R (0.197 sparse, 1.872 dense) beside meas B/R and states the criterion is a sign/winner classifier, not a latency predictor; Sect. 6.4 changes "matches the stopwatch" to sign/winner agreement on 89.2% of 2,940 verification-only off-task bare-layout kernel cells (sign agreement, not a ratio match), adds the 401-row worked example (predicted 1.68 vs measured 1.23; F_R/c_B = 358 candidates; fixed costs negligible at 412,875 rows; slope gap is an out-of-domain extrapolation from n <= 65,536, a diagnostic not a routing rule); the Conclusion qualifies the 89.2% sentence with verification-only, off-task bare-layout kernel cells. Artifact code and Appendix A are unchanged from r92. Body 13 pages, references p.13, Overfull 0.
 
 What r92 changed (r91 cold read, FZ-b: shared FM-1 and FM-4; abstract frozen). FM-1: Table 7 now includes the free cutoff 0.25 baseline (`band iff k/n < 0.25`; p50, durability off), which agrees on 8/12 cells per engine against 6/12 for the frozen tuple; Sect. 6.6 states that none of the fitted rules exceeds the free cutoff and Sect. 7 records 8/12. New `exp/engine_cutoff_agreement.py` -> `exp/out/engine_cutoff.json` scores both obligation records (SQLite 8/12, PostgreSQL 8/12). FM-4: the name/term table moves to the opening of Sect. 2 and absorbs the process/quarter/path/regret terms; a 401-row, k=17 running example threads Sect. 3.3 -> Sect. 6.4 with the second worked cell removed; Sect. 1 is rewritten to lower number density. FM-3: Sect. 6.5 reports per-ledger rates 13/98, 20/253 and 1/32 and labels the pooled 34/383 descriptive, with no interval; Sect. 1 and Conclusion use the per-ledger rates. FM-2 (appendix): Appendix Table A10 caption replaces the unlabelled (0.22-0.66%) with the 60-batch cluster interval [-0.10, 0.94] and notes the 23-process cluster 0.22-0.64% (appendix PDF rebuilt, 12 pages). Abstract unchanged; body 13 pages, references p.13, Overfull 0.
 
