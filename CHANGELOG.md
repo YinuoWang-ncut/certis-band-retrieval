@@ -1,3 +1,25 @@
+## r84 (2026-12-30) - r83 cold read
+
+* FM-1/P0-1/P0-2: always-scope dominance stated first; deliverable reset to
+  cost accounting, break-even form, empty-band certificate; one-time build
+  measured by exp/index_build_cost.py (0.40/1.55/4.44/5.02 s at 0.29/1.0/2.85/
+  3.25M rows; 5.02 s = 16.3x the 0.307 s sum T_R of 13,800 decisions and 317x
+  the 0.0158 s oracle headroom; do-not-build on this workload).
+* FM-2/P0-3: Table 6 replaces the 401-row-only table with instrument x crossing
+  plus frozen/refit/LOO agreement; exp/engine_loo.py -> engine_loo.json gives
+  LOO 4/12 (SQLite) and 6/12 (PostgreSQL); boundary restricted to the
+  per-element cost instrument.
+* FM-3: every six-cell win names replay host T9; repeat-host reversal shares
+  the sentence. FM-4/P0-4: new Table 1 defines the three whole-table objects and
+  the build; overlay baseline and k unit named.
+* FM-5: A11 scored-only (SDUD 17 scored crit 16/cut 17; with DME 20 scored
+  18/18). FM-6/P0-5: 6 main tables; A18-A24 carry moved tables, incl. the 12
+  never-fit scopes (A22) and held-out/external tables (A23/A24); Sect. A.25
+  carries moved prose. FM-7: regret, process, quarter defined.
+* Minors m1-m12: all landed (see README r84 paragraph).
+* Body 13 pages, refs p.13, Overfull 0, abstract byte-identical; appendix
+  12 pages, A1-A24, 0 errors, 0 Overfull.
+
 ## r83 (2026-12-30) - final acceptance check
 
 * Final check caught Table 11 mixing estimators: replay T9 and PostgreSQL off

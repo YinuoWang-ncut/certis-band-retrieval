@@ -22,7 +22,7 @@ def git(*args):
 
 
 def main():
-    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r83'
+    tag = sys.argv[1] if len(sys.argv) > 1 else 'v1.0-pvldb20-r84'
     commit = git('rev-parse', tag + '^{commit}')
     tree = git('rev-parse', tag + '^{tree}')
     subject = git('log', '-1', '--format=%s', commit)
@@ -34,7 +34,7 @@ def main():
     sha = hashlib.sha256(data).hexdigest()
     txt = """Release record (one object, three views)
 
-paper        PVLDB20_EAB_BandRetrieval_r83.pdf, 13 pages, references start p.13
+paper        PVLDB20_EAB_BandRetrieval_r84.pdf, 13 pages, references start p.13
 tag          %s
 commit       %s
 tree         %s
@@ -46,12 +46,12 @@ archive sha256 %s
 Build the paper against this tree:
   cd <paper dir> ; python build.py                 (pdflatex x3 + metadata stamp)
   main.log: Overfull 0, 13 pages, references start p.13, abstract unchanged
-  pdflatex appendix-A.tex (twice) in docs/          (9 pages, Tables A1-A17 + Sects. A.16-A.17 notes)
+  pdflatex appendix-A.tex (twice) in docs/          (12 pages, Tables A1-A24 + Sect. A.25 notes)
 
 Verify the tree without the CMS data:
   python reproduce.py --no-data
   python exp/reconcile_tables.py
-  python tools/acceptance_map.py                    (19 items, 0 missing files)
+  python tools/acceptance_map.py                    (20 items, 0 missing files)
 
 The commit that carries this file is one commit after the tag; its only change is
 this file, so tag tree + docs/RELEASE.txt = the record commit's tree.

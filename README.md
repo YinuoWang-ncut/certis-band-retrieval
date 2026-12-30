@@ -2,9 +2,9 @@
 
 [![reproduce (no corpus)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml/badge.svg)](https://github.com/YinuoWang-ncut/certis-band-retrieval/actions/workflows/reproduce.yml)
 
-Release record. Paper = `PVLDB20_EAB_BandRetrieval_r83.pdf` (13 pages, references
-start on page 13); tree = tag `v1.0-pvldb20-r83`; archive =
-`certis_v1.0-pvldb20-r83.zip`, byte count and SHA-256 as printed in
+Release record. Paper = `PVLDB20_EAB_BandRetrieval_r84.pdf` (13 pages, references
+start on page 13); tree = tag `v1.0-pvldb20-r84`; archive =
+`certis_v1.0-pvldb20-r84.zip`, byte count and SHA-256 as printed in
 `docs/RELEASE.txt` and in the release page notes, both computed by
 `tools/release_record.py` from the same tag that the PDF was built against. Every figure and
 table in the paper is generated from this tree by the commands in
@@ -12,7 +12,7 @@ table in the paper is generated from this tree by the commands in
 MIT for the code, not for the CMS data; the synthetic corpus this tree ships is
 ours and is released under the same terms as the code. This tag supersedes
 `v1.0-pvldb20`, `v1.0-pvldb20-r73`, `v1.0-pvldb20-r74`, `v1.0-pvldb20-r75`,
-`v1.0-pvldb20-r76` through `v1.0-pvldb20-r82`. If
+`v1.0-pvldb20-r76` through `v1.0-pvldb20-r83`. If
 `exp/out/m6_scopes.json` in a copy reports criterion 22/25 or a different interval
 than the paper's 25-scope table (20 scored: criterion 18/20, cutoff 18/20,
 12/12 fresh,
@@ -29,9 +29,9 @@ Everything in the paper that is a number comes from a script here, and
 `reproduce.py` re-derives it. Nothing is typed in from a previous run.
 
 The standalone artifact appendix is [`docs/appendix-A.pdf`](docs/appendix-A.pdf)
-(source `docs/appendix-A.tex`, 9 pages, Tables A1–A17 plus Sects. A.16–A.17): Tables A1–A6 with the controlled-replay and
+(source `docs/appendix-A.tex`, 12 pages, Tables A1–A24 plus Sect. A.25): Tables A1–A6 with the controlled-replay and
 whole-obligation cells (including the three-arm real-data SDUD timing), the 24-cell calibration grid, the engine-side refit
-(`exp/out/engine_refit.json`), and the seven-layout fitting table; Tables A7-A11 add the dev/test grid-search refit, the leave-one-process-out margin bins, calibration and regret CDF, and the seven-NDC SDUD ledger (`exp/m6_ndc_ledger.py` -> `exp/out/m6_ndc_ledger.json`).
+(`exp/out/engine_refit.json`), and the seven-layout fitting table; Tables A7-A11 add the dev/test grid-search refit, the leave-one-process-out margin bins, calibration and regret CDF, and the seven-NDC SDUD ledger (`exp/m6_ndc_ledger.py` -> `exp/out/m6_ndc_ledger.json`). Tables A18–A20 are the system matrix, bounds and notation moved from the main text; A21 prints the two calibration records; A22 the 12 never-fit SDUD scopes; A23 the two held-out populations; A24 the 25 external scopes; Sect. A.25 collects six prose details moved from the main text.
 
 Reproducing Table 9 (external scopes). `python exp/m6_scopes.py` reads the five
 timing inputs in `exp/out` (`e1_dme_boundary.json`, `e1_dme_A4238.json`,
@@ -51,6 +51,45 @@ held-out quarter (`exp/out/heldout_cms.json`, median of runs, summed over
 processes). Table 7's leave-one-out counts are those of `exp/out/table7_ci.json`;
 the pass logged in `exp/out/p2_1_lopo_calibration.json` prints the criterion at
 82.333% (2,438 misroutes, one more than the printed 2,437) and is not the source.
+
+What r84 changed (r83 cold read: 0 fatal, 7 fixable-major, 12 minor).
+FM-1/P0-1/P0-2: Sect. 1.1 now gives always-scope's lower regret and higher
+accuracy on all three sets first, then the cutoff tie (89.2 vs 88.0, McNemar
+p=0.13). The deliverable is the cost accounting, the break-even form and the
+empty-band certificate; the one-time build is evaluated as a loss:
+exp/index_build_cost.py -> exp/out/index_build_cost.json measures SQLite
+CREATE INDEX on 0.29/1.0/2.85/3.25M rows (0.40/1.55/4.44/5.02 s medians) against
+sum T_R = 0.307 s for all 13,800 replay decisions (16.3x the whole replay,
+317x the 0.0158 s oracle headroom; about 225,000 corrections at the median
+22.2 us). On this workload the decision is do-not-build.
+FM-2/P0-3: new Table 6 (instrument x crossing and model agreement) and
+exp/engine_loo.py -> exp/out/engine_loo.json: frozen tuple agrees 6/12 on each
+engine, in-sample refit 5/12 SQLite and 6/12 PostgreSQL, leave-one-cell-out
+4/12 and 6/12; the boundary is restricted to the per-element cost instrument.
+FM-3: every 412,875-row six-cell win is qualified by replay host T9; the repeat
+host reversal sits in the same sentence (Table 5).
+FM-4/P0-4: new Table 1 defines the three whole-table objects (full recompute
+5.8-7.3 ns/row, streaming scan 0.26 ns/row, cap-edit pass 92.5 us / 0.32 ns/row)
+and the one-time build; the overlay sentence names its baseline and k unit.
+FM-5: Appendix Table A11 now counts scored-only: 17 scored SDUD -> crit 16,
+cut 17; with DME 20 scored -> 18/18 (the four dagger cells are not scored);
+exp/m6_ndc_ledger.py and its JSON updated.
+FM-6/P0-5: main text has 6 tables (Tables 1-6); the system matrix, bounds,
+notation, two calibration records, held-out populations and 25 external scopes
+are Appendix Tables A18-A24; §1.4 gives the restatement paragraph and §6 gives
+the table terms.
+FM-7: regret, process, quarter and the three replay-times dependency are
+defined in Sect. 2 and Sect. 6.
+Minors m1-m12: A22 lists the 12 never-fit scopes (11/11 scored, 12/12 with one
+touching interval); SQLite-on p50 0.958-0.972 and paired median 0.953-0.976 are
+both named; Sect. 6.5 opens with 34/383 = 8.9% (13/98, 20/253, 1/32); the
+44,606-row "wins or ties" wording is gone; the a_sigma 1.4-1.5 ns vs 0.26 ns/row
+gap is explained; the 41/40 overlap is stated; Table 3's warm-tail caption gives
+the causal reason for no means; record 1 is marked protocol provenance, record 2
+normative; Table A4 carries the numpy rounding footnote; the quarter win rate is
+54/600 -> 76/600; the 11.3 ns pointer-chase latency is separated from c_R.
+Body: 13 pages, references p.13, Overfull 0, abstract byte-identical; appendix
+12 pages, Tables A1-A24, 0 errors, 0 Overfull.
 
 What r83 changed (final acceptance check). Table 11's engine columns now use one
 statistic: p50 B/R, the same p50 B/R as Table A17 and the engine paragraph.

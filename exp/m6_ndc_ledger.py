@@ -26,15 +26,18 @@ for r in m6['scopes']:
     if r['programme'] == 'DME':
         continue
     code, dens = r['scope'].split('/')
-    d = rows.setdefault(code, {'ndc': code, 'n': r['n'], 'k': {}, 'kn': {}, 'crit': 0, 'cut': 0,
+    d = rows.setdefault(code, {'ndc': code, 'n': r['n'], 'k': {}, 'kn': {}, 'crit': 0, 'cut': 0, 'scored': 0,
                                'a5': prefix_of.get(code, '---')})
     d['k'][dens] = r['k']
     d['kn'][dens] = round(r['k'] / r['n'], 3)
-    d['crit'] += int(bool(r['ok_criterion']))
-    d['cut'] += int(bool(r['ok_cutoff']))
+    scored = not r.get('ambiguous', False)
+    d['crit'] += int(bool(r['ok_criterion']) and scored)
+    d['cut'] += int(bool(r['ok_cutoff']) and scored)
+    d['scored'] += int(scored)
 
 out = sorted(rows.values(), key=lambda x: -x['n'])
-tot = {'crit': sum(x['crit'] for x in out), 'cut': sum(x['cut'] for x in out)}
+tot = {'crit': sum(x['crit'] for x in out), 'cut': sum(x['cut'] for x in out),
+       'scored': sum(x['scored'] for x in out)}
 json.dump({'rows': out, 'totals': tot}, io.open(os.path.join(OUT, 'm6_ndc_ledger.json'), 'w', encoding='utf-8'),
           ensure_ascii=False, indent=1)
 

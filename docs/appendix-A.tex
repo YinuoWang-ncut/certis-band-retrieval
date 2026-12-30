@@ -1,6 +1,6 @@
 \documentclass[10pt]{article}
 \usepackage[margin=0.75in]{geometry}
-\usepackage{booktabs,longtable,array,amsmath}
+\usepackage{booktabs,longtable,array,amsmath,amssymb}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \setlength{\parindent}{0pt}
@@ -166,7 +166,7 @@ PostgreSQL & 412{,}875/mixed/sparse & 412{,}875 & 7{,}061 & 231,586.7 & 86,489.6
 \end{longtable}
 
 \begin{table}[h]
-\caption{{\normalfont\textit{(measured off the task)}} One semantics, seven fittings, verification only: bare layouts charge no $a_d$, so $\kappa=a_\sigma/a_p$; last row CERTIS, order-controlled over 23 runs. $n_0=\Delta p/\kappa$; probe-inclusive floor of Table~7 unused; fitted on $n\in[512,65{,}536]$, $k\in[8,4{,}096]$; the two $k^*$ columns evaluate at $n=394$, the H1 replicate of \S6.4, i.e.\ $k^*=\kappa\cdot394-\Delta p$.}
+\caption{{\normalfont\textit{(measured off the task)}} One semantics, seven fittings, verification only: bare layouts charge no $a_d$, so $\kappa=a_\sigma/a_p$; last row CERTIS, order-controlled over 23 runs. $n_0=\Delta p/\kappa$; probe-inclusive floor of Table~\ref{tab:A21} unused; fitted on $n\in[512,65{,}536]$, $k\in[8,4{,}096]$; the two $k^*$ columns evaluate at $n=394$, the H1 replicate of \S6.4, i.e.\ $k^*=\kappa\cdot394-\Delta p$. Rounding note: numpy prints $\kappa=0.030$ and $n_0=4{,}529$; $137/0.030=4{,}567$, while the unrounded $\kappa\approx0.03025$ gives $4{,}529$, a $\pm38$ rounding difference at three significant figures.}
 \label{tab:fittings}
 \centering
 \scriptsize
@@ -368,21 +368,21 @@ always-R & 85.79 & 95.78 & 99.02 & 99.95 & 99.97 & 99.99 & 5.15 \\
 
 \begin{table}[h]
 \centering
-\caption{The seven Medicaid SDUD NDCs behind the 25-scope table, per density regime (zero / sparse / dense). $k$: band rows; \emph{crit} / \emph{cut}: regimes out of three on which the frozen tuple / cutoff 0.25 names the arm that measures cheaper; A5: row prefix of the same file in Table~\ref{tab:A5} (---: not in A5, no whole-obligation arm). Totals over the 21 SDUD scopes: crit 18, cut 20 (with the 4 DME scopes, 20 and 21 of 25). Sources: \texttt{exp/m6\_ndc\_ledger.py} $\to$ \texttt{exp/out/m6\_ndc\_ledger.json}; \texttt{exp/out/m6\_scopes.json}; \texttt{exp/out/e1\_sdud.json} (first three NDCs, 21 cells); \texttt{exp/out/e1\_sdud\_expanded.json} (other four, 28 cells).}
+\caption{The seven Medicaid SDUD NDCs behind the 25-scope table, per density regime (zero / sparse / dense). $k$: band rows; \emph{crit} / \emph{cut}: scored regimes on which the frozen tuple / cutoff 0.25 names the arm that measures cheaper; $^{\dagger}$ regimes whose interval touches 1 are not scored (four SDUD cells: 00228306111/sparse, 00228306111/dense, 43547040650/dense, 68382011605/dense). Totals over the 21 SDUD scopes: 17 scored, crit 16, cut 17; the four DME scopes have three scored (A6530 not scored): crit 2, cut 1; with DME, \emph{20 scored: crit 18, cut 18}. A5: row prefix of the same file in Table~\ref{tab:A5} (---: not in A5, no whole-obligation arm). Sources: \texttt{exp/m6\_ndc\_ledger.py} $\to$ \texttt{exp/out/m6\_ndc\_ledger.json} (scored-only); \texttt{exp/out/m6\_scopes.json}; \texttt{exp/out/e1\_sdud.json} (first three NDCs, 21 cells); \texttt{exp/out/e1\_sdud\_expanded.json} (other four, 28 cells).}
 \label{tab:A11}
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
 \toprule
 NDC & $n$ & \multicolumn{3}{c}{$k$ (zero / sparse / dense)} & \multicolumn{3}{c}{$k/n$ (zero / sparse / dense)} & crit & cut & A5 \\
 \midrule
-00228306111 & 302{,}813 & 0 & 69{,}797 & 125{,}788 & 0.000 & 0.230 & 0.415 & 2 & 3 & n3 \\
+00228306111 & 302{,}813 & 0 & 69{,}797 & 125{,}788 & 0.000 & 0.230 & 0.415 & 1 & 1 & n3 \\
 65862046890 & 298{,}889 & 0 & 24{,}821 & 31{,}768 & 0.000 & 0.083 & 0.106 & 3 & 3 & --- \\
-68382011605 & 159{,}976 & 0 & 4{,}053 & 34{,}046 & 0.000 & 0.025 & 0.213 & 3 & 3 & --- \\
+68382011605 & 159{,}976 & 0 & 4{,}053 & 34{,}046 & 0.000 & 0.025 & 0.213 & 2 & 2 & --- \\
 43547040650 & 156{,}579 & 0 & 7{,}369 & 40{,}253 & 0.000 & 0.047 & 0.257 & 2 & 2 & n2 \\
 72603017101 & 80{,}398 & 0 & 1{,}926 & 1{,}161 & 0.000 & 0.024 & 0.014 & 3 & 3 & --- \\
 70010001101 & 77{,}100 & 0 & 6{,}334 & 36{,}985 & 0.000 & 0.082 & 0.480 & 3 & 3 & n1 \\
 68180015801 & 35{,}970 & 0 & 805 & 8{,}377 & 0.000 & 0.022 & 0.233 & 2 & 3 & --- \\
 \midrule
-SDUD 21 scopes & & \multicolumn{3}{c}{} & \multicolumn{3}{c}{} & 18 & 20 & \\
+SDUD 17 scored & & \multicolumn{3}{c}{} & \multicolumn{3}{c}{} & 16 & 17 & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -563,5 +563,177 @@ q3/mixed/sparse & 412,875 & 0.337 & 0.721 & 0.727 [0.718, 0.736] \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\clearpage
+\section*{Appendix A.18: tables moved from the main text}
+\setcounter{table}{17}
+\renewcommand{\thetable}{A\arabic{table}}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(ledger)}} The system matrix moved from the main text; the last column says what each row is. No cell is filled by a prediction. Versions: DuckDB 2.0.0, PostgreSQL 16.4, SQLite 3.53.1; differential-dataflow 0.21.2 on timely 0.28, one worker.}\label{tab:A18}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.28\textwidth} p{0.23\textwidth} p{0.17\textwidth} p{0.25\textwidth}@{}}
+\toprule
+\textbf{system} & \textbf{what it answers} & \textbf{instance} & \textbf{status} \\
+\midrule
+CERTIS, paths R and B, routed & full delta, masked & 996,298 rows, 600 corr. & measured, three arms \\
+DuckDB 2.0.0 (12 and 1 thr.) & derived query, ART & $2\cdot10^{6}$ rows & measured \\
+PostgreSQL 16.4 & derived query, btree and BRIN & same instance & measured \\
+SQLite 3.53.1 & derived query, btree & 457,481 rows & measured, main \S6.2 \\
+differential dataflow, one worker & delta delivered; provably empty & same instance & measured, both \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(bounds and second microarchitecture)}} The remaining ledger rows moved from the main text: one bound, the shared-instance denominator, and the second microarchitecture. No cell is a system result.}\label{tab:A19}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{0.28\textwidth} p{0.23\textwidth} p{0.17\textwidth} p{0.25\textwidth}@{}}
+\toprule
+\textbf{item} & \textbf{what it answers} & \textbf{instance} & \textbf{status} \\
+\midrule
+Oracle, true affected set & headroom of a candidate index & main Table 2 & bound, not a system \\
+path R, shared instance & denominator of the two-machine measurement & $2\cdot10^{6}$ rows, 436-row scope & measured, warm and cold \\
+second microarchitecture & whether the direction survives & same scope, both machines & measured, 3 runs each \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{{\normalfont Notation used throughout the paper; symbols are defined where first introduced. Moved from the main text.}}\label{tab:A20}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}p{0.20\textwidth}p{0.28\textwidth}p{0.20\textwidth}p{0.28\textwidth}@{}}
+\toprule
+term & meaning & term & meaning \\
+\midrule
+$\kappa$ & per-row / per-candidate time ratio, $c_R/c_B$ & $\sigma$ & maintained support multiplicity, $\sum_r e_r$ \\
+$\Delta p$ & fixed gap in candidates, $(F_B-F_R)/c_B$ & $Q$ & rank-probe cost, $2\lceil\log_2 n_\gamma\rceil c_\ell g$ \\
+$n_0$ & verification floor, $\Delta p/\kappa$ & $n_0^{+Q}$ & adds $Q/c_R$ probe rows \\
+$k$, $n$ & band count, scope rows & band & rows whose judged quantity lies between the thresholds \\
+masked band & band after the verdict mask, Eq. (7), main & scope recompute & path R: re-evaluate the moved rule over the affected scope \\
+controlled replay & probe-to-write-back timing, resident index, second host & grid24 & 24-cell calibration grid (4 scopes $\times$ 6 densities) \\
+T9 / T10 & artifact Table~A1 blocks: replay / second generator / engine & PF / VF & probe-first / veto-first routing \\
+masked / flip / mixed & outcome classes of artifact Table~A1 & $\Delta R$ & verdict-change count of one correction \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(measured on the task)}} Two calibration records with tuples and floors moved from the main text: $\kappa=c_R/c_B$, $\Delta p=(F_B-F_R)/c_B$ within a record; $n_0=\Delta p/\kappa$ verification-only, $n_0^{+Q}$ adds the $3.0\,\mu$s probe as $Q/c_R$ rows ($266$ at $c_R=11.3$\,ns; $411$ at $7.3$\,ns; $c_B=a_p+a_d=25.6$ and $34.1$\,ns). Run-by-run fits give 494--816 (median 570) and 786--1,349 (982). Record 1 is kept as the provenance of the recorded scan-first protocol (one run); record 2 is the order-controlled 23-run record and is the normative tuple.}\label{tab:A21}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+record & $F_R$ & $F_B$ & $c_R$ & $c_B$ & $\kappa$ & $\Delta p$ & $n_0$ & $n_0^{+Q}$ \\
+\midrule
+recorded, scan-first (1 run) & 14.8\,$\mu$s & 19.9 & 11.3\,ns & 25.6 & 0.441 & 199 & 451 & 717 \\
+order-controlled, 23 runs & 12.2        & 16.5 & 7.3      & 34.1 & 0.214 & 127 & 594 & 1,005 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(measured on the task)}} The 12 never-fit Medicaid SDUD scopes: three NDCs $\times$ four densities (zero / sparse / dense / heavy), none in any fit. $n$ scope rows, $k/n$ density, $B/R$ with shape-envelope interval. crit, cut: frozen tuple (Table~\ref{tab:A21}, record 2) and cutoff $0.25$ against the measured winner; one interval touches 1 (marked $^{\dagger}$) and is excluded from the scored count. Scored: 11/11 for both rules; including the touching interval, 12/12. Source: \texttt{exp/out/m6\_scopes.json}, block \texttt{fresh}.}\label{tab:A22}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrcc@{}lrrrrcc@{}}
+\toprule
+scope & $n$ & $k$ & $k/n$ & $B/R$ [int.] & crit & cut & scope & $n$ & $k$ & $k/n$ & $B/R$ [int.] & crit & cut \\
+\midrule
+31722054510/zero & 38,535 & 0 & 0.000 & 0.37 [0.33,0.40] & $\checkmark$ & $\checkmark$ & 55111025860/dense & 151,657 & 28,236 & 0.186 & 0.98 [0.96,0.99] & $\checkmark$ & $\checkmark$ \\
+31722054510/sparse & 38,535 & 2,054 & 0.053 & 0.82 [0.75,0.89] & $\checkmark$ & $\checkmark$ & 55111025860/heavy$^{\dagger}$ & 151,657 & 31,862 & 0.210 & 0.99 [0.97,1.01] & $^{\dagger}$ & $^{\dagger}$ \\
+31722054510/dense & 38,535 & 7,325 & 0.190 & 0.87 [0.79,0.90] & $\checkmark$ & $\checkmark$ & 64980026501/zero & 75,093 & 0 & 0.000 & 0.27 [0.24,0.26] & $\checkmark$ & $\checkmark$ \\
+31722054510/heavy & 38,535 & 2,613 & 0.068 & 0.85 [0.76,0.88] & $\checkmark$ & $\checkmark$ & 64980026501/sparse & 75,093 & 3,600 & 0.048 & 0.81 [0.67,0.82] & $\checkmark$ & $\checkmark$ \\
+55111025860/zero & 151,657 & 0 & 0.000 & 0.17 [0.15,0.18] & $\checkmark$ & $\checkmark$ & 64980026501/dense & 75,093 & 8,042 & 0.107 & 0.83 [0.73,0.84] & $\checkmark$ & $\checkmark$ \\
+55111025860/sparse & 151,657 & 2,207 & 0.015 & 0.62 [0.50,0.65] & $\checkmark$ & $\checkmark$ & 64980026501/heavy & 75,093 & 8,232 & 0.110 & 0.77 [0.70,0.81] & $\checkmark$ & $\checkmark$ \\
+\midrule
+\multicolumn{14}{@{}l}{scored 11/11 for crit and cut; including $^{\dagger}$ (one interval touches 1): 12/12.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(derived)}} Top: the two held-out populations. The $2,940$ cells are six bare layouts scored with each layout's fit on instance F; the $13,800$ decisions are $23$ processes $\times600$ with a leave-one-process-out tuple. $k/n$ can exceed $1$ on the cell grid because $k$ is a probe-size count, not a subset of $n$; band wins is the measured win rate, and right is agreement with the measured winner. Bottom: the three objects the criterion is scored on. Sources \texttt{exp/out/heldout\_reconcile.json}, \texttt{exp/out/table7\_ci.json}, \texttt{exp/out/m6\_scopes.json}.}
+\label{tab:A23}
+\centering
+\tiny
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & 2,940 cells & 13,800 decisions \\
+\midrule
+$n$, median [IQR] & 1,024 [256, 8,192] & 401 [300, 3,566] \\
+share $n<594$ & 43.9\% & 66.8\% \\
+$k/n$, median [IQR] & 0.365 [0.031, 3.75] & 0.303 [0.024, 0.339] \\
+band wins & 46.3\% & 14.2\% \\
+cutoff $0.25$ right & 88.0\% & 52.8\% \\
+criterion right & 89.2\% & 82.3\% \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+object & unit & $n$ & tuple \\
+\midrule
+2,940 cells & $(n,k)$ cell & 2,940 & per-layout fit on F (A4) \\
+13,800 decisions & correction & 13,800 & LOO refit per process \\
+25 external scopes & scope & 25 (20 scored) & frozen (Table~\ref{tab:A21}) + 2 refits \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\caption{{\normalfont\textit{(measured on the task)}} The 25 external scopes: DME (4) and Medicaid SDUD (21: seven NDCs $\times$ zero/sparse/dense). $n$ scope rows, $k/n$ density, $B/R$ band-to-scope ratio with the interval as printed (3-process range for DME, shape envelope over the three timings of a density for SDUD; touching 1 is not a tie); $^{\dagger}$ not scored. fit: \textit{in} = in-sample for the DME programme refit (A6534, also dev; A6533; A6530), \textit{dev} = dev set of the path-B grid-search refit (Table~\ref{tab:A7}), -- = in no fit. crit, cut: frozen tuple (Table~\ref{tab:A21}, record 2) and cutoff $k/n<0.25$ against the measured winner ($\checkmark$ right, $\times$ wrong, $^{\dagger}$ not scored). \texttt{exp/m6\_scopes.py} at tag \texttt{v1.0-pvldb20-r84} $\to$ \texttt{exp/out/m6\_scopes.json}.}
+\label{tab:A24}
+\centering
+\tiny
+\setlength{\tabcolsep}{0.10pt}
+\begin{tabular}{@{}llrrrcc@{}llrrrcc@{}}
+\toprule
+scope & fit & $n$ & $k/n$ & $B/R$ [int.] & crit & cut & scope & fit & $n$ & $k/n$ & $B/R$ [int.] & crit & cut \\
+\midrule
+DME A6534 & in & 441 & 0.084 & 1.18 [1.10,1.29] & $\checkmark$ & $\times$ & 65862046890/zero & dev & 298,889 & 0 & 0.10 [0.09,0.11] & $\checkmark$ & $\checkmark$ \\
+DME A6533 & in & 2,097 & 0.033 & 1.11 [1.07,1.17] & $\times$ & $\times$ & 65862046890/sparse & dev & 298,889 & 0.083 & 0.86 [0.80,0.91] & $\checkmark$ & $\checkmark$ \\
+DME A6530 & in & 10,262 & 0.098 & 1.04 [0.88,1.16]$^{\dagger}$ & $^{\dagger}$ & $^{\dagger}$ & 65862046890/dense & dev & 298,889 & 0.106 & 0.86 [0.80,0.91] & $\checkmark$ & $\checkmark$ \\
+DME A4238 & -- & 69,696 & 0.999 & 1.12 [1.11,1.12] & $\checkmark$ & $\checkmark$ & 68180015801/zero & dev & 35,970 & 0 & 0.40 [0.38,0.42] & $\checkmark$ & $\checkmark$ \\
+00228306111/zero & dev & 302,813 & 0 & 0.09 [0.08,0.09] & $\checkmark$ & $\checkmark$ & 68180015801/sparse & dev & 35,970 & 0.022 & 0.86 [0.79,0.90] & $\checkmark$ & $\checkmark$ \\
+00228306111/sparse & dev & 302,813 & 0.230 & 0.95 [0.82,1.10]$^{\dagger}$ & $^{\dagger}$ & $^{\dagger}$ & 68180015801/dense & dev & 35,970 & 0.233 & 0.88 [0.83,0.92] & $\times$ & $\checkmark$ \\
+00228306111/dense & dev & 302,813 & 0.415 & 1.00 [0.69,1.36]$^{\dagger}$ & $^{\dagger}$ & $^{\dagger}$ & 68382011605/zero & -- & 159,976 & 0 & 0.17 [0.16,0.18] & $\checkmark$ & $\checkmark$ \\
+43547040650/zero & dev & 156,579 & 0 & 0.12 [0.11,0.13] & $\checkmark$ & $\checkmark$ & 68382011605/sparse & -- & 159,976 & 0.025 & 0.71 [0.60,0.72] & $\checkmark$ & $\checkmark$ \\
+43547040650/sparse & dev & 156,579 & 0.047 & 0.66 [0.54,0.75] & $\checkmark$ & $\checkmark$ & 68382011605/dense & -- & 159,976 & 0.213 & 0.99 [0.96,1.01]$^{\dagger}$ & $^{\dagger}$ & $^{\dagger}$ \\
+43547040650/dense & dev & 156,579 & 0.257 & 0.99 [0.92,1.26]$^{\dagger}$ & $^{\dagger}$ & $^{\dagger}$ & 72603017101/zero & -- & 80,398 & 0 & 0.25 [0.25,0.27] & $\checkmark$ & $\checkmark$ \\
+70010001101/zero & -- & 77,100 & 0 & 0.20 [0.19,0.22] & $\checkmark$ & $\checkmark$ & 72603017101/sparse & -- & 80,398 & 0.024 & 0.76 [0.64,0.79] & $\checkmark$ & $\checkmark$ \\
+70010001101/sparse & -- & 77,100 & 0.082 & 0.75 [0.66,0.82] & $\checkmark$ & $\checkmark$ & 72603017101/dense & -- & 80,398 & 0.014 & 0.73 [0.65,0.77] & $\checkmark$ & $\checkmark$ \\
+70010001101/dense & -- & 77,100 & 0.480 & 1.08 [1.01,1.15] & $\checkmark$ & $\checkmark$ & & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Appendix A.25: moved prose details}
+\addcontentsline{toc}{section}{Appendix A.25}
+
+\paragraph{Four-record trace (moved from \S3).} Take $r_2$, a cap of 800 on a second billable quantity, fixed throughout and applicable only to claims carrying its item code---the 960 claim carries it, the 950 claim does not. \emph{Tightening}, $r_1$'s cap $1000\to900$: the band is $(900,1000]$ in cap units, equivalently $[901,1001)$ in $\theta$, so a line at exactly 900 is not newly in violation and one at 1000 is. The 950 claim has no support, gains one and flips; the 960 claim is already condemned by $r_2$, gains a second support and does not---a false positive no index tuning removes. \emph{Loosening}, $900\to1000$: a 950 claim holding two supports (its own rule and $r_2$) keeps its verdict as the support falls to one, so nothing is reported, and skipping that update is what makes the next correction miss. And $10\to20\to10$ in one batch gives two flips per event and none net.
+
+\paragraph{One batch, in five steps (moved from \S5).} Replay every $c\in B$ to $s$ and keep both snapshots; probe $k$ and add $\mathrm{band}(\gamma,\theta,\theta')\cap S_c$ if the criterion holds (the probe is already paid, so it prices execution only), else $S_c$; deduplicate by identifier; evaluate $F$ on both sides and emit what differs; update $\sigma$, the overlay and the delta index even when nothing flipped. On the 950/960 trace, compile fixes $n=401$, select reads $2+127=129>85.9$ and takes R, the mask emits only the 950 flip, and write-back updates $\sigma$ on both records.
+
+\paragraph{The closed loop (moved from \S6.6).} One store of $1,394,553$ rows, twelve codes, 144 corrections, at value-edit rates $0/1.4/11.1\%$; three processes by twelve reps, an oracle checking delta and support per batch (1,728, no mismatch). At zero edits VF ties R (paired median $0.992$, CI $0.975$--$1.017$), PF $1.033\times$, B $1.112\times$; at $1.4\%$ VF/PF/B are $1.059/1.111/1.174\times$; at $11.1\%$, $1.842/1.859/2.010\times$.
+
+\paragraph{Three corrections with no band (moved from \S4).} Three classes in Def.~1 move no threshold: flipping $\omega_r$ leaves $\theta_r$ fixed, so the band is empty while $e_r$ changes (candidates are a bitmap on $\eta,v$, not an interval); moving $[\mathit{eff},\mathit{del})$ gives a range on $\tau$; $10\to20\to10$ in one batch yields no net flip. We answer the net task.
+
+\paragraph{A ratio of ratios is a threshold shift (derivation, moved from \S4).} A payment coefficient $c_L>0$ makes $a\mapsto ac_L$ order-preserving, so $a_tc_L(t)>\tau$ is the predicate $a_t>\theta_L$ with $\theta_L=\tau C_LS_0/(C_0S_L)$: the coefficient moving is a threshold shift, recomputed in $O(1)$ per tier from maintained sums and counts, so band retrieval applies with no loss.
+
+\paragraph{Probe-inclusive comparison (moved from \S6.4).} The probe is charged once, and where decides which inequality applies: after it, a comparison measures the cheaper arm conditional on paid discovery; against unprobed recomputation it is charged on both branches. The criterion prices verification; a fixed band path that includes the probe beats unprobed recomputation only when $k+\Delta p+Q/(a_p+a_d)<\kappa n$, which is $k+p<\kappa n$ with $p=\Delta p+Q/(a_p+a_d)$. At the order-controlled tuple this gives $p=215$, floor $1,005$ rows ($786$--$1,349$ over 23 repetitions); at the second-generator H1 cell $n=394$, $k=182$, $k+p=397$ against $\kappa n=84$, and $k^*=-43$. A router that probes first uses the verification criterion: both branches share the probe.
+
+\paragraph{Cluster intervals (moved from \S6.6).} Per-layout right (criterion/cutoff, \%): java c1 85.1/90.0, java c2 77.8/92.0, java int 98.8/85.5, numpy 91.0/79.0, pyloop 94.7/88.2, sqlite 88.0/93.3. The paired interval is cell-level over an enumerated $6\times490$ grid: 95\% CI $-0.3$ to $+2.8$; over $18$ (instance, layout) clusters $-3.4$ to $+6.1$; over six layout clusters $-6.7$ to $+8.7$; all include zero.
 
 \end{document}

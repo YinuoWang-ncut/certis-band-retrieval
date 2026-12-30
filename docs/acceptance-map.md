@@ -9,7 +9,31 @@ The whole tree in one command: `make verify` (= `python tools/audit.py` +
 `python reproduce.py --no-data`).  A file that is listed as an input and produced by
 this tree is the stored version the paper's numbers were read from.
 
-## Table 1 - the system matrix (Sect. 2.3)
+## Table 1 - whole-table baselines and the one-time build (Sect. 6.1, 6.4)
+
+**Grade.** measured on the task and off the task; build is one-time and outside every per-correction clock
+
+**Input**
+
+- `exp/index_build_cost.py`  sha256 `19f581c4c20e6c88a49c9b001fa77e7472cbf2dda3c1a7e71190b6ecd7983253`  3,691 B
+- `exp/out/index_build_cost.json`  sha256 `6c6df163df225be5f0b04cea12c6c9e09e6a47d69eaefa8ed8f2b1fa2b53d23d`  1,713 B
+- `exp/out/e2e_breakeven.json`  sha256 `7b487808af9b422c02907a7e7ff4e6f2362df4db6339281f5476e78b25ab411b`  272,878 B
+
+**Command**
+
+```
+python exp/index_build_cost.py   # needs PVL_DB, the 3,253,957-row store; 4 prefixes x 3 reps
+```
+
+**Output**
+
+- `exp/out/index_build_cost.json`  sha256 `6c6df163df225be5f0b04cea12c6c9e09e6a47d69eaefa8ed8f2b1fa2b53d23d`  1,713 B
+
+**Check.** assert: 0.40/1.55/4.44/5.02 s medians; sum T_R 0.307 s over 13,800 decisions; ratios 16.3x and 317x
+
+Build cost is measured on the third host's SQLite; replay sum T_R is read from the 23 stored logs, so the ratio is cross-host.
+
+## Appendix Table A18 - the system matrix (Sect. 2.3)
 
 **Grade.** ledger: no cell is a prediction
 
@@ -37,7 +61,7 @@ python exp/brin_same_instance.py
 
 The ledger names systems and instances.  The measured rows behind it live in the five records listed; PostgreSQL and DuckDB rows need those engines.
 
-## Table 4 - end to end, the 600-correction replay (Sect. 6.1)
+## Table 2 - end to end, the 600-correction replay (Sect. 6.1)
 
 **Grade.** measured on the task; the routed row is that archive's selector, not eq. (9)
 
@@ -63,7 +87,7 @@ python exp/e2e_repro.py      # re-runs the shipped tree: 42,111 flips, this host
 
 p50 columns (23.6 / 28.7 / 27.0 / 7,260 us) are the archive's, box 1, 996,298 lines; the flip count printed is the re-run's (42,111; the archive recorded 42,116).
 
-## Table 5 - one instance, four arms (Sect. 6.2)
+## Table 3 - one instance, four arms (Sect. 6.2)
 
 **Grade.** measured on the task
 
@@ -129,7 +153,7 @@ python exp/realband.py
 
 `data/manifest.json` is the version pin: file, url, bytes, sha256 of each release. Literature counts on the fetched files re-derive under `python reproduce.py`.
 
-## Table 6 - the two calibration tuples (Sect. 6.4)
+## Appendix Table A21 - the two calibration tuples (Sect. 6.4)
 
 **Grade.** measured on the task; two protocols, never mixed
 
@@ -294,7 +318,7 @@ python tests/test_cross_batch.py
 
 28 cells = 4 scopes x empty / masked / flip / mixed x sparse / dense, in one store of 3,253,957 rows built in-process (seed 31337); 4 arms + 4 stage clocks; one value edit rekeyed on both layouts; one-code index build. Bytes per cell, the ratio and its paired-bootstrap CI, the oracle regret, and closure (T_R vs R_ve + MAINT, T_B vs Q + B_ve + MAINT) are in the JSON.
 
-## Table 2 - bounds and the second microarchitecture (Sect. 2.3)
+## Appendix Table A19 - bounds and the second microarchitecture (Sect. 2.3)
 
 **Grade.** ledger: one bound, one denominator, one repeat microarchitecture; no cell is a system result
 
@@ -323,7 +347,7 @@ cd exp/path_r_h2h && python path_r_h2h.py
 
 The oracle row is the headroom bound of a candidate index, not a system; the second microarchitecture is the three-run repeat on both machines behind the direction reported in Table 5.
 
-## Table 3 - notation (Sect. 2)
+## Appendix Table A20 - notation (Sect. 2)
 
 **Grade.** ledger: no measured value in the table
 
@@ -368,7 +392,7 @@ python exp/reconcile_tables.py  # survives only if Tables 7, 9 and A14 match the
 
 Buckets of T_B - T_R over all 600 x 23 decisions; the last bucket and the 1,005-2,000 bucket are the two rows quoted in Sect. 6.4 and in the minor m5 sentence.
 
-## Table 7 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
+## Table 4 - baselines: always-R, always-B, cutoff 0.25, criterion (Sect. 6.4)
 
 **Grade.** measured on the task, derived from the same 23 stored logs
 
@@ -396,14 +420,14 @@ python exp/table7_ci.py        # 95% process bootstrap over the 23 LOO processes
 
 Calibration quarter, later (held-out) quarter and the 23-process leave-one-out are the three column blocks; medians of three replays and the pooled value are both printed in the caption. Since r77 the leave-one-out block prints 95% process-bootstrap brackets (exp/table7_ci.py) and Sect. 6.4 gives the paired cell-bootstrap interval of the held-out difference (same file).
 
-## Table 9 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
+## Appendix Table A24 - 25 external scopes, 4 DME and 21 SDUD (Sect. 6.5)
 
 **Grade.** corpus: CMS Medicare DME (A4238, A6533) and Medicaid SDUD NDC files, not redistributed; each scope carries its URL and sha256 in exp/out/m6_ndc_ledger.json
 
 **Input**
 
 - `exp/out/m6_scopes.json`  sha256 `c745a088de4b99235508a5ce7a5b741d35783ed191303ab3f7fda38730c094b8`  23,227 B
-- `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
+- `exp/out/m6_ndc_ledger.json`  sha256 `c842b24d2e01de59e3e138b557dc7cb92b0dd612621791df2ec6aa31e564c137`  1,965 B
 - `exp/out/e1_sdud_expanded.json`  sha256 `68acbea8aa1f432b023b3506e29d9ab37feaecea83a81307603e9f4ccd71ec1d`  102,679 B
 - `exp/out/e1_dme_A4238.json`  sha256 `68e311c4b469f606135f3a18fc1c3a2a77a61b16b7fdf45923f76f8d30816df1`  935 B
 - `exp/out/e1_dme_boundary.json`  sha256 `a698538af7da1e50ef84b2b654e0420ac7469f5e9f080f511abdfcad1ee986cb`  3,185 B
@@ -419,13 +443,13 @@ python exp/reconcile_tables.py
 **Output**
 
 - `exp/out/m6_scopes.json`  sha256 `c745a088de4b99235508a5ce7a5b741d35783ed191303ab3f7fda38730c094b8`  23,227 B
-- `exp/out/m6_ndc_ledger.json`  sha256 `ede963ece5d86f266b948172ca6171ca6538b2cfe4f6d2cdcdeeea36626e10a3`  1,829 B
+- `exp/out/m6_ndc_ledger.json`  sha256 `c842b24d2e01de59e3e138b557dc7cb92b0dd612621791df2ec6aa31e564c137`  1,965 B
 
 **Check.** assert: exp/out/m6_scopes.json summary (20 scored: criterion 18/20 and cutoff 18/20; raw all-scope counters 20/25 and 21/25 include ambiguous cells; fit column in_fit/n_in_fit = 15, fresh block 12/12) and reconcile_tables.py exit 0
 
-The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 18/20, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Table 9.
+The 12 fresh scopes (three NDCs x four shapes) were added in the r71 expansion; they live in the fresh block of the same JSON, so the printed 18/20, 1.29%, and the interval bounds all come from one file. Since r76 each scope also carries `fit_sets` and `in_fit` (DME programme refit / path-B dev set), the fit column of Appendix Table A24.
 
-## Table 10 - the six scalars at 412,875 rows (Sect. 6.6)
+## Table 5 - the six scalars at 412,875 rows (Sect. 6.6)
 
 **Grade.** measured on the task; the second host T9 and the repeat host R-host
 
@@ -451,7 +475,7 @@ python exp/e2e_breakeven.py all --processes 3 --reps 60 --stage-reps 40
 
 Every cell is one ratio of the store-wide scan on the named host; the caption names T9 and R-host so the ceil column can be compared across hosts.
 
-## Table 11 - 401-row reversal across replay and engines (Sect. 6.6)
+## Table 6 - instrument x crossing and engine leave-one-out (Sect. 6.6)
 
 **Grade.** measured on the task; replay T9 paired medians (Table A1), engine p50 B/R (Tables A1 and A17); no new timing
 
@@ -461,6 +485,8 @@ Every cell is one ratio of the store-wide scan on the named host; the caption na
 - `exp/out/sqlite_obligation.json`  sha256 `b92a19672592cfd39e9944f490bb204e127cdd2134a3d8db25aa52932b9f3bef`  5,983 B
 - `exp/out/sqlite_durability.json`  sha256 `57d615915c85ae652d5431a1881888f411370b928a1e09132223d24fdb0d9bf2`  8,449 B
 - `exp/out/pg_obligation.json`  sha256 `19310ad051941c65b178801c13573b023100103495353288c70e9af9c94f2905`  5,978 B
+- `exp/engine_loo.py`  sha256 `cb472a5dd7e87faad92c4cfe71b84fcf08c63e8bbf10c2ab4b13e62056d4e333`  3,006 B
+- `exp/out/engine_loo.json`  sha256 `205d5771f1c59196657e0ecdacb7c136495a982f42970da13656b46fc2a8db62`  5,553 B
 
 **Command**
 
@@ -469,6 +495,7 @@ python exp/e2e_breakeven.py all --processes 3 --reps 60 --stage-reps 40
 python exp/sqlite_obligation.py all --processes 3 --reps 30
 python exp/sqlite_durability.py --processes 3 --reps 30
 python exp/pg_obligation.py all --processes 3 --reps 30
+python exp/engine_loo.py      # leave-one-cell-out over the 12 cells per engine
 ```
 
 **Output**
@@ -477,10 +504,11 @@ python exp/pg_obligation.py all --processes 3 --reps 30
 - `exp/out/sqlite_obligation.json`  sha256 `b92a19672592cfd39e9944f490bb204e127cdd2134a3d8db25aa52932b9f3bef`  5,983 B
 - `exp/out/sqlite_durability.json`  sha256 `57d615915c85ae652d5431a1881888f411370b928a1e09132223d24fdb0d9bf2`  8,449 B
 - `exp/out/pg_obligation.json`  sha256 `19310ad051941c65b178801c13573b023100103495353288c70e9af9c94f2905`  5,978 B
+- `exp/out/engine_loo.json`  sha256 `205d5771f1c59196657e0ecdacb7c136495a982f42970da13656b46fc2a8db62`  5,553 B
 
-**Check.** assert: replay paired medians 1.227 / 1.120 / 1.152; SQLite off p50 0.536 / 0.799 / 0.508; SQLite on p50 0.962 / 0.972 / 0.958; PostgreSQL off p50 0.669 / 0.825 / 0.559; text ranges 0.51-0.83 off and 0.96-0.97 on
+**Check.** assert: replay paired medians 1.227 / 1.120 / 1.152; SQLite off p50 0.536 / 0.799 / 0.508; SQLite on p50 0.962 / 0.972 / 0.958; PostgreSQL off p50 0.669 / 0.825 / 0.559; frozen 6/12 each; LOO 4/12 SQLite, 6/12 PostgreSQL
 
-Replay column read from e2e_breakeven.json (paired median TB/TR as in Table A1); engine columns read from the rows_data ratio_p50 fields (the same p50 B/R statistic as Table A17). Engines ran only these three matched 401-row shapes; the other three 401-row replay shapes are in Table A1.
+Replay column read from e2e_breakeven.json (paired median TB/TR as in Table A1); engine columns read from the rows_data ratio_p50 fields (the same p50 B/R statistic as Table A17). The leave-one-cell-out columns are exp/out/engine_loo.json: 4/12 SQLite and 6/12 PostgreSQL, both at or below 6/12.
 
 ## Fig. 2 - the five stages of one correction (Sect. 5)
 
@@ -494,14 +522,14 @@ Replay column read from e2e_breakeven.json (paired median TB/TR as in Table A1);
 **Command**
 
 ```
-(no data command: the figure is drawn from the prototype's own pipeline; the timings of the stages are Table 4)
+(no data command: the figure is drawn from the prototype's own pipeline; the timings of the stages are Table 2)
 ```
 
 **Output**
 
 - `exp/out/masked_pipeline.json`  sha256 `2fa661fb20e1a5a05d1d236c66c9485c20eea0efba6eb19ea5277a7912084ad6`  29,315 B
 
-**Check.** schematic; the timings of the stages are in Table 4 and the masked_pipeline.json record
+**Check.** schematic; the timings of the stages are in Table 2 and the masked_pipeline.json record
 
 Placed in Sect. 5 so the reader can see where the certificate is issued; it prints no number.
 
